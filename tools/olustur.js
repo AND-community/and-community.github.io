@@ -14,8 +14,10 @@ const SITE = 'https://and-community.github.io';
 const ORG = 'https://github.com/AND-community';
 const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
+// AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
+const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
 const SURUM = 'v0.1.0';
-const GUNCELLEME = '2026-11-26';
+const GUNCELLEME = '2026-12-01';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -194,12 +196,12 @@ const M = {
     },
     katki: {
       id: 'contribute', baslik: 'Contribute',
-      metin: 'AND is developed in the open on GitHub. Report bugs and suggest features in the issue tracker, and read the contribution guide (in Turkish) before you send a pull request.',
-      baglantilar: [[`${DEPO}/issues`, 'Issues'], [`${DOSYA}/CONTRIBUTING.md`, 'Contribution guide'], [`${DOSYA}/CODE_OF_CONDUCT.md`, 'Code of conduct']],
+      metin: 'AND is developed in the open on GitHub. Report bugs and suggest features in the issue tracker, and read the contribution guide (in Turkish) before you send a pull request. For news and short videos, follow @andcomunity.en on Instagram.',
+      baglantilar: [[`${DEPO}/issues`, 'Issues'], [`${DOSYA}/CONTRIBUTING.md`, 'Contribution guide'], [`${DOSYA}/CODE_OF_CONDUCT.md`, 'Code of conduct'], [INSTAGRAM.en, 'Instagram']],
     },
     alt: {
       lisans: 'AND is free software under the GNU AGPL-3.0. © 2026 AND contributors.',
-      baglantilar: [[DEPO, 'GitHub'], [`${DEPO}/releases`, 'Releases'], [`${DOSYA}/SECURITY.md`, 'Security policy']],
+      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.en, 'Instagram'], [`${DEPO}/releases`, 'Releases'], [`${DOSYA}/SECURITY.md`, 'Security policy']],
       gizlilik: 'This site sets no cookies and has no analytics. To show the latest release it asks GitHub’s API; nothing else is loaded from another server.',
     },
   },
@@ -299,12 +301,12 @@ const M = {
     },
     katki: {
       id: 'katki', baslik: 'Katkı',
-      metin: 'AND, GitHub’da açık olarak geliştirilir. Hataları ve önerileri sorun takibine yaz; çekme isteği göndermeden önce katkı rehberini oku.',
-      baglantilar: [[`${DEPO}/issues`, 'Sorunlar'], [`${DOSYA}/CONTRIBUTING.md`, 'Katkı rehberi'], [`${DOSYA}/CODE_OF_CONDUCT.md`, 'Davranış kuralları']],
+      metin: 'AND, GitHub’da açık olarak geliştirilir. Hataları ve önerileri sorun takibine yaz; çekme isteği göndermeden önce katkı rehberini oku. Haberler ve kısa videolar için Instagram’da @andcomunity.tr hesabını takip et.',
+      baglantilar: [[`${DEPO}/issues`, 'Sorunlar'], [`${DOSYA}/CONTRIBUTING.md`, 'Katkı rehberi'], [`${DOSYA}/CODE_OF_CONDUCT.md`, 'Davranış kuralları'], [INSTAGRAM.tr, 'Instagram']],
     },
     alt: {
       lisans: 'AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır. © 2026 AND katkıcıları.',
-      baglantilar: [[DEPO, 'GitHub'], [`${DEPO}/releases`, 'Sürümler'], [`${DOSYA}/SECURITY.md`, 'Güvenlik politikası']],
+      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.tr, 'Instagram'], [`${DEPO}/releases`, 'Sürümler'], [`${DOSYA}/SECURITY.md`, 'Güvenlik politikası']],
       gizlilik: 'Bu site çerez kullanmaz ve ziyaretçi istatistiği tutmaz. Son sürümü göstermek için GitHub’ın API’sine sorar; başka hiçbir sunucudan bir şey yüklenmez.',
     },
   },
@@ -333,7 +335,7 @@ function bas(m) {
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     downloadUrl: `${DEPO}/releases`,
-    sameAs: [DEPO],
+    sameAs: [DEPO, INSTAGRAM.en, INSTAGRAM.tr],
     inLanguage: m.dil,
   };
   return `<!doctype html>
