@@ -2,8 +2,9 @@
 
 **English** · [Türkçe](README.tr.md)
 
-The website of [AND](https://github.com/AND-community/AND), published by GitHub Pages at
-<https://and-community.github.io/> from the root of the `main` branch.
+The website of [AND](https://github.com/AND-community/AND), at <https://and-community.vercel.app/>.
+Vercel publishes it from the `main` branch; GitHub Pages serves the same files at
+<https://and-community.github.io/>, and their canonical links point to the Vercel address.
 
 It is a static site: GitHub builds nothing, and the pages make no third-party requests. The fonts
 are hosted here, there are no cookies or analytics, and the only request to another server is the
@@ -59,11 +60,11 @@ pull requests get their own preview address. Vercel reads `vercel.json`, which `
 writes. Its Content-Security-Policy lists the SHA-256 hash of every inline script, so regenerate
 after changing one; `tools/denetle.js` fails if a hash is missing.
 
-Canonical links, `sitemap.xml` and `robots.txt` point to `https://and-community.github.io` by default.
+Canonical links, `sitemap.xml` and `robots.txt` point to `https://and-community.vercel.app` by default.
 To make another address the main one:
 
 ```bash
-SITE_URL=https://example.vercel.app node tools/olustur.js
+SITE_URL=https://example.org node tools/olustur.js
 ```
 
 ## Images

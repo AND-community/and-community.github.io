@@ -2,8 +2,9 @@
 
 [English](README.md) · **Türkçe**
 
-[AND](https://github.com/AND-community/AND)'ın web sitesi; GitHub Pages `main` dalının kökünden
-<https://and-community.github.io/> adresinde yayımlar.
+[AND](https://github.com/AND-community/AND)'ın web sitesi: <https://and-community.vercel.app/>.
+Vercel onu `main` dalından yayımlar; GitHub Pages aynı dosyaları
+<https://and-community.github.io/> adresinde de sunar, kanonik bağlantıları Vercel adresini gösterir.
 
 Statik bir sitedir: GitHub hiçbir şey derlemez, sayfalar üçüncü taraflara istek göndermez. Yazı
 tipleri bu depodadır, çerez ya da ziyaretçi istatistiği yoktur; başka bir sunucuya giden tek istek,
@@ -59,10 +60,10 @@ okur. İçerik güvenlik politikası (CSP) her satır içi betiğin SHA-256 öze
 değiştirince sayfaları yeniden üret, bir özet eksikse `tools/denetle.js` başarısız olur.
 
 Kanonik bağlantılar, `sitemap.xml` ve `robots.txt` varsayılan olarak
-`https://and-community.github.io`'yu gösterir. Başka bir adresi ana adres yapmak için:
+`https://and-community.vercel.app`'i gösterir. Başka bir adresi ana adres yapmak için:
 
 ```bash
-SITE_URL=https://ornek.vercel.app node tools/olustur.js
+SITE_URL=https://ornek.org node tools/olustur.js
 ```
 
 ## Görseller

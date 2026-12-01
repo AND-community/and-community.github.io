@@ -11,10 +11,12 @@ const crypto = require('crypto');
 const { pencere, IKONLAR } = require('./pencere');
 
 const KOK = path.resolve(__dirname, '..');
-// Sitenin yayımlandığı kök adres: kanonik bağlantılar, paylaşım görselleri,
-// sitemap.xml ve robots.txt buna göre yazılır. Başka bir adreste (ör. Vercel)
-// yayımlamak için: SITE_URL=https://ornek.vercel.app node tools/olustur.js
-const SITE = (process.env.SITE_URL || 'https://and-community.github.io').replace(/\/+$/, '');
+// Sitenin ana adresi (Vercel): kanonik bağlantılar, paylaşım görselleri,
+// sitemap.xml ve robots.txt buna göre yazılır. GitHub Pages aynı dosyaları
+// and-community.github.io'da da sunar; kanonik adres arama motorlarına
+// asıl adresi bildirir. Başka bir ana adres için:
+// SITE_URL=https://ornek.org node tools/olustur.js
+const SITE = (process.env.SITE_URL || 'https://and-community.vercel.app').replace(/\/+$/, '');
 const ORG = 'https://github.com/AND-community';
 const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
