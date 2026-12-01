@@ -17,7 +17,7 @@ indirme bölümünün son sürümü GitHub'ın API'sine sormasıdır.
 | `404.html` | GitHub Pages'in bilinmeyen adreslerde gösterdiği sayfa (üretilir) |
 | `assets/css/site.css` | Bütün stiller. Renkler AND'ın on temasıdır (AND'da `ui/theme.go`); masaüstü penceresi kopyası `internal/masaustu/web/uygulama.css`'i izler |
 | `assets/js/site.js` | Tema seçimi, masaüstü penceresi kopyası (ekranlar, forum, ayarlar, dar ekran), sürüm sorgusu, kopyalama düğmeleri |
-| `assets/fonts/` | AND Site Mono ve AND Site Slab, lisanslarıyla (`OFL.txt`) |
+| `assets/fonts/` | AND Site Mono, AND Site Slab ve AND Site Sans, lisanslarıyla (`OFL.txt`, `OFL-sans.txt`) |
 | `assets/img/`, `favicon.ico` | Simgeler ve paylaşım görselleri |
 | `tools/olustur.js` | Sayfaları, `sitemap.xml`'i, `robots.txt`'yi, `vercel.json`'u ve görsel şablonlarını tek şablondan üretir |
 | `vercel.json` | Vercel ayarları: güvenlik başlıkları (satır içi betiklerin özetleriyle CSP), önbellek, yönlendirmeler (üretilir) |
@@ -93,4 +93,10 @@ için:
 npm install subset-font@2.9.0
 node tools/yazitipi-hazirla.js "Monaspace Neon Var.ttf" assets/fonts/and-site-mono.woff2 "AND Site Mono" 400 700 kutu
 node tools/yazitipi-hazirla.js "Monaspace Xenon Var.ttf" assets/fonts/and-site-slab.woff2 "AND Site Slab" 500 700
+```
+
+AND Site Sans, düz yazının yazı tipidir: GitHub'ın Mona Sans v2 yazı tipinin (<https://github.com/github/mona-sans>) aynı karakterlerle alt kümesi. Lisansı "Mona" adını ayırdığı için o da yeniden adlandırıldı (`OFL-sans.txt`):
+
+```bash
+node tools/yazitipi-hazirla.js "MonaSans[wdth,wght].ttf" assets/fonts/and-site-sans.woff2 "AND Site Sans" 400 700
 ```

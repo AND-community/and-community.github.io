@@ -1,10 +1,10 @@
-// Monaspace'ten site için yazı tipi üretir: alt küme + eksen sabitleme
+// Monaspace ve Mona Sans'tan site için yazı tipi üretir: alt küme + eksen sabitleme
 // (subset-font/HarfBuzz), ad tablosunda "Monaspace" ve alt aile adlarının
 // değiştirilmesi, woff2'ye sıkıştırma (fontverter).
 //
 // Neden yeniden adlandırma: Monaspace'in OFL lisansı "Monaspace" adını ve
-// Argon/Neon/Xenon/Radon/Krypton alt aile adlarını Ayrılmış Yazı Tipi Adı
-// olarak tutar; alt kümelenmiş (değiştirilmiş) bir sürüm bu adları taşıyamaz
+// Argon/Neon/Xenon/Radon/Krypton alt aile adlarını, Mona Sans'ınki "Mona" adını
+// Ayrılmış Yazı Tipi Adı olarak tutar; alt kümelenmiş (değiştirilmiş) bir sürüm bu adları taşıyamaz
 // (OFL 1.1, koşul 3). Telif, ticari marka ve lisans kayıtlarına dokunulmaz.
 //
 // Kullanım: node tools/yazitipi-hazirla.js <girdi.ttf> <çıktı.woff2> <yeni aile adı> <wghtMin> <wghtMax> [kutu]
@@ -16,7 +16,7 @@ const subsetFont = require(npm + 'subset-font');
 const fontverter = require(npm + 'fontverter');
 
 const [girdi, cikti, yeniAd, wMin, wMax, kutu] = process.argv.slice(2);
-const AYRILMIS = /Monaspace|Argon|Neon|Xenon|Radon|Krypton/;
+const AYRILMIS = /Monaspace|Argon|Neon|Xenon|Radon|Krypton|Mona/;
 // 0 telif, 7 ticari marka, 8 üretici, 9 tasarımcı, 10 açıklama, 11–12 adresler,
 // 13–14 lisans: bunlar bildirimdir, ad değildir; olduğu gibi kalır.
 const KORUNAN = new Set([0, 7, 8, 9, 10, 11, 12, 13, 14]);
@@ -60,7 +60,8 @@ function adlariDegistir(tablo, orijinal) {
   for (const k of kayitlar) {
     k.metin = k.metin
       .replace(/Monaspace ?(Argon|Neon|Xenon|Radon|Krypton)/g, (m) => (m.includes(' ') ? yeniAd : psAd))
-      .replace(/Monaspace/g, 'AND Site');
+      .replace(/Monaspace/g, 'AND Site')
+      .replace(/Mona ?Sans/g, (m) => (m.includes(' ') ? yeniAd : psAd));
     if (AYRILMIS.test(k.metin)) throw new Error(`ad kaydı ${k.nid} hâlâ ayrılmış bir ad içeriyor: ${k.metin}`);
   }
   kayitlar.push(...kayitlariOku(orijinal).filter((k) => KORUNAN.has(k.nid)));
@@ -123,7 +124,10 @@ function yenidenKur(font, degisen) {
 
 (async () => {
   const kaynak = fs.readFileSync(girdi);
-  const eksen = { wdth: 100, slnt: 0, wght: Number(wMin) === Number(wMax) ? Number(wMin) : { min: Number(wMin), max: Number(wMax) } };
+  // Yalnızca yazı tipinde bulunan eksenler sabitlenir (Mona Sans'ta slnt yok).
+  const fvar = kaynak.indexOf('fvar') >= 0 ? kaynak.toString('latin1') : '';
+  const eksen = { wdth: 100, wght: Number(wMin) === Number(wMax) ? Number(wMin) : { min: Number(wMin), max: Number(wMax) } };
+  if (/slnt/.test(fvar)) eksen.slnt = 0;
   const ttf = await subsetFont(kaynak, karakterler(), { targetFormat: 'truetype', variationAxes: eksen });
   const adTablosu = (f) => {
     for (let i = 0; i < f.readUInt16BE(4); i++) {

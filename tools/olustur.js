@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { pencere } = require('./pencere');
+const { pencere, IKONLAR } = require('./pencere');
 
 const KOK = path.resolve(__dirname, '..');
 // Sitenin yayımlandığı kök adres: kanonik bağlantılar, paylaşım görselleri,
@@ -118,6 +118,12 @@ const M = {
     ekranBaslik: 'AND’s desktop window',
     ekranNot: 'This is AND’s desktop window, drawn in HTML with the app’s own colours and text. Pick a screen in the sidebar, open a topic or try a theme. AND also has a full-screen terminal interface: `and --terminal`.',
     tema: 'Theme',
+    menu: 'Menu',
+    ag: {
+      etiket: 'A network of computers running AND, connected to each other with nothing in the middle. A message you send hops from computer to computer until everyone has it.',
+      orta: 'no server', sen: 'you',
+      not: 'Each dot is a computer running AND. The middle stays empty.',
+    },
     ozellik: {
       id: 'features', baslik: 'What’s in it',
       giris: 'Everything here runs on your computer and on the computers of the people you talk to.',
@@ -223,6 +229,12 @@ const M = {
     ekranBaslik: 'AND’ın masaüstü penceresi',
     ekranNot: 'Bu, AND’ın masaüstü penceresi; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Kenar çubuğundan bir ekran seç, bir konu aç ya da bir tema dene. AND’ın tam ekran bir terminal arayüzü de var: `and --terminal`.',
     tema: 'Tema',
+    menu: 'Menü',
+    ag: {
+      etiket: 'Birbirine bağlı, AND çalıştıran bilgisayarlardan oluşan bir ağ; ortada hiçbir şey yok. Gönderdiğin bir mesaj bilgisayardan bilgisayara atlayarak herkese ulaşır.',
+      orta: 'sunucu yok', sen: 'sen',
+      not: 'Her nokta AND çalıştıran bir bilgisayar. Ortası hep boş.',
+    },
     ozellik: {
       id: 'neler-var', baslik: 'Neler var',
       giris: 'Buradaki her şey senin bilgisayarında ve konuştuğun kişilerin bilgisayarlarında çalışır.',
@@ -316,6 +328,79 @@ const M = {
   },
 };
 
+// ─── Simgeler ve giriş çizimi ───────────────────────────────────────────────
+
+// Uygulamanın kendi simgeleri (tools/pencere.js IKONLAR) ve sitenin ihtiyaç
+// duyduğu birkaç ek simge, aynı çizgi kalınlığıyla.
+const SIMGE = {
+  ...IKONLAR,
+  ekran: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  yenile: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+};
+const simge = (ad, sinif = 'simge') => `<svg class="${sinif}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SIMGE[ad]}"/></svg>`;
+
+// Özellikler ızgarasında her maddenin simgesi (listeyle aynı sırada) ve
+// geniş (iki sütunluk) maddeler.
+const OZELLIK_SIMGELERI = ['ekran', 'forum', 'sohbet', 'kalkan', 'gonder', 'belge', 'muhur', 'eklenti', 'palet', 'yenile', 'ara', 'kod'];
+const GENIS_OZELLIKLER = [0, 7, 11];
+
+// Girişteki ağ: ortası boş bir halkanın çevresinde AND çalıştıran
+// bilgisayarlar. "Sen"den çıkan bir mesaj, düğümden düğüme atlayarak herkese
+// ulaşır; her atlama bir öncekinden ATLAMA saniye sonra başlar. Konumlar
+// sabittir, iki dil aynı çizimi kullanır.
+const AG_DUGUMLERI = [
+  // [yarıçap, açı (derece, 0 = sağ, saat yönünde), ad]
+  [150, -75], [156, -15, 'deniz'], [142, 45], [150, 105], [146, 165, 'sen'], [152, 225],
+  [234, -105], [238, -45, 'zeynep'], [226, 15], [236, 75, 'mehmet'], [228, 135], [240, 195, 'ayşe'],
+];
+const AG_BAGLARI = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0],
+  ...[0, 1, 2, 3, 4, 5].flatMap((j) => [[6 + j, j], [6 + j, (j + 5) % 6]]),
+  [6, 7], [8, 9], [10, 11],
+];
+const ATLAMA = 0.8;
+
+function agCizimi(m) {
+  const MERKEZ = [300, 280];
+  const nokta = ([r, aci]) => [MERKEZ[0] + r * Math.cos((aci * Math.PI) / 180), MERKEZ[1] + r * Math.sin((aci * Math.PI) / 180)].map((v) => Math.round(v));
+  const konum = AG_DUGUMLERI.map(nokta);
+  const sen = AG_DUGUMLERI.findIndex((d) => d[2] === 'sen');
+  // Sen'den genişlik öncelikli arama: her düğümün kaçıncı atlamada mesajı aldığı.
+  const atlama = AG_DUGUMLERI.map(() => Infinity);
+  atlama[sen] = 0;
+  for (let kuyruk = [sen]; kuyruk.length;) {
+    const d = kuyruk.shift();
+    for (const [a, b] of AG_BAGLARI) {
+      const k = a === d ? b : b === d ? a : -1;
+      if (k >= 0 && atlama[k] === Infinity) { atlama[k] = atlama[d] + 1; kuyruk.push(k); }
+    }
+  }
+  const yol = (a, b) => `M${konum[a].join(' ')}L${konum[b].join(' ')}`;
+  const baglar = AG_BAGLARI.map(([a, b]) => `<path d="${yol(a, b)}"/>`).join('');
+  // Sinyaller yalnızca mesajı ilk kez taşıyan bağlarda: alçak atlamadan yükseğe.
+  const sinyaller = AG_BAGLARI.filter(([a, b]) => Math.abs(atlama[a] - atlama[b]) === 1)
+    .map(([a, b]) => (atlama[a] < atlama[b] ? [a, b] : [b, a]))
+    .map(([a, b]) => `<path class="ag-sinyal" pathLength="100" d="${yol(a, b)}" style="--g:${(atlama[a] * ATLAMA).toFixed(1)}s"/>`).join('');
+  const dugumler = konum.map(([x, y], i) => {
+    const [, aci, ad] = AG_DUGUMLERI[i];
+    const benim = i === sen;
+    const etiket = ad ? (() => {
+      const r = Math.cos((aci * Math.PI) / 180);
+      const yan = r > 0.35 ? 'start' : r < -0.35 ? 'end' : 'middle';
+      const dx = yan === 'start' ? 16 : yan === 'end' ? -16 : 0;
+      const dy = yan === 'middle' ? (Math.sin((aci * Math.PI) / 180) > 0 ? 28 : -18) : 5;
+      return `<text x="${x + dx}" y="${y + dy}" text-anchor="${yan}"${benim ? ' class="ag-sen-adi"' : ''}>${e(benim ? m.ag.sen : ad)}</text>`;
+    })() : '';
+    const gecikme = `style="--g:${(atlama[i] * ATLAMA).toFixed(1)}s"`;
+    return `<g class="ag-dugum${benim ? ' ag-sen' : ''}"><circle class="ag-halka" cx="${x}" cy="${y}" r="${benim ? 10 : 7}" ${gecikme}/><circle cx="${x}" cy="${y}" r="${benim ? 10 : 7}"/>${etiket}</g>`;
+  }).join('');
+  return `<svg class="ag-svg" viewBox="0 0 600 560" role="img" aria-label="${e(m.ag.etiket)}">
+<circle class="ag-orta" cx="${MERKEZ[0]}" cy="${MERKEZ[1]}" r="80"/><text class="ag-orta-adi" x="${MERKEZ[0]}" y="${MERKEZ[1] + 5}" text-anchor="middle">${e(m.ag.orta)}</text>
+<g class="ag-baglar">${baglar}</g><g class="ag-sinyaller">${sinyaller}</g>${dugumler}
+</svg>`;
+}
+
 // ─── Sayfa ──────────────────────────────────────────────────────────────────
 
 const KOD = `git clone ${DEPO}.git
@@ -381,14 +466,19 @@ function ust(m) {
   return `<a class="atla" href="#icerik">${e(m.atla)}</a>
 <header class="ust sayfa">
 <a class="marka" href="${m.yol}" aria-label="${e(m.ana)}">${MARKA}</a>
+<button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ust-menu" hidden>${simge('menu')}<span>${e(m.menu)}</span></button>
+<div class="ust-menu" id="ust-menu">
 <nav class="ust-nav" aria-label="${e(m.navEtiket)}"><ul>${m.nav.map(([id, t]) => `<li><a href="#${id}">${e(t)}</a></li>`).join('')}</ul></nav>
 <ul class="ust-sag"><li><a href="${DEPO}">GitHub</a></li><li><a href="${m.diger.yol}" hreflang="${m.diger.dil}" lang="${m.diger.dil}">${m.diger.ad}</a></li></ul>
+</div>
 </header>`;
 }
 
-function bolum(b, icerik) {
-  return `<section class="bolum" id="${b.id}" aria-labelledby="${b.id}-baslik">
-<h2 id="${b.id}-baslik">${e(b.baslik)}</h2>
+// Her bölüm tam genişlikte bir şerittir; başlık ve giriş metni üstte yan
+// yana, ayrıntı altta. zemin "koyu" ise şerit bir ton koyu boyanır.
+function bolum(b, giris, icerik, zemin = '') {
+  return `<section class="bolum" id="${b.id}" aria-labelledby="${b.id}-baslik"${zemin ? ` data-zemin="${zemin}"` : ''}>
+<header class="bolum-bas"><h2 id="${b.id}-baslik">${e(b.baslik)}</h2>${giris ? `<p class="giris-metni">${giris}</p>` : ''}</header>
 <div class="bolum-icerik">
 ${icerik}
 </div>
@@ -407,7 +497,6 @@ function sayfa(dil) {
   const m = M[dil];
   const kopyalaMetni = dil === 'en' ? 'Copy' : 'Kopyala';
   const temaDugmeleri = TEMALAR.map((t, i) => `<button type="button" data-tema-sec="${t.id}" aria-pressed="${i === 0}"><span class="ornek" style="--o:${t.renk[0]}" aria-hidden="true">██</span>${e(t[dil])}</button>`).join('');
-  const kv = (liste) => `<dl class="kv">${liste.map(([dt, dd]) => `<dt>${e(dt)}</dt><dd>${dd}</dd>`).join('')}</dl>`;
   const o = m.ozellik, n = m.nasil, ku = m.kurulum, g = m.guvenlik, p = m.projeler, s = m.sorular, ka = m.katki;
   const guvenlikListesi = g.liste.map(([dt, dd]) => [dt, e(dd)]);
   const anahtarSatiri = `<div class="anahtar"><span class="soluk">${e(g.anahtar)}</span><code id="imza-anahtari">${IMZA_ANAHTARI}</code><button type="button" class="kopyala" data-kopyala="imza-anahtari">${kopyalaMetni}</button></div>`;
@@ -418,9 +507,15 @@ function sayfa(dil) {
 ${ust(m)}
 <main id="icerik">
 <section class="giris sayfa" aria-labelledby="giris-baslik">
+<div class="giris-metin">
 <h1 id="giris-baslik">${e(m.h1)}</h1>
 <p class="ozet">${e(m.ozet)}</p>
 <p class="eylemler"><a class="dugme dugme-dolu" href="#${ku.id}">${e(m.cta1)}</a><a class="dugme" href="${DEPO}">${e(m.cta2)}</a></p>
+</div>
+<figure class="ag">
+${agCizimi(m)}
+<figcaption>${e(m.ag.not)}</figcaption>
+</figure>
 </section>
 <section class="ekran sayfa" aria-labelledby="ekran-baslik">
 <h2 id="ekran-baslik" class="gorsel-gizli">${e(m.ekranBaslik)}</h2>
@@ -430,28 +525,26 @@ ${pencere(dil, { e, SURUM, DEPO, TEMALAR })}
 <fieldset class="tema-sec"><legend>${e(m.tema)}</legend>${temaDugmeleri}</fieldset>
 </div>
 </section>
-<div class="sayfa">
-${bolum(o, `<p class="giris-metni">${e(o.giris)}</p>
-${kv(o.liste.map(([dt, dd]) => [dt, kod(dd)]))}`)}
-${bolum(n, `<p class="giris-metni">${e(n.giris)}</p>
+${bolum(o, e(o.giris), `<dl class="ozellikler">${o.liste.map(([dt, dd], i) => `<div class="ozellik${GENIS_OZELLIKLER.includes(i) ? ' genis' : ''}">${simge(OZELLIK_SIMGELERI[i], 'ozellik-simge')}<dt>${e(dt)}</dt><dd>${kod(dd)}</dd></div>`).join('')}</dl>`)}
+${bolum(n, e(n.giris), `<div class="nasil">
 <figure class="cizim"><pre role="img" aria-label="${e(n.cizimEtiket)}">${cizim(dil)}</pre><figcaption>${e(n.cizimAlt)}</figcaption></figure>
 <ol class="adimlar">${n.adimlar.map(([b, r]) => `<li><strong>${e(b)}</strong> ${e(r)}</li>`).join('')}</ol>
-<p class="soluk">${e(n.son)}</p>`)}
-${bolum(ku, `<p class="giris-metni">${kod(ku.giris)}</p>
+</div>
+<p class="soluk nasil-son">${e(n.son)}</p>`, 'koyu')}
+${bolum(ku, kod(ku.giris), `<div class="kurulum">
 <div class="indir" data-indir><p class="indir-durum">${ku.yedek}</p></div>
+<div class="derle">
 <h3>${e(ku.derleBaslik)}</h3>
 <p>${e(ku.derle)}</p>
 <div class="kod"><pre><code id="derleme-komutlari">${e(KOD)}</code></pre><button type="button" class="kopyala" data-kopyala="derleme-komutlari">${kopyalaMetni}</button></div>
-<p class="soluk">${ku.derleSon}</p>`)}
-${bolum(g, `<p class="giris-metni">${e(g.giris)}</p>
-${kv(guvenlikListesi)}
-<p>${g.son}</p>`)}
-${bolum(p, `<p class="giris-metni">${p.giris}</p>
-<ul class="agac"><li class="agac-kok">AND-community/</li>${p.liste.map(([isim, h, ac], i) => `<li><span class="dal" aria-hidden="true">${i === p.liste.length - 1 ? '└── ' : '├── '}</span>${a(h, e(isim))}<span class="aciklama">${e(ac)}</span></li>`).join('')}</ul>`)}
-${bolum(s, `<div class="sorular">${s.liste.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${kod(c)}</p></details>`).join('')}</div>`)}
-${bolum(ka, `<p>${e(ka.metin)}</p>
-<ul class="baglantilar">${ka.baglantilar.map(([h, t]) => `<li>${a(h, e(t))}</li>`).join('')}</ul>`)}
+<p class="soluk">${ku.derleSon}</p>
 </div>
+</div>`)}
+${bolum(g, e(g.giris), `<dl class="kv kv-izgara">${guvenlikListesi.map(([dt, dd]) => `<div><dt>${e(dt)}</dt><dd>${dd}</dd></div>`).join('')}</dl>
+<p class="guvenlik-son">${g.son}</p>`, 'koyu')}
+${bolum(p, p.giris, `<ul class="agac"><li class="agac-kok">AND-community/</li>${p.liste.map(([isim, h, ac], i) => `<li><span class="dal" aria-hidden="true">${i === p.liste.length - 1 ? '└── ' : '├── '}</span>${a(h, e(isim))}<span class="aciklama">${e(ac)}</span></li>`).join('')}</ul>`)}
+${bolum(s, '', `<div class="sorular">${s.liste.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${kod(c)}</p></details>`).join('')}</div>`)}
+${bolum(ka, e(ka.metin), `<ul class="baglantilar">${ka.baglantilar.map(([h, t]) => `<li>${a(h, e(t))}</li>`).join('')}</ul>`, 'koyu')}
 </main>
 ${altBilgi(m)}
 </body>

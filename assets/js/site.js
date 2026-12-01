@@ -64,6 +64,28 @@
     return d;
   };
 
+  // ─── Dar ekran menüsü ─────────────────────────────────────────────────────
+  // Betik yoksa menü yatay kayan bir şerit olarak kalır; betik, dar ekranda
+  // onu bir düğmenin arkasına toplar. Bir bağlantı seçilince ya da Esc'e
+  // basılınca menü kapanır.
+
+  const ust = document.querySelector('.ust');
+  const menuDugme = ust && ust.querySelector('.menu-dugme');
+  if (menuDugme) {
+    const ac = (acik) => {
+      ust.classList.toggle('acik', acik);
+      menuDugme.setAttribute('aria-expanded', String(acik));
+    };
+    menuDugme.hidden = false;
+    ust.classList.add('menu-hazir');
+    menuDugme.addEventListener('click', () => ac(!ust.classList.contains('acik')));
+    ust.querySelector('.ust-menu').addEventListener('click', (olay) => { if (olay.target.closest('a')) ac(false); });
+    document.addEventListener('keydown', (olay) => {
+      if (olay.key === 'Escape' && ust.classList.contains('acik')) { ac(false); menuDugme.focus(); }
+    });
+    matchMedia('(min-width: 52.01rem)').addEventListener('change', (olay) => { if (olay.matches) ac(false); });
+  }
+
   // ─── Tema ────────────────────────────────────────────────────────────────
 
   const TEMALAR = ['klasik', 'turkuaz', 'gece-moru', 'kehribar', 'orman', 'gul', 'okyanus', 'gun-batimi', 'lavanta', 'mono'];

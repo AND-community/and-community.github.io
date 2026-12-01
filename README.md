@@ -17,7 +17,7 @@ download section asking GitHub's API for the latest release.
 | `404.html` | The page GitHub Pages shows for unknown addresses (generated) |
 | `assets/css/site.css` | All styles. The colours are AND's ten themes (`ui/theme.go` in AND); the desktop-window replica follows `internal/masaustu/web/uygulama.css` |
 | `assets/js/site.js` | Theme switching, the desktop-window replica (screens, forum, settings, narrow layout), the release check, copy buttons |
-| `assets/fonts/` | AND Site Mono and AND Site Slab, with their licence (`OFL.txt`) |
+| `assets/fonts/` | AND Site Mono, AND Site Slab and AND Site Sans, with their licences (`OFL.txt`, `OFL-sans.txt`) |
 | `assets/img/`, `favicon.ico` | Icons and share images |
 | `tools/olustur.js` | Generates the pages, `sitemap.xml`, `robots.txt`, `vercel.json` and the image templates from one template |
 | `vercel.json` | Vercel settings: security headers (CSP with hashes of the inline scripts), caching, redirects (generated) |
@@ -93,4 +93,10 @@ variable TTFs of a Monaspace release:
 npm install subset-font@2.9.0
 node tools/yazitipi-hazirla.js "Monaspace Neon Var.ttf" assets/fonts/and-site-mono.woff2 "AND Site Mono" 400 700 kutu
 node tools/yazitipi-hazirla.js "Monaspace Xenon Var.ttf" assets/fonts/and-site-slab.woff2 "AND Site Slab" 500 700
+```
+
+AND Site Sans, the text face, is a subset of GitHub's Mona Sans v2 (<https://github.com/github/mona-sans>) with the same characters. Its licence reserves the name "Mona", so it was renamed too (`OFL-sans.txt`):
+
+```bash
+node tools/yazitipi-hazirla.js "MonaSans[wdth,wght].ttf" assets/fonts/and-site-sans.woff2 "AND Site Sans" 400 700
 ```

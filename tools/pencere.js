@@ -423,4 +423,4 @@ ${durum}
 </div>`;
 }
 
-module.exports = { pencere, R };
+module.exports = { pencere, R, IKONLAR };
