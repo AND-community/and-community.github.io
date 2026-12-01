@@ -75,6 +75,11 @@
       "source": "/en",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

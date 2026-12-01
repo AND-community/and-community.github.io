@@ -598,7 +598,9 @@ function vercelAyari(sayfalar) {
       onbellek('/(sitemap\\.xml|robots\\.txt)', 'public, max-age=3600'),
     ],
     redirects: [
+      // trailingSlash önce /en → /en/ yönlendirmesi yaptığı için ikisi de yakalanır.
       { source: '/en', destination: '/', permanent: true },
+      { source: '/en/', destination: '/', permanent: true },
     ],
   }, null, 2)}\n`;
 }
