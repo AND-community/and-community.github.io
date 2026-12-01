@@ -109,7 +109,7 @@ denetim('temalar-kontrast', () => {
 
 // ─── Ana ekran kopyası: AND'ın masaüstü penceresi ───────────────────────────
 
-const EKRANLAR = ['forum', 'sohbet', 'ozel_chat', 'site', 'admin', 'deltax', 'ayarlar', 'hakkinda'];
+const EKRANLAR = ['forum', 'sohbet', 'ozel_chat', 'site', 'deltax', 'ayarlar', 'hakkinda'];
 const SEKMELER = ['profil', 'gorunum', 'dil', 'eklentiler', 'ag'];
 
 // etiketler, sınıf listesinde `sinif` olan açılış etiketlerinin özniteliklerini

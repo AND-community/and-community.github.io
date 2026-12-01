@@ -6,7 +6,7 @@
 // alındı. Metinler AND'ın ve eklentilerinin çeviri kataloglarındadır
 // (dil/ceviriler/tui.json, eklentiler.json, kategoriler.json,
 // Eklentiler/*/ceviri.json); İngilizcesi katalogdaki "en" değeridir.
-// Forum, Özel Chat, Site, Yönetici Paneli ve DeltaX ekranları bu eklentilerin
+// Forum, Özel Chat, Site ve DeltaX ekranları bu eklentilerin
 // AND'da arayüz bileşenleriyle çizilen hâlidir. Uygulama değişirse burası da
 // güncellenmeli. Davranış assets/js/site.js'te, stiller site.css'in
 // "Masaüstü penceresi kopyası" bölümündedir. olustur.js kullanır.
@@ -52,7 +52,7 @@ const R = {
     kenarEtiket: 'AND sidebar (replica)',
     arama: 'Search or jump to…',
     gruplar: { topluluk: 'Community', iletisim: 'Communication', icerik: 'Content', yonetim: 'Moderation', gelistirme: 'Development' },
-    ogeler: { forum: 'Forum', sohbet: 'Chat', ozel_chat: 'Private Chat', site: 'Website', admin: 'Admin Panel', deltax: 'DeltaX', ayarlar: 'Settings', hakkinda: 'About AND' },
+    ogeler: { forum: 'Forum', sohbet: 'Chat', ozel_chat: 'Private Chat', site: 'Website', deltax: 'DeltaX', ayarlar: 'Settings', hakkinda: 'About AND' },
     calisiyor: 'running',
     okunmamis: 'unread messages',
     kategoriEtiket: 'Forum categories',
@@ -128,12 +128,6 @@ const R = {
       altBaslik: 'What’s here',
       liste: ['Projects I’m working on', 'Notes from game nights', 'A few short posts'],
     },
-    admin: {
-      ozet: [['Your role', 'Founder'], ['Active bans', '2'], ['Moderators', '3']],
-      yasaklarBaslik: 'Bans',
-      sutunlar: ['Who', 'Reason', 'Time left'],
-      yasaklar: [['spammer', 'cdcd…cdcd', 'spam', '2 days 22 h'], ['12D3KooWEs…5555', '', 'flooding the network', 'permanent']],
-    },
     deltax: {
       yol: ['Groups', 'game-night', 'levels'],
       ozet: [['Branch', 'main'], ['Changes', '3 files'], ['Ahead', '1 commit'], ['Members', '3 · 2 online']],
@@ -168,7 +162,7 @@ const R = {
     kenarEtiket: 'AND kenar çubuğu (kopya)',
     arama: 'Ara ya da git…',
     gruplar: { topluluk: 'Topluluk', iletisim: 'İletişim', icerik: 'İçerik', yonetim: 'Yönetim', gelistirme: 'Geliştirme' },
-    ogeler: { forum: 'Forum', sohbet: 'Sohbet', ozel_chat: 'Özel Chat', site: 'Site', admin: 'Yönetici Paneli', deltax: 'DeltaX', ayarlar: 'Ayarlar', hakkinda: 'AND hakkında' },
+    ogeler: { forum: 'Forum', sohbet: 'Sohbet', ozel_chat: 'Özel Chat', site: 'Site', deltax: 'DeltaX', ayarlar: 'Ayarlar', hakkinda: 'AND hakkında' },
     calisiyor: 'çalışıyor',
     okunmamis: 'okunmamış mesaj',
     kategoriEtiket: 'Forum kategorileri',
@@ -244,12 +238,6 @@ const R = {
       altBaslik: 'Neler var',
       liste: ['Üzerinde çalıştığım projeler', 'Oyun gecelerinden notlar', 'Birkaç kısa yazı'],
     },
-    admin: {
-      ozet: [['Rolün', 'Kurucu'], ['Etkin yasaklar', '2'], ['Moderatörler', '3']],
-      yasaklarBaslik: 'Yasaklar',
-      sutunlar: ['Kim', 'Gerekçe', 'Kalan süre'],
-      yasaklar: [['reklamci', 'cdcd…cdcd', 'reklam', '2 gün 22 sa'], ['12D3KooWEs…5555', '', 'ağı boğma', 'kalıcı']],
-    },
     deltax: {
       yol: ['Gruplar', 'oyun-gecesi', 'bolumler'],
       ozet: [['Dal', 'main'], ['Değişiklikler', '3 dosya'], ['Önde', '1 commit'], ['Üyeler', '3 · 2 çevrimiçi']],
@@ -309,7 +297,6 @@ function pencere(dil, { e, SURUM, DEPO, TEMALAR }) {
 ${grup('topluluk')}${nav('forum', 'forum', calisan)}${kategoriler}${nav('sohbet', 'sohbet')}
 ${grup('iletisim')}${nav('ozel_chat', KATEGORI_IKONU.iletisim, `${calisan}<b class="p-okunmamis" aria-hidden="true"></b><span class="gorsel-gizli">, 2 ${e(r.okunmamis)}</span>`)}
 ${grup('icerik')}${nav('site', KATEGORI_IKONU.icerik)}
-${grup('yonetim')}${nav('admin', KATEGORI_IKONU.yonetim)}
 ${grup('gelistirme')}${nav('deltax', KATEGORI_IKONU.gelistirme, calisan)}
 </div>
 <div class="p-gezinme-alt">${nav('ayarlar', 'ayarlar')}${nav('hakkinda', 'bilgi')}</div>
@@ -362,12 +349,6 @@ ${k.yanitlar.length ? `<h5>${e(f.yanitlar(k.yanitlar.length))}</h5><ol class="p-
     `<div class="p-bolunmus"><div class="p-sol" role="group" aria-label="${e(si.listeEtiket)}">${sayfalar}</div>
 <div class="p-sag"><div class="p-kart p-site-onizleme"><h4>${e(si.baslik)}</h4><p>${e(si.paragraf)}</p><h5>${e(si.altBaslik)}</h5><ul>${si.liste.map((x) => `<li>${e(x)}</li>`).join('')}</ul></div></div></div>`);
 
-  // Yönetici Paneli (eklenti)
-  const ad_ = r.admin;
-  const admin = ekran('admin', arac(KATEGORI_IKONU.yonetim, r.ogeler.admin) +
-    `<div class="p-govde">${kv(ad_.ozet)}<h4 class="p-bolum-baslik">${e(ad_.yasaklarBaslik)}</h4>
-<div class="p-tablo-kap"><table class="p-tablo"><thead><tr>${ad_.sutunlar.map((x) => `<th>${e(x)}</th>`).join('')}</tr></thead><tbody>${ad_.yasaklar.map(([kim, anahtar, neden, kalan]) => `<tr><td><b>${e(kim)}</b>${anahtar ? ` <span class="p-soluk p-kod-yazi">${e(anahtar)}</span>` : ''}</td><td>${e(neden)}</td><td>${e(kalan)}</td></tr>`).join('')}</tbody></table></div></div>`);
-
   // DeltaX (eklenti)
   const d = r.deltax;
   const deltax = ekran('deltax', `<header class="p-arac">${ikon(KATEGORI_IKONU.gelistirme, 'p-arac-ikon')}<h3 class="p-yol">${d.yol.map((x, i) => `<span${i === d.yol.length - 1 ? ' class="son"' : ''}>${e(x)}</span>`).join('<span class="p-soluk" aria-hidden="true">›</span>')}</h3></header>` +
@@ -413,7 +394,6 @@ ${forum}
 ${sohbet}
 ${ozelChat}
 ${site}
-${admin}
 ${deltax}
 ${ayarlar}
 ${hakkinda}
