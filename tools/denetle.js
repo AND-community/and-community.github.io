@@ -207,6 +207,10 @@ denetim('metin-konu-ac', () => {
     bekle(kod, `${dil}: derleme komutları yok`);
     bekle(!kod[1].includes('konu_ac'), `${dil}: derleme komutlarında konu_ac var`);
     bekle(kod[1].includes('Eklentiler/forum/and-plugin-forum'), `${dil}: forum eklentisi derlenmiyor`);
+    // konu_ac forum eklentisine katıldı: ayrı bir proje ya da eklenti olarak
+    // hiçbir yerde anılmaz; konu açma Forum'un açıklamasındadır.
+    bekle(!html.includes('konu_ac'), `${dil}: sayfada konu_ac geçiyor`);
+    bekle(/opening new topics and drafts|yeni konu açma ve taslaklar/.test(html), `${dil}: Forum eklentisinin açıklamasında konu açma yok`);
   }
 });
 

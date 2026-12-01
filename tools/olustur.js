@@ -185,7 +185,6 @@ const M = {
       giris: `AND is split into a few repositories in the ${a(ORG, 'AND-community')} organisation on GitHub.`,
       liste: [
         ['AND', DEPO, 'the app, with the Forum, Admin Panel, Private Chat, Website and example plugins and the VS Code extension'],
-        ['konu_ac', `${ORG}/konu_ac`, 'archived; the new-topic form is now part of the Forum plugin'],
         ['DeltaX', `${ORG}/DeltaX`, 'private groups with their own version control'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Search Engine'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'this website'],
@@ -297,7 +296,6 @@ const M = {
       giris: `AND, GitHub’daki ${a(ORG, 'AND-community')} organizasyonunda birkaç depoya ayrılmıştır.`,
       liste: [
         ['AND', DEPO, 'uygulamanın kendisi; Forum, Yönetici Paneli, Özel Chat, Site ve örnek eklentiler ile VS Code uzantısı'],
-        ['konu_ac', `${ORG}/konu_ac`, 'arşivlendi; konu açma formu artık Forum eklentisinin parçası'],
         ['DeltaX', `${ORG}/DeltaX`, 'kendi sürüm kontrol sistemiyle özel gruplar'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Arama Motoru'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'bu web sitesi'],

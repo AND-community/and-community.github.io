@@ -148,7 +148,7 @@ const R = {
       diller: [['Türkçe', 'tr'], ['English', 'en'], ['Deutsch', 'de'], ['Español', 'es'], ['Français', 'fr'], ['Русский', 'ru']],
       dilKodu: 'en',
       eklentiGruplari: [
-        ['iletisim', 'Communication', [['Forum', '1.0.0', 'Categories, topics and replies.'], ['Private Chat', '2.2.0', 'Message peers directly and send files.']]],
+        ['iletisim', 'Communication', [['Forum', '1.0.0', 'Categories, topics and replies; opening new topics and drafts.'], ['Private Chat', '2.2.0', 'Message peers directly and send files.']]],
         ['icerik', 'Content', [['Website', '1.4.0', 'Create and publish your own multi-page site.']]],
         ['yonetim', 'Moderation', [['Admin Panel', '4.2.0', 'Topic management, bans and moderators.']]],
         ['gelistirme', 'Development', [['DeltaX', '1.8.0', 'Private groups with their own version control.']]],
@@ -264,7 +264,7 @@ const R = {
       diller: [['Türkçe', 'tr'], ['English', 'en'], ['Deutsch', 'de'], ['Español', 'es'], ['Français', 'fr'], ['Русский', 'ru']],
       dilKodu: 'tr',
       eklentiGruplari: [
-        ['iletisim', 'İletişim', [['Forum', '1.0.0', 'Kategoriler, konular ve yanıtlar.'], ['Özel Chat', '2.2.0', 'Eşlerle doğrudan mesajlaş, dosya gönder.']]],
+        ['iletisim', 'İletişim', [['Forum', '1.0.0', 'Kategoriler, konular ve yanıtlar; yeni konu açma ve taslaklar.'], ['Özel Chat', '2.2.0', 'Eşlerle doğrudan mesajlaş, dosya gönder.']]],
         ['icerik', 'İçerik', [['Site', '1.4.0', 'Kendi çok sayfalı siteni oluştur ve yayınla.']]],
         ['yonetim', 'Yönetim', [['Yönetici Paneli', '4.2.0', 'Konu yönetimi, yasaklar ve moderatörler.']]],
         ['gelistirme', 'Geliştirme', [['DeltaX', '1.8.0', 'Kendi sürüm kontrolüyle özel gruplar.']]],
