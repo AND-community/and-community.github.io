@@ -7,10 +7,14 @@
 // güncellenmeli. Kullanım: node tools/olustur.js
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { pencere } = require('./pencere');
 
 const KOK = path.resolve(__dirname, '..');
-const SITE = 'https://and-community.github.io';
+// Sitenin yayımlandığı kök adres: kanonik bağlantılar, paylaşım görselleri,
+// sitemap.xml ve robots.txt buna göre yazılır. Başka bir adreste (ör. Vercel)
+// yayımlamak için: SITE_URL=https://ornek.vercel.app node tools/olustur.js
+const SITE = (process.env.SITE_URL || 'https://and-community.github.io').replace(/\/+$/, '');
 const ORG = 'https://github.com/AND-community';
 const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
@@ -526,7 +530,7 @@ html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; backgrou
 <div class="og">
 <div class="og-ust"><span><span class="hap">AND</span></span><span class="surum">${SURUM}</span></div>
 <div class="og-marka"><img src="/assets/img/logo.png" alt=""><pre class="t-amblem" aria-hidden="true">${amblem()}</pre></div>
-<span class="adres">and-community.github.io</span>
+<span class="adres">${new URL(SITE).host}</span>
 <h1 data-tr="${e(M.tr.h1)}">${e(M.en.h1)}</h1>
 <p data-tr="Masaüstünde ya da terminalde eşten eşe forum, sohbet ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum, chat and personal sites, on your desktop or in your terminal. Free and open source.</p>
 </div>
@@ -542,8 +546,74 @@ const yaz = (yol, icerik) => {
   console.log(`${yol}: ${(Buffer.byteLength(icerik) / 1024).toFixed(1)} KB`);
 };
 
-yaz('index.html', sayfa('en'));
-yaz('tr/index.html', sayfa('tr'));
-yaz('404.html', bulunamadi());
+// ─── Vercel ──────────────────────────────────────────────────────────────────
+// vercel.json da buradan üretilir: içerik güvenlik politikası (CSP) sayfalardaki
+// satır içi betiklerin SHA-256 özetleriyle yazıldığı için, bir betik değişince
+// politika kendiliğinden güncellenir. Sitenin tek dış isteği GitHub'ın API'sidir.
+
+const satirIciBetikler = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const ozet = (s) => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`;
+
+function vercelAyari(sayfalar) {
+  const ozetler = [...new Set(sayfalar.flatMap(satirIciBetikler).map(ozet))].sort();
+  const csp = [
+    "default-src 'none'",
+    `script-src 'self' ${ozetler.join(' ')}`,
+    // Tema örneklerinin renkleri style="--o:…" özniteliğiyle verilir.
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self'",
+    "font-src 'self'",
+    'connect-src https://api.github.com',
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+  const onbellek = (kaynak, deger) => ({ source: kaynak, headers: [{ key: 'Cache-Control', value: deger }] });
+  return `${JSON.stringify({
+    $schema: 'https://openapi.vercel.sh/vercel.json',
+    // Statik site: Vercel hiçbir şey derlemez, depodaki dosyaları olduğu gibi sunar.
+    framework: null,
+    // cleanUrls /index.html → / ve /tr/index.html → /tr/ yönlendirmelerini de yapar.
+    cleanUrls: true,
+    trailingSlash: true,
+    headers: [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'Content-Security-Policy', value: csp },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+        ],
+      },
+      // Dosya adları sürüm taşımadığı için önbellek süreleri ölçülü tutulur;
+      // HTML, CSS ve JS her ziyarette Vercel'in kenar sunucusundan doğrulanır.
+      onbellek('/assets/fonts/(.*)', 'public, max-age=2592000, stale-while-revalidate=86400'),
+      onbellek('/assets/img/(.*)', 'public, max-age=604800, stale-while-revalidate=86400'),
+      onbellek('/favicon.ico', 'public, max-age=604800, stale-while-revalidate=86400'),
+      onbellek('/(sitemap\\.xml|robots\\.txt)', 'public, max-age=3600'),
+    ],
+    redirects: [
+      { source: '/en', destination: '/', permanent: true },
+    ],
+  }, null, 2)}\n`;
+}
+
+const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`;
+
+const uretilen = { en: sayfa('en'), tr: sayfa('tr'), yok: bulunamadi() };
+yaz('index.html', uretilen.en);
+yaz('tr/index.html', uretilen.tr);
+yaz('404.html', uretilen.yok);
 yaz('sitemap.xml', siteHaritasi());
+yaz('robots.txt', robots());
+yaz('vercel.json', vercelAyari(Object.values(uretilen)));
 yaz('tools/og.html', ogSablonu());

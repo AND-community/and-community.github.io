@@ -1,0 +1,6 @@
+# Vercel bu dosyaları yayına yüklemez: geliştirme araçları ve belgeler.
+tools/
+README.md
+README.tr.md
+.gitattributes
+.nojekyll

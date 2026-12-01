@@ -19,7 +19,9 @@ indirme bölümünün son sürümü GitHub'ın API'sine sormasıdır.
 | `assets/js/site.js` | Tema seçimi, masaüstü penceresi kopyası (ekranlar, forum, ayarlar, dar ekran), sürüm sorgusu, kopyalama düğmeleri |
 | `assets/fonts/` | AND Site Mono ve AND Site Slab, lisanslarıyla (`OFL.txt`) |
 | `assets/img/`, `favicon.ico` | Simgeler ve paylaşım görselleri |
-| `tools/olustur.js` | Sayfaları, `sitemap.xml`'i ve görsel şablonlarını tek şablondan üretir |
+| `tools/olustur.js` | Sayfaları, `sitemap.xml`'i, `robots.txt`'yi, `vercel.json`'u ve görsel şablonlarını tek şablondan üretir |
+| `vercel.json` | Vercel ayarları: güvenlik başlıkları (satır içi betiklerin özetleriyle CSP), önbellek, yönlendirmeler (üretilir) |
+| `.vercelignore` | Vercel'in yayımlamadığı dosyalar (`tools/`, README'ler) |
 | `tools/pencere.js` | Masaüstü penceresi kopyası: metinleri (`R` tablosu, iki dil) ve HTML'i |
 | `tools/denetle.js` | Üretilen sayfaları denetler: temalar, kopyanın yapısı, metinler, İngilizce/Türkçe eşitliği |
 | `tools/tema-tonlari.js` | Bir temanın koyu ve açık tonlarını mevcut temalar nasıl yapıldıysa öyle türetir |
@@ -47,6 +49,21 @@ Uygulamanın ekranları değişirse `tools/pencere.js` ve `site.css`'teki kopya 
 
 Yeni bir AND teması için renkleri `TEMALAR`'a (`tools/olustur.js`), bir blok `site.css`'e (türetilen
 tonlar için `node tools/tema-tonlari.js`) ve adı `site.js`'e eklenir.
+
+## Vercel
+
+Aynı depo [Vercel](https://vercel.com)'de de derleme adımı olmadan yayımlanır: <https://vercel.com/new>
+adresinden içe aktar, çatı ayarını **Other** bırak; `main`'e her gönderim yayına girer, her pull
+request'e ayrı bir önizleme adresi verilir. Vercel, `tools/olustur.js`'in yazdığı `vercel.json`'u
+okur. İçerik güvenlik politikası (CSP) her satır içi betiğin SHA-256 özetini listeler; bir betiği
+değiştirince sayfaları yeniden üret, bir özet eksikse `tools/denetle.js` başarısız olur.
+
+Kanonik bağlantılar, `sitemap.xml` ve `robots.txt` varsayılan olarak
+`https://and-community.github.io`'yu gösterir. Başka bir adresi ana adres yapmak için:
+
+```bash
+SITE_URL=https://ornek.vercel.app node tools/olustur.js
+```
 
 ## Görseller
 

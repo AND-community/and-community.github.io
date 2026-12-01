@@ -19,7 +19,9 @@ download section asking GitHub's API for the latest release.
 | `assets/js/site.js` | Theme switching, the desktop-window replica (screens, forum, settings, narrow layout), the release check, copy buttons |
 | `assets/fonts/` | AND Site Mono and AND Site Slab, with their licence (`OFL.txt`) |
 | `assets/img/`, `favicon.ico` | Icons and share images |
-| `tools/olustur.js` | Generates the pages, `sitemap.xml` and the image templates from one template |
+| `tools/olustur.js` | Generates the pages, `sitemap.xml`, `robots.txt`, `vercel.json` and the image templates from one template |
+| `vercel.json` | Vercel settings: security headers (CSP with hashes of the inline scripts), caching, redirects (generated) |
+| `.vercelignore` | Files Vercel does not publish (`tools/`, READMEs) |
 | `tools/pencere.js` | The desktop-window replica: its text (table `R`, both languages) and its HTML |
 | `tools/denetle.js` | Checks the generated pages: themes, the replica's structure, the copy, English/Turkish parity |
 | `tools/tema-tonlari.js` | Derives a theme's darker and lighter tones the way the existing themes were made |
@@ -48,6 +50,21 @@ screens change, update `tools/pencere.js` and the replica's section of `site.css
 
 A new AND theme needs its colours in `TEMALAR` (`tools/olustur.js`), a block in `site.css` (run
 `node tools/tema-tonlari.js` for the derived tones) and its name in `site.js`.
+
+## Vercel
+
+The same repository also deploys on [Vercel](https://vercel.com) with no build step: import it at
+<https://vercel.com/new>, keep the framework preset as **Other**, and every push to `main` goes live;
+pull requests get their own preview address. Vercel reads `vercel.json`, which `tools/olustur.js`
+writes. Its Content-Security-Policy lists the SHA-256 hash of every inline script, so regenerate
+after changing one; `tools/denetle.js` fails if a hash is missing.
+
+Canonical links, `sitemap.xml` and `robots.txt` point to `https://and-community.github.io` by default.
+To make another address the main one:
+
+```bash
+SITE_URL=https://example.vercel.app node tools/olustur.js
+```
 
 ## Images
 

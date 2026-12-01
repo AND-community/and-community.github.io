@@ -260,6 +260,36 @@ denetim('metin-guncelleme', () => {
   bekle(tarih.length === 2 && tarih.every((t) => t >= '2026-11-25'), `sitemap lastmod: ${tarih.join(', ')}`);
 });
 
+// ─── Vercel ve adresler ─────────────────────────────────────────────────────
+
+denetim('vercel-csp', () => {
+  // vercel.json'daki CSP, sayfalardaki her satır içi betiğin özetini taşımalı;
+  // yoksa tarayıcı betiği engeller (tema seçimi bozulur).
+  const ayar = JSON.parse(oku('vercel.json'));
+  const basliklar = ayar.headers.find((h) => h.source === '/(.*)').headers;
+  const csp = (basliklar.find((b) => b.key === 'Content-Security-Policy') || {}).value || '';
+  const betikSrc = (csp.match(/script-src ([^;]+)/) || [])[1] || '';
+  for (const [ad, html] of Object.entries({ ...sayfalar, '404': bulunamadi })) {
+    const betikler = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    for (const b of betikler) {
+      const o = `'sha256-${require('crypto').createHash('sha256').update(b, 'utf8').digest('base64')}'`;
+      bekle(betikSrc.includes(o), `${ad}: satır içi betiğin özeti CSP'de yok (node tools/olustur.js)`);
+    }
+    for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) bekle(m[1].startsWith('/'), `${ad}: dış betik ${m[1]}`);
+  }
+  bekle(/connect-src[^;]*https:\/\/api\.github\.com/.test(csp), 'CSP GitHub API isteğine izin vermiyor');
+  bekle(betik.includes('https://api.github.com/'), 'site.js GitHub API adresi değişmiş; CSP connect-src de güncellenmeli');
+});
+
+denetim('adres-tutarliligi', () => {
+  // Kanonik adres, sitemap.xml ve robots.txt aynı kök adresi kullanmalı.
+  const kok = (sayfalar.en.match(/<link rel="canonical" href="([^"]+)\/">/) || [])[1];
+  bekle(kok, 'kanonik bağlantı yok');
+  bekle(sayfalar.tr.includes(`<link rel="canonical" href="${kok}/tr/">`), 'tr kanonik adresi farklı kökte');
+  bekle(oku('sitemap.xml').includes(`<loc>${kok}/</loc>`), 'sitemap.xml farklı kökte');
+  bekle(oku('robots.txt').includes(`Sitemap: ${kok}/sitemap.xml`), 'robots.txt farklı kökte');
+});
+
 if (basarisiz) {
   console.log(`\n${basarisiz} denetim başarısız.`);
   process.exit(1);
