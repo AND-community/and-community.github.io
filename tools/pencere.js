@@ -42,7 +42,7 @@ const IKONLAR = {
 const KATEGORI_IKONU = { iletisim: 'sohbet', icerik: 'belge', yonetim: 'kalkan', gelistirme: 'kod', tema: 'palet' };
 
 // Avatar renkleri (uygulama.js RENKLER); her kişi hep aynı rengi alır.
-const AVATAR = { umut: '#0ea5e9', zeynep: '#14b8a6', mehmet: '#f97316', deniz: '#8b5cf6', 'ayşe': '#ec4899' };
+const AVATAR = { umut: '#0ea5e9', ece: '#14b8a6', kaan: '#f97316', deniz: '#8b5cf6', 'ada': '#ec4899' };
 
 // ─── Metinler ───────────────────────────────────────────────────────────────
 
@@ -68,7 +68,7 @@ const R = {
       kategoriler: [['yazilim', 'Software'], ['guvenlik', 'Cybersecurity'], ['etkinlik', 'Events & Announcements'], ['genel', 'General']],
       konular: [
         {
-          kat: 'yazilim', baslik: 'Things to watch for when building peer-to-peer apps in Go', yazar: 'zeynep', zaman: '2h ago',
+          kat: 'yazilim', baslik: 'Things to watch for when building peer-to-peer apps in Go', yazar: 'ece', zaman: '2h ago',
           govde: [
             'Hi! I’m building a small project with libp2p. Once a connection is up, how do you check that a message really comes from who it says?',
             'Right now I do this:',
@@ -76,24 +76,24 @@ const R = {
             { baglanti: 'https://libp2p.io/', once: 'More on libp2p: ' },
           ],
           yanitlar: [
-            ['mehmet', '1h ago', 'I do the same. Deriving the message ID from the signed content also weeds out replayed messages.'],
+            ['kaan', '1h ago', 'I do the same. Deriving the message ID from the signed content also weeds out replayed messages.'],
             ['deniz', '40 min ago', 'A session key per connection is worth a look too.'],
           ],
         },
         {
           kat: 'guvenlik', baslik: 'When will quantum computers break encryption?', yazar: 'deniz', zaman: '5h ago',
           govde: ['Curious what your guesses are. Ed25519 isn’t quantum-safe, so what would a network like this have to change?'],
-          yanitlar: [['zeynep', '4h ago', 'Not soon, I think. And every message already names its signature scheme through its key, so it can be swapped later.']],
+          yanitlar: [['ece', '4h ago', 'Not soon, I think. And every message already names its signature scheme through its key, so it can be swapped later.']],
         },
         {
-          kat: 'etkinlik', baslik: 'Open-source game night this weekend?', yazar: 'mehmet', zaman: 'yesterday',
+          kat: 'etkinlik', baslik: 'Open-source game night this weekend?', yazar: 'kaan', zaman: 'yesterday',
           govde: ['Anyone up for it? I’ll set up a DeltaX group so we can share the levels we make.'],
           yanitlar: [],
         },
         {
-          kat: 'genel', baslik: 'Albums you listen to while working', yazar: 'ayşe', zaman: 'yesterday',
+          kat: 'genel', baslik: 'Albums you listen to while working', yazar: 'ada', zaman: 'yesterday',
           govde: ['Share yours! Mine are mostly ambient this week.'],
-          yanitlar: [['umut', 'yesterday', 'Anything without lyrics. Film soundtracks work well.'], ['mehmet', '20h ago', 'Old jazz records, every time.']],
+          yanitlar: [['umut', 'yesterday', 'Anything without lyrics. Film soundtracks work well.'], ['kaan', '20h ago', 'Old jazz records, every time.']],
         },
         {
           kat: 'genel', baslik: 'Welcome to AND', yazar: 'umut', zaman: '2 days ago',
@@ -107,17 +107,17 @@ const R = {
       gun: 'Today',
       yaz: 'Write a public message…', gonder: 'Send',
       iletiler: [
-        ['21:04', 'zeynep', 'anyone tried the branch view in the new DeltaX?'],
-        ['21:05', 'mehmet', 'yes, the folded diffs make big files readable'],
+        ['21:04', 'ece', 'anyone tried the branch view in the new DeltaX?'],
+        ['21:05', 'kaan', 'yes, the folded diffs make big files readable'],
         ['21:07', 'deniz', 'is there a Rust category?'],
-        ['21:07', 'zeynep', 'there are 34 categories, Rust is one of them'],
+        ['21:07', 'ece', 'there are 34 categories, Rust is one of them'],
         ['21:09', 'umut', 'welcome, deniz'],
-        ['21:12', 'ayşe', 'switched the interface to English in Settings › Language, works great'],
+        ['21:12', 'ada', 'switched the interface to English in Settings › Language, works great'],
       ],
     },
     ozelChat: {
       yeni: 'New conversation', listeEtiket: 'Conversations', yaz: 'Write a message…', gonder: 'Send',
-      konusmalar: [['zeynep', 'see you at game night?', 2], ['mehmet', 'sent you the level file', 0], ['deniz', 'thanks!', 0]],
+      konusmalar: [['ece', 'see you at game night?', 2], ['kaan', 'sent you the level file', 0], ['deniz', 'thanks!', 0]],
       iletiler: [['gelen', 'did you get the invite to the DeltaX group?', '20:41'], ['giden', 'yes, joined a minute ago', '20:43'], ['gelen', 'great, the first level is already in', '20:44'], ['gelen', 'see you at game night?', '20:45']],
     },
     site: {
@@ -138,7 +138,7 @@ const R = {
       yol: ['Groups', 'game-night', 'levels'],
       ozet: [['Branch', 'main'], ['Changes', '3 files'], ['Ahead', '1 commit'], ['Members', '3 · 2 online']],
       sonBaslik: 'Recent commits',
-      commitler: [['a41c9e2', 'Add the ice level', 'mehmet', '2h ago'], ['7b02d1f', 'Fix the door on level 2', 'zeynep', 'yesterday'], ['e9f3a07', 'First two levels', 'mehmet', '2 days ago']],
+      commitler: [['a41c9e2', 'Add the ice level', 'kaan', '2h ago'], ['7b02d1f', 'Fix the door on level 2', 'ece', 'yesterday'], ['e9f3a07', 'First two levels', 'kaan', '2 days ago']],
     },
     ayarlar: {
       sekmeler: [['profil', 'Profile', 'profil'], ['gorunum', 'Appearance', 'palet'], ['dil', 'Language', 'dil'], ['eklentiler', 'Plugins', 'eklenti'], ['ag', 'Network', 'ag']],
@@ -184,7 +184,7 @@ const R = {
       kategoriler: [['yazilim', 'Yazılım'], ['guvenlik', 'Siber Güvenlik'], ['etkinlik', 'Etkinlikler ve Duyurular'], ['genel', 'Genel']],
       konular: [
         {
-          kat: 'yazilim', baslik: 'Go ile eşten eşe uygulama geliştirirken dikkat edilmesi gerekenler', yazar: 'zeynep', zaman: '2 sa önce',
+          kat: 'yazilim', baslik: 'Go ile eşten eşe uygulama geliştirirken dikkat edilmesi gerekenler', yazar: 'ece', zaman: '2 sa önce',
           govde: [
             'Merhaba! libp2p ile küçük bir proje yapıyorum. Bağlantı kurulduktan sonra bir mesajın gerçekten söylediği kişiden geldiğini nasıl denetliyorsunuz?',
             'Şu an şöyle yapıyorum:',
@@ -192,24 +192,24 @@ const R = {
             { baglanti: 'https://libp2p.io/', once: 'libp2p hakkında: ' },
           ],
           yanitlar: [
-            ['mehmet', '1 sa önce', 'Ben de aynı yöntemi kullanıyorum. Mesaj kimliğini imzalı içerikten türetmek tekrarlanan mesajları da ayıklıyor.'],
+            ['kaan', '1 sa önce', 'Ben de aynı yöntemi kullanıyorum. Mesaj kimliğini imzalı içerikten türetmek tekrarlanan mesajları da ayıklıyor.'],
             ['deniz', '40 dk önce', 'Bağlantı başına bir oturum anahtarına da bakmaya değer.'],
           ],
         },
         {
           kat: 'guvenlik', baslik: 'Kuantum bilgisayarlar şifrelemeyi ne zaman kırar?', yazar: 'deniz', zaman: '5 sa önce',
           govde: ['Tahminlerinizi merak ediyorum. Ed25519 kuantuma dayanıklı değil; böyle bir ağın neyi değiştirmesi gerekirdi?'],
-          yanitlar: [['zeynep', '4 sa önce', 'Yakında değil bence. Hem her mesaj imza yöntemini anahtarıyla zaten belli ediyor; sonradan değiştirilebilir.']],
+          yanitlar: [['ece', '4 sa önce', 'Yakında değil bence. Hem her mesaj imza yöntemini anahtarıyla zaten belli ediyor; sonradan değiştirilebilir.']],
         },
         {
-          kat: 'etkinlik', baslik: 'Bu hafta sonu açık kaynak oyun gecesi?', yazar: 'mehmet', zaman: 'dün',
+          kat: 'etkinlik', baslik: 'Bu hafta sonu açık kaynak oyun gecesi?', yazar: 'kaan', zaman: 'dün',
           govde: ['Katılmak isteyen? Yaptığımız bölümleri paylaşmak için bir DeltaX grubu kuracağım.'],
           yanitlar: [],
         },
         {
-          kat: 'genel', baslik: 'Çalışırken dinlediğiniz albümler', yazar: 'ayşe', zaman: 'dün',
+          kat: 'genel', baslik: 'Çalışırken dinlediğiniz albümler', yazar: 'ada', zaman: 'dün',
           govde: ['Paylaşın! Bu hafta benimkiler çoğunlukla ambient.'],
-          yanitlar: [['umut', 'dün', 'Sözsüz olan her şey. Film müzikleri iyi gidiyor.'], ['mehmet', '20 sa önce', 'Her seferinde eski caz plakları.']],
+          yanitlar: [['umut', 'dün', 'Sözsüz olan her şey. Film müzikleri iyi gidiyor.'], ['kaan', '20 sa önce', 'Her seferinde eski caz plakları.']],
         },
         {
           kat: 'genel', baslik: 'AND’a hoş geldin', yazar: 'umut', zaman: '2 gün önce',
@@ -223,17 +223,17 @@ const R = {
       gun: 'Bugün',
       yaz: 'Herkese açık bir ileti yaz…', gonder: 'Gönder',
       iletiler: [
-        ['21:04', 'zeynep', 'yeni DeltaX’teki dal görünümünü deneyen oldu mu?'],
-        ['21:05', 'mehmet', 'evet, katlanan farklar büyük dosyaları okunur yapıyor'],
+        ['21:04', 'ece', 'yeni DeltaX’teki dal görünümünü deneyen oldu mu?'],
+        ['21:05', 'kaan', 'evet, katlanan farklar büyük dosyaları okunur yapıyor'],
         ['21:07', 'deniz', 'Rust kategorisi var mı?'],
-        ['21:07', 'zeynep', '34 kategori var, Rust da içinde'],
+        ['21:07', 'ece', '34 kategori var, Rust da içinde'],
         ['21:09', 'umut', 'hoş geldin deniz'],
-        ['21:12', 'ayşe', 'Ayarlar › Dil’den arayüzü İngilizceye aldım, gayet iyi'],
+        ['21:12', 'ada', 'Ayarlar › Dil’den arayüzü İngilizceye aldım, gayet iyi'],
       ],
     },
     ozelChat: {
       yeni: 'Yeni konuşma', listeEtiket: 'Konuşmalar', yaz: 'Bir mesaj yaz…', gonder: 'Gönder',
-      konusmalar: [['zeynep', 'oyun gecesinde görüşür müyüz?', 2], ['mehmet', 'bölüm dosyasını gönderdim', 0], ['deniz', 'teşekkürler!', 0]],
+      konusmalar: [['ece', 'oyun gecesinde görüşür müyüz?', 2], ['kaan', 'bölüm dosyasını gönderdim', 0], ['deniz', 'teşekkürler!', 0]],
       iletiler: [['gelen', 'DeltaX grubunun davetini aldın mı?', '20:41'], ['giden', 'evet, bir dakika önce katıldım', '20:43'], ['gelen', 'harika, ilk bölüm şimdiden içinde', '20:44'], ['gelen', 'oyun gecesinde görüşür müyüz?', '20:45']],
     },
     site: {
@@ -254,7 +254,7 @@ const R = {
       yol: ['Gruplar', 'oyun-gecesi', 'bolumler'],
       ozet: [['Dal', 'main'], ['Değişiklikler', '3 dosya'], ['Önde', '1 commit'], ['Üyeler', '3 · 2 çevrimiçi']],
       sonBaslik: 'Son commit’ler',
-      commitler: [['a41c9e2', 'Buz bölümü eklendi', 'mehmet', '2 sa önce'], ['7b02d1f', '2. bölümdeki kapı düzeltildi', 'zeynep', 'dün'], ['e9f3a07', 'İlk iki bölüm', 'mehmet', '2 gün önce']],
+      commitler: [['a41c9e2', 'Buz bölümü eklendi', 'kaan', '2 sa önce'], ['7b02d1f', '2. bölümdeki kapı düzeltildi', 'ece', 'dün'], ['e9f3a07', 'İlk iki bölüm', 'kaan', '2 gün önce']],
     },
     ayarlar: {
       sekmeler: [['profil', 'Profil', 'profil'], ['gorunum', 'Görünüm', 'palet'], ['dil', 'Dil', 'dil'], ['eklentiler', 'Eklentiler', 'eklenti'], ['ag', 'Ağ', 'ag']],

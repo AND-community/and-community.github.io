@@ -899,76 +899,130 @@ h1, h2, h3 { text-wrap: balance; }
 
 .t-amblem .g { color: var(--sel); }
 
-/* Kopyanın altı: açıklama ve tema seçimi */
+/* Kopyanın altı: açıklama ve tema seçimi. Tema kartları AND'ın Ayarlar ›
+   Görünüm ekranındakilerin aynısıdır (bkz. .p-tema-karti); sayfanın
+   yüzeylerinde durdukları için renkleri sayfanın değişkenlerinden gelir. */
 
 .ekran-alt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 4ch;
+  display: grid;
+  gap: 2.5rem;
   margin-top: 1.25rem;
-  font-size: 0.9375rem;
 }
 
 .ekran-not {
   max-width: 60ch;
   margin: 0;
   color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .ekran-not code { color: var(--soft); white-space: nowrap; }
 
 .tema-sec {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .tema-sec legend {
-  float: left;
-  margin-right: 0.5rem;
   padding: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.tema-aciklama {
+  max-width: 64ch;
+  margin: 0.35rem 0 1.25rem;
   color: var(--muted);
+  font-size: 0.9375rem;
 }
 
-.tema-sec button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: var(--soft);
-  font-size: 0.875rem;
+.tema-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tema-karti {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 4%, #0e0e11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+  transition: border-color 0.12s, transform 0.12s;
 }
 
-.tema-sec button:hover {
-  border-color: var(--accent);
-  color: var(--text);
+.tema-karti:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
-.tema-sec button[aria-pressed="true"] {
+.tema-karti[aria-pressed="true"] {
   border-color: var(--accent);
-  background: color-mix(in oklab, var(--accent) 16%, transparent);
-  color: var(--text);
+  box-shadow: 0 0 0 1px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.tema-onizleme {
+  --onizleme-zemin: color-mix(in srgb, var(--onizleme-vurgu) 7%, #0a0a0c);
+  display: block;
+  height: 76px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--onizleme-zemin);
+}
+
+.tema-onizleme svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tema-onizleme path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tema-onizleme .aktarma { fill: #ffffff; stroke: var(--onizleme-zemin); stroke-width: 2.5; }
+.tema-onizleme .durak { stroke: var(--onizleme-zemin); stroke-width: 2.5; }
+.tema-onizleme .sen { stroke: #ffffff; stroke-width: 2.5; }
+
+.tema-adi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 10px 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
-/* Örnek renk: işaretlemedeki ██ yerine küçük bir daire. */
-.ornek {
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  background: var(--o);
-  font-size: 0;
+.tema-isaret {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--accent);
+  visibility: hidden;
+}
+
+.tema-karti[aria-pressed="true"] .tema-isaret { visibility: visible; }
+
+@media (max-width: 64rem) {
+  .tema-izgarasi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .tema-izgarasi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tema-onizleme { height: 64px; }
 }
 
 /* ─── Bölümler ──────────────────────────────────────────────────────────────

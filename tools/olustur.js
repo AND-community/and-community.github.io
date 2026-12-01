@@ -118,6 +118,7 @@ const M = {
     ekranBaslik: 'AND’s desktop window',
     ekranNot: 'This is AND’s desktop window, drawn in HTML with the app’s own colours and text. Pick a screen in the sidebar, open a topic or try a theme. AND also has a full-screen terminal interface: `and --terminal`.',
     tema: 'Theme',
+    temaAciklama: 'The same ten themes as in AND’s Settings › Appearance. The one you pick colours this page and the window above, and this browser remembers it.',
     menu: 'Menu',
     ag: {
       etiket: 'A network of computers running AND, connected to each other with nothing in the middle. A message you send hops from computer to computer until everyone has it.',
@@ -229,6 +230,7 @@ const M = {
     ekranBaslik: 'AND’ın masaüstü penceresi',
     ekranNot: 'Bu, AND’ın masaüstü penceresi; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Kenar çubuğundan bir ekran seç, bir konu aç ya da bir tema dene. AND’ın tam ekran bir terminal arayüzü de var: `and --terminal`.',
     tema: 'Tema',
+    temaAciklama: 'AND’ın Ayarlar › Görünüm ekranındaki on tema. Seçtiğin tema bu sayfayı ve yukarıdaki pencereyi boyar; bu tarayıcı onu hatırlar.',
     menu: 'Menü',
     ag: {
       etiket: 'Birbirine bağlı, AND çalıştıran bilgisayarlardan oluşan bir ağ; ortada hiçbir şey yok. Gönderdiğin bir mesaj bilgisayardan bilgisayara atlayarak herkese ulaşır.',
@@ -352,7 +354,7 @@ const GENIS_OZELLIKLER = [0, 7, 11];
 const AG_DUGUMLERI = [
   // [yarıçap, açı (derece, 0 = sağ, saat yönünde), ad]
   [150, -75], [156, -15, 'deniz'], [142, 45], [150, 105], [146, 165, 'sen'], [152, 225],
-  [234, -105], [238, -45, 'zeynep'], [226, 15], [236, 75, 'mehmet'], [228, 135], [240, 195, 'ayşe'],
+  [234, -105], [238, -45, 'ece'], [226, 15], [236, 75, 'kaan'], [228, 135], [240, 195, 'ada'],
 ];
 const AG_BAGLARI = [
   [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0],
@@ -496,7 +498,13 @@ function altBilgi(m) {
 function sayfa(dil) {
   const m = M[dil];
   const kopyalaMetni = dil === 'en' ? 'Copy' : 'Kopyala';
-  const temaDugmeleri = TEMALAR.map((t, i) => `<button type="button" data-tema-sec="${t.id}" aria-pressed="${i === 0}"><span class="ornek" style="--o:${t.renk[0]}" aria-hidden="true">██</span>${e(t[dil])}</button>`).join('');
+  // Tema kartları AND'ın Ayarlar › Görünüm ekranındakilerle aynı: her temanın
+  // kendi renkleriyle çizilmiş küçük bir hat haritası, altında adı ve seçiliyse
+  // bir onay işareti (tools/pencere.js temaKarti).
+  const temaDugmeleri = TEMALAR.map((t, i) => {
+    const [vurgu, secim, isim, rozet] = t.renk;
+    return `<button type="button" class="tema-karti" data-tema-sec="${t.id}" aria-pressed="${i === 0}" style="--onizleme-vurgu:${vurgu}"><span class="tema-onizleme"><svg viewBox="0 0 160 64" aria-hidden="true"><path d="M8 14H152" stroke="${isim}"/><path d="M90 6V58" stroke="${secim}"/><path d="M8 50H50L74 26H152" stroke="${vurgu}"/><circle class="aktarma" cx="90" cy="14" r="5"/><circle class="durak" cx="130" cy="26" r="4" fill="${rozet}"/><circle class="sen" cx="90" cy="26" r="7" fill="${vurgu}"/></svg></span><span class="tema-adi">${e(t[dil])}${simge('tamam', 'tema-isaret')}</span></button>`;
+  }).join('');
   const o = m.ozellik, n = m.nasil, ku = m.kurulum, g = m.guvenlik, p = m.projeler, s = m.sorular, ka = m.katki;
   const guvenlikListesi = g.liste.map(([dt, dd]) => [dt, e(dd)]);
   const anahtarSatiri = `<div class="anahtar"><span class="soluk">${e(g.anahtar)}</span><code id="imza-anahtari">${IMZA_ANAHTARI}</code><button type="button" class="kopyala" data-kopyala="imza-anahtari">${kopyalaMetni}</button></div>`;
@@ -522,7 +530,11 @@ ${agCizimi(m)}
 ${pencere(dil, { e, SURUM, DEPO, TEMALAR })}
 <div class="ekran-alt">
 <p class="ekran-not">${kod(m.ekranNot)}</p>
-<fieldset class="tema-sec"><legend>${e(m.tema)}</legend>${temaDugmeleri}</fieldset>
+<fieldset class="tema-sec">
+<legend>${e(m.tema)} <span class="soluk" aria-hidden="true">·</span> <span data-tema-adi>${e(TEMALAR[0][dil])}</span></legend>
+<p class="tema-aciklama">${e(m.temaAciklama)}</p>
+<div class="tema-izgarasi">${temaDugmeleri}</div>
+</fieldset>
 </div>
 </section>
 ${bolum(o, e(o.giris), `<dl class="ozellikler">${o.liste.map(([dt, dd], i) => `<div class="ozellik${GENIS_OZELLIKLER.includes(i) ? ' genis' : ''}">${simge(OZELLIK_SIMGELERI[i], 'ozellik-simge')}<dt>${e(dt)}</dt><dd>${kod(dd)}</dd></div>`).join('')}</dl>`)}
