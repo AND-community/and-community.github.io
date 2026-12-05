@@ -109,7 +109,7 @@ denetim('temalar-kontrast', () => {
 
 // ─── Ana ekran kopyası: AND'ın masaüstü penceresi ───────────────────────────
 
-const EKRANLAR = ['forum', 'sohbet', 'ozel_chat', 'site', 'deltax', 'ayarlar', 'hakkinda'];
+const EKRANLAR = ['forum', 'ozel_chat', 'site', 'deltax', 'ayarlar', 'hakkinda'];
 const SEKMELER = ['profil', 'gorunum', 'dil', 'eklentiler', 'ag'];
 
 // etiketler, sınıf listesinde `sinif` olan açılış etiketlerinin özniteliklerini
@@ -201,16 +201,14 @@ denetim('metin-terminal', () => {
   }
 });
 
-denetim('metin-konu-ac', () => {
+denetim('metin-forum-gomulu', () => {
   for (const [dil, html] of Object.entries(sayfalar)) {
     const kod = /<code id="derleme-komutlari">([\s\S]*?)<\/code>/.exec(html);
     bekle(kod, `${dil}: derleme komutları yok`);
     bekle(!kod[1].includes('konu_ac'), `${dil}: derleme komutlarında konu_ac var`);
-    bekle(kod[1].includes('Eklentiler/forum/and-plugin-forum'), `${dil}: forum eklentisi derlenmiyor`);
-    // konu_ac forum eklentisine katıldı: ayrı bir proje ya da eklenti olarak
-    // hiçbir yerde anılmaz; konu açma Forum'un açıklamasındadır.
+    bekle(!kod[1].includes('and-plugin-forum'), `${dil}: forum artık gömülü, ayrı derlenmemeli`);
     bekle(!html.includes('konu_ac'), `${dil}: sayfada konu_ac geçiyor`);
-    bekle(/opening new topics and drafts|yeni konu açma ve taslaklar/.test(html), `${dil}: Forum eklentisinin açıklamasında konu açma yok`);
+    bekle(!html.includes('data-ekran="sohbet"'), `${dil}: genel sohbet kaldırıldı`);
   }
 });
 

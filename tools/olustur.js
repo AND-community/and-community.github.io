@@ -109,13 +109,13 @@ const M = {
   en: {
     dil: 'en', yerel: 'en_US', yol: '/', diger: { dil: 'tr', yol: '/tr/', ad: 'Türkçe' },
     baslik: 'AND: a forum with no server in the middle',
-    aciklama: 'AND is a free, open-source forum, chat and personal-site network with a desktop app and a terminal interface. It is peer to peer: no accounts and no central server.',
+    aciklama: 'AND is a free, open-source peer-to-peer forum and personal-site network for desktop, Android and terminal. No accounts and no central server.',
     ogResim: '/assets/img/og.png',
     ogAlt: 'The AND emblem and the line: a forum with no server in the middle.',
     atla: 'Skip to content', ana: 'AND home', navEtiket: 'Main', altNavEtiket: 'Footer',
     nav: [['features', 'What’s in it'], ['how-it-works', 'How it works'], ['get-and', 'Get AND'], ['security', 'Security'], ['questions', 'Questions']],
     h1: 'A forum with no server in the middle.',
-    ozet: 'AND opens in its own window on your computer, or in the terminal. Topics, chat and private messages travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
+    ozet: 'AND opens in its own window on your computer, on Android, or in the terminal. Forum topics, replies and private messages travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
     cta1: 'Get AND', cta2: 'Source code on GitHub',
     ekranBaslik: 'AND’s desktop window',
     ekranNot: 'This is AND’s desktop window, drawn in HTML with the app’s own colours and text. Pick a screen in the sidebar, open a topic or try a theme. AND also has a full-screen terminal interface: `and --terminal`.',
@@ -132,8 +132,8 @@ const M = {
       giris: 'Everything here runs on your computer and on the computers of the people you talk to.',
       liste: [
         ['Desktop and terminal', 'AND opens in its own window, with a sidebar, a quick-access palette (Ctrl+K) and its plugins inside. It also has a full-screen terminal interface; both use the same identity and data.'],
-        ['Forum', '34 categories. A topic reaches peers the moment it’s posted and deletes itself after 5 days.'],
-        ['Chat', 'One public channel. Messages are signed, not encrypted, and kept for 48 hours.'],
+        ['Forum', 'Built directly into AND on desktop, mobile and terminal — 34 categories, topic creation, replies and drafts. A topic reaches peers the moment it’s posted and deletes itself after 5 days.'],
+        ['Android app', 'Runs the full peer-to-peer node on your phone with the built-in Forum, native notifications and background sync.'],
         ['Private messages', 'Sent straight to the other person over an encrypted connection. If they’re offline, AND keeps the message and delivers it when they’re back, for up to 7 days.'],
         ['Files', 'Send a file to a peer. Nothing arrives without the recipient’s approval, and interrupted transfers resume.'],
         ['Personal site', 'Publish up to 20 pages of your own. They’re signed and synced like the forum, and your edits reach everyone.'],
@@ -141,8 +141,8 @@ const M = {
         ['Plugins', 'Separate programs that extend AND, grouped by category. In the desktop app the bundled ones run inside AND’s window and are drawn with AND’s own components; on Windows, terminal plugins run inside the window too. Each asks for the permissions it needs the first time you open it; add more from a folder, an archive or an https address with `and plugin install`.'],
         ['Themes and languages', 'Ten built-in themes and a custom accent colour, and an interface in Turkish, English, German, Spanish, French and Russian.'],
         ['Updates', 'Official releases update themselves and their plugins, and only after the release’s signature checks out.'],
-        ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum, chat and site content searchable from the terminal.`],
-        ['VS Code', 'The AND extension for VS Code brings the forum, chat, private messages and DeltaX into the editor; its Forum tab updates live. Turn the connection on in AND’s Settings › Plugins.'],
+        ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum and site content searchable from the terminal.`],
+        ['VS Code', 'The AND extension for VS Code brings the forum, private messages and DeltaX into the editor; its Forum tab updates live. Turn the connection on in AND’s Settings › Plugins.'],
       ],
     },
     nasil: {
@@ -151,7 +151,7 @@ const M = {
       adimlar: [
         ['You post a topic.', 'AND signs it with your key and publishes it to the nodes you’re connected to.'],
         ['The nodes pass it on.', 'Every node checks the signature before storing anything, and discards messages that are unsigned or have been altered.'],
-        ['Each node keeps its own copy', 'in a local database. Topics delete themselves after 5 days, chat messages after 48 hours.'],
+        ['Each node keeps its own copy', 'in a local database. Topics delete themselves after 5 days.'],
         ['A node that was offline catches up', 'when it reconnects, by syncing the history it missed directly with its peers.'],
       ],
       cizimEtiket: 'Diagram: you send a topic to node A and node B; node A passes it on to node C; node D, which was offline, later syncs it from node B.',
@@ -160,10 +160,10 @@ const M = {
     },
     kurulum: {
       id: 'get-and', baslik: 'Get AND',
-      giris: 'AND runs on Windows, Linux and macOS. On Windows it opens in its own window; on Linux and macOS the same interface opens in your browser. In any terminal, `and --terminal` opens the terminal interface.',
+      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it opens in its own window (and can stay running in the system tray); on Linux and macOS the same interface opens in your browser. In any terminal, `and --terminal` opens the terminal interface.',
       yedek: `Every release has a ready-to-run archive for each platform on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
-      derle: 'You need Go 1.26.4 or later. These commands build AND and its Forum plugin, which draws the forum:',
+      derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
       derleSon: `On Windows, add .exe to the output names and run and.exe. The ${a(`${DEPO}#building-from-source`, 'README')} covers every plugin and build option.`,
     },
     guvenlik: {
@@ -171,8 +171,8 @@ const M = {
       giris: 'AND is built so that you don’t have to trust a server, and it tells you plainly what others can see.',
       liste: [
         ['Your identity', 'An Ed25519 key pair made on your computer from 128 bits of randomness and stored encrypted with your password (Argon2id and AES-256-GCM). The 32-character recovery code you get when you create it is the only way to restore it.'],
-        ['Signatures', 'Every topic, reply, chat message and moderation decision is signed. Nodes reject anything that’s unsigned or has been altered.'],
-        ['What’s public', 'Topics, replies, chat, profiles and personal sites are public: they spread to other nodes and are stored there. AND is pseudonymous, not anonymous; the nodes you connect to can see your IP address.'],
+        ['Signatures', 'Every topic, reply and moderation decision is signed. Nodes reject anything that’s unsigned or has been altered.'],
+        ['What’s public', 'Topics, replies, profiles and personal sites are public: they spread to other nodes and are stored there. AND is pseudonymous, not anonymous; the nodes you connect to can see your IP address.'],
         ['Private messages', 'They travel over a direct, encrypted connection, and your message history is stored encrypted on your computer.'],
         ['Updates', 'Before replacing anything, an official release checks the release’s SHA-256 checksums and their Ed25519 signature. Builds you make from source never update themselves.'],
         ['Plugins', 'Each plugin runs as a separate program with its own API key and only the permissions you approved. AND checks the screens a plugin sends before drawing them.'],
@@ -186,7 +186,7 @@ const M = {
       id: 'projects', baslik: 'Projects',
       giris: `AND is split into a few repositories in the ${a(ORG, 'AND-community')} organisation on GitHub.`,
       liste: [
-        ['AND', DEPO, 'the app, with the Forum, Admin Panel, Private Chat, Website and example plugins and the VS Code extension'],
+        ['AND', DEPO, 'the app with built-in Forum for desktop, Android and terminal, plus Admin Panel, Private Chat, Website and example plugins and the VS Code extension'],
         ['DeltaX', `${ORG}/DeltaX`, 'private groups with their own version control'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Search Engine'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'this website'],
@@ -197,10 +197,10 @@ const M = {
       liste: [
         ['Is AND anonymous?', 'No. AND is pseudonymous: you appear under a name and a key rather than your real identity, but the nodes you connect to can see your IP address. AND doesn’t hide it for you.'],
         ['Do I need a server, a domain or an account?', 'No. Install AND, pick a name and a password, and you’re on the network. Every node is both a client and a server.'],
-        ['How long do posts stay?', 'Topics delete themselves 5 days after they’re posted, chat messages after 48 hours. Content that has already spread can’t be guaranteed to disappear from every node.'],
+        ['How long do posts stay?', 'Topics delete themselves 5 days after they’re posted. Content that has already spread can’t be guaranteed to disappear from every node.'],
         ['I forgot my password.', 'On the login screen click “Restore your identity” (ctrl+r in the terminal interface) and type your recovery code. AND restores your identity and asks for a new password.'],
         ['I lost my recovery code.', 'If you still know your password, open the terminal interface (`and --terminal`), go to Settings, then the Info tab, and press m to show the code. If you’ve lost both, nobody can restore your identity: it never leaves your computer.'],
-        ['Which systems does it run on?', 'Windows, Linux and macOS. On Windows AND opens in its own window through WebView2, which comes with Windows 10 and 11; on Linux and macOS the same interface opens in your default browser, and the terminal interface works in any terminal. Releases are built for x86-64 on all three, and for ARM64 on Linux and macOS.'],
+        ['Which systems does it run on?', 'Windows, Linux, macOS and Android. On Windows AND opens in its own window through WebView2 (with background system tray support); on Linux and macOS the same interface opens in your default browser, and the terminal interface works in any terminal. On Android it runs as a standalone app with built-in Forum and background sync.'],
         ['Is it free?', 'Yes. AND is free software under the GNU AGPL-3.0: you can use, study, change and share it. If you run a modified version for others over a network, you have to offer them its source code.'],
         ['Can I write my own plugin?', `Yes. A plugin is a separate program that talks to AND over a local HTTP API with its own key, and can show its screens with AND’s own components. <code>and plugin new</code> creates a working project; the ${a(`${DOSYA}/PLUGINS.md`, 'plugin guide')} explains the rest.`],
         ['Who moderates?', 'The founder, whose key is built into AND, and the moderators the founder appoints with signed certificates, which can be revoked at any time. They can delete topics early and ban peers; every node checks each decision’s signature.'],
@@ -220,13 +220,13 @@ const M = {
   tr: {
     dil: 'tr', yerel: 'tr_TR', yol: '/tr/', diger: { dil: 'en', yol: '/', ad: 'English' },
     baslik: 'AND: ortada sunucu olmayan bir forum',
-    aciklama: 'AND, masaüstü uygulaması ve terminal arayüzü olan ücretsiz ve açık kaynaklı bir forum, sohbet ve kişisel site ağıdır. Eşten eşe çalışır: hesap yok, merkezi sunucu yok.',
+    aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı, eşten eşe bir forum ve kişisel site ağıdır. Hesap yok, merkezi sunucu yok.',
     ogResim: '/assets/img/og-tr.png',
     ogAlt: 'AND amblemi ve “Ortada sunucu olmayan bir forum.” cümlesi.',
     atla: 'İçeriğe geç', ana: 'AND ana sayfa', navEtiket: 'Ana menü', altNavEtiket: 'Alt bilgi',
     nav: [['neler-var', 'Neler var'], ['nasil-calisir', 'Nasıl çalışır'], ['kurulum', 'Kurulum'], ['guvenlik', 'Güvenlik'], ['sorular', 'Sorular']],
     h1: 'Ortada sunucu olmayan bir forum.',
-    ozet: 'AND bilgisayarında kendi penceresinde ya da terminalde açılır. Konular, sohbet ve özel mesajlar onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
+    ozet: 'AND bilgisayarında kendi penceresinde, Android’de ya da terminalde açılır. Forum konuları, yanıtlar ve özel mesajlar onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
     cta1: 'AND’ı kur', cta2: 'GitHub’da kaynak kodu',
     ekranBaslik: 'AND’ın masaüstü penceresi',
     ekranNot: 'Bu, AND’ın masaüstü penceresi; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Kenar çubuğundan bir ekran seç, bir konu aç ya da bir tema dene. AND’ın tam ekran bir terminal arayüzü de var: `and --terminal`.',
@@ -243,8 +243,8 @@ const M = {
       giris: 'Buradaki her şey senin bilgisayarında ve konuştuğun kişilerin bilgisayarlarında çalışır.',
       liste: [
         ['Masaüstü ve terminal', 'AND kendi penceresinde açılır: kenar çubuğu, hızlı erişim paleti (Ctrl+K) ve eklentileri içinde. Tam ekran bir terminal arayüzü de vardır; ikisi aynı kimliği ve verileri kullanır.'],
-        ['Forum', '34 kategori. Bir konu yazıldığı anda eşlere ulaşır ve 5 gün sonra kendiliğinden silinir.'],
-        ['Sohbet', 'Herkese açık tek bir kanal. Mesajlar imzalıdır, şifreli değildir ve 48 saat tutulur.'],
+        ['Forum', 'Masaüstü, mobil ve terminalde doğrudan AND’ın içine gömülüdür — 34 kategori, konu açma, yanıtlar ve taslaklar. Bir konu yazıldığı anda eşlere ulaşır ve 5 gün sonra kendiliğinden silinir.'],
+        ['Android uygulaması', 'Tam Go P2P düğümünü telefonunda çalıştırır; yerleşik Forum, yerel bildirimler ve arka plan eşitlemesiyle birlikte gelir.'],
         ['Özel mesajlar', 'Şifreli bir bağlantıyla doğrudan karşındakine gider. Karşındaki çevrimdışıysa AND mesajı saklar ve 7 güne kadar, bağlandığında iletir.'],
         ['Dosyalar', 'Bir eşe dosya gönder. Alıcı onaylamadan hiçbir şey gelmez; yarıda kalan aktarım kaldığı yerden sürer.'],
         ['Kişisel site', 'Kendine ait en çok 20 sayfa yayınla. Sayfalar forum gibi imzalanır ve senkronlanır; yaptığın düzenlemeler herkese ulaşır.'],
@@ -252,8 +252,8 @@ const M = {
         ['Eklentiler', 'AND’ı genişleten, kategorilere ayrılmış ayrı programlar. Masaüstü uygulamasında AND’la gelenler AND’ın penceresinin içinde, AND’ın kendi bileşenleriyle çizilerek çalışır; Windows’ta terminal eklentileri de pencerenin içinde çalışır. Her biri ihtiyaç duyduğu izinleri ilk açtığında sorar; yenilerini bir klasörden, arşivden ya da https adresinden `and eklenti kur` ile eklersin.'],
         ['Temalar ve diller', 'On yerleşik tema ve özel vurgu rengi; arayüz Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça.'],
         ['Güncellemeler', 'Resmi sürümler kendini ve eklentilerini günceller; bunu yalnızca sürümün imzası doğrulandıktan sonra yapar.'],
-        ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum, sohbet ve site içeriğini terminalden aranabilir kılar.`],
-        ['VS Code', 'AND’ın VS Code uzantısı forumu, sohbeti, özel mesajları ve DeltaX’i düzenleyiciye getirir; Forum sekmesi canlı güncellenir. Bağlantıyı AND’da Ayarlar › Eklentiler’den açarsın.'],
+        ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum ve site içeriğini terminalden aranabilir kılar.`],
+        ['VS Code', 'AND’ın VS Code uzantısı forumu, özel mesajları ve DeltaX’i düzenleyiciye getirir; Forum sekmesi canlı güncellenir. Bağlantıyı AND’da Ayarlar › Eklentiler’den açarsın.'],
       ],
     },
     nasil: {
@@ -262,7 +262,7 @@ const M = {
       adimlar: [
         ['Bir konu yazarsın.', 'AND onu anahtarınla imzalar ve bağlı olduğun düğümlere yayınlar.'],
         ['Düğümler onu iletir.', 'Her düğüm bir şeyi kaydetmeden önce imzasını denetler; imzasız ya da değiştirilmiş mesajları atar.'],
-        ['Her düğüm kendi kopyasını', 'yerel bir veritabanında tutar. Konular 5 gün, sohbet mesajları 48 saat sonra kendiliğinden silinir.'],
+        ['Her düğüm kendi kopyasını', 'yerel bir veritabanında tutar. Konular 5 gün sonra kendiliğinden silinir.'],
         ['Çevrimdışı olan bir düğüm', 'yeniden bağlandığında, kaçırdığı geçmişi eşleriyle doğrudan senkronlayarak yetişir.'],
       ],
       cizimEtiket: 'Diyagram: Konuyu düğüm A’ya ve düğüm B’ye gönderiyorsun; düğüm A onu düğüm C’ye iletiyor; çevrimdışı olan düğüm D konuyu sonra düğüm B’den senkronluyor.',
@@ -271,10 +271,10 @@ const M = {
     },
     kurulum: {
       id: 'kurulum', baslik: 'Kurulum',
-      giris: 'AND, Windows, Linux ve macOS’ta çalışır. Windows’ta kendi penceresinde açılır; Linux ve macOS’ta aynı arayüz tarayıcında açılır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
+      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta kendi penceresinde açılır (ve sistem tepsisinde arka planda çalışabilir); Linux ve macOS’ta aynı arayüz tarayıcında açılır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
       yedek: `Her sürümde her platform için açılıp çalıştırılmaya hazır bir arşiv vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
-      derle: 'Go 1.26.4 ya da üzeri gerekir. Bu komutlar AND’ı ve forumu çizen Forum eklentisini derler:',
+      derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
       derleSon: `Windows’ta derlenen dosya adlarına .exe ekle ve and.exe’yi çalıştır. Bütün eklentiler ve derleme seçenekleri ${a(`${DOSYA}/README.tr.md#kaynaktan-derleme`, 'README’de')}.`,
     },
     guvenlik: {
@@ -282,8 +282,8 @@ const M = {
       giris: 'AND, bir sunucuya güvenmek zorunda kalmaman için tasarlandı ve başkalarının neyi görebildiğini açıkça söyler.',
       liste: [
         ['Kimliğin', 'Bilgisayarında 128 bit rastgelelikten üretilen bir Ed25519 anahtar çifti; parolanla şifrelenerek (Argon2id ve AES-256-GCM) saklanır. Kimliği oluştururken aldığın 32 karakterlik kurtarma kodu, onu geri getirmenin tek yoludur.'],
-        ['İmzalar', 'Her konu, yanıt, sohbet mesajı ve moderasyon kararı imzalanır. Düğümler imzasız ya da değiştirilmiş her şeyi reddeder.'],
-        ['Herkese açık olan', 'Konular, yanıtlar, sohbet, profiller ve kişisel siteler herkese açıktır: diğer düğümlere yayılır ve orada saklanır. AND anonim değil, takma adlıdır; bağlandığın düğümler IP adresini görebilir.'],
+        ['İmzalar', 'Her konu, yanıt ve moderasyon kararı imzalanır. Düğümler imzasız ya da değiştirilmiş her şeyi reddeder.'],
+        ['Herkese açık olan', 'Konular, yanıtlar, profiller ve kişisel siteler herkese açıktır: diğer düğümlere yayılır ve orada saklanır. AND anonim değil, takma adlıdır; bağlandığın düğümler IP adresini görebilir.'],
         ['Özel mesajlar', 'Doğrudan, şifreli bir bağlantıyla gider; mesaj geçmişin bilgisayarında şifreli saklanır.'],
         ['Güncellemeler', 'Resmi bir sürüm, hiçbir şeyi değiştirmeden önce sürümün SHA-256 özetlerini ve onların Ed25519 imzasını denetler. Kaynaktan derlediğin sürümler kendini hiç güncellemez.'],
         ['Eklentiler', 'Her eklenti kendi API anahtarıyla, yalnızca senin onayladığın izinlerle ayrı bir program olarak çalışır. AND, bir eklentinin gönderdiği ekranları çizmeden önce denetler.'],
@@ -297,7 +297,7 @@ const M = {
       id: 'projeler', baslik: 'Projeler',
       giris: `AND, GitHub’daki ${a(ORG, 'AND-community')} organizasyonunda birkaç depoya ayrılmıştır.`,
       liste: [
-        ['AND', DEPO, 'uygulamanın kendisi; Forum, Yönetici Paneli, Özel Chat, Site ve örnek eklentiler ile VS Code uzantısı'],
+        ['AND', DEPO, 'masaüstü, Android ve terminal için yerleşik Forum’lu ana uygulama; Yönetici Paneli, Özel Chat, Site ve örnek eklentiler ile VS Code uzantısı'],
         ['DeltaX', `${ORG}/DeltaX`, 'kendi sürüm kontrol sistemiyle özel gruplar'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Arama Motoru'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'bu web sitesi'],
@@ -308,10 +308,10 @@ const M = {
       liste: [
         ['AND anonim mi?', 'Hayır. AND takma adlıdır: gerçek kimliğinle değil bir ad ve bir anahtarla görünürsün, ama bağlandığın düğümler IP adresini görebilir. AND bunu senin için gizlemez.'],
         ['Sunucu, alan adı ya da hesap gerekiyor mu?', 'Hayır. AND’ı kur, bir ad ve parola seç; ağdasın. Her düğüm hem istemci hem sunucudur.'],
-        ['Yazılanlar ne kadar kalır?', 'Konular yazıldıktan 5 gün, sohbet mesajları 48 saat sonra kendiliğinden silinir. Yayılmış bir içeriğin her düğümden silineceği garanti edilemez.'],
+        ['Yazılanlar ne kadar kalır?', 'Konular yazıldıktan 5 gün sonra kendiliğinden silinir. Yayılmış bir içeriğin her düğümden silineceği garanti edilemez.'],
         ['Parolamı unuttum.', 'Giriş ekranında “Kimliğini geri yükle”ye tıkla (terminal arayüzünde ctrl+r) ve kurtarma kodunu yaz. AND kimliğini geri getirir ve yeni bir parola ister.'],
         ['Kurtarma kodumu kaybettim.', 'Parolanı hâlâ biliyorsan terminal arayüzünü aç (`and --terminal`), Ayarlar’da Bilgi sekmesine gel ve kodu göstermek için m’ye bas. İkisini de kaybettiysen kimliğini kimse geri getiremez: bilgisayarından hiç çıkmaz.'],
-        ['Hangi sistemlerde çalışır?', 'Windows, Linux ve macOS. Windows’ta AND, Windows 10 ve 11 ile gelen WebView2 sayesinde kendi penceresinde açılır; Linux ve macOS’ta aynı arayüz varsayılan tarayıcında açılır, terminal arayüzü de her terminalde çalışır. Sürümler üçü için x86-64, Linux ve macOS için ayrıca ARM64 olarak derlenir.'],
+        ['Hangi sistemlerde çalışır?', 'Windows, Linux, macOS ve Android. Windows’ta AND, WebView2 sayesinde kendi penceresinde açılır (sistem tepsisinde arka planda çalışabilir); Linux ve macOS’ta aynı arayüz varsayılan tarayıcında açılır, terminal arayüzü de her terminalde çalışır. Android’de yerleşik Forum ve arka plan eşitlemesiyle bağımsız uygulama olarak çalışır.'],
         ['Ücretsiz mi?', 'Evet. AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsin. Değiştirdiğin bir sürümü ağ üzerinden başkalarına sunarsan kaynak kodunu da onlara sunman gerekir.'],
         ['Kendi eklentimi yazabilir miyim?', `Evet. Eklenti, AND’la yerel bir HTTP API üzerinden kendi anahtarıyla konuşan ve ekranlarını AND’ın kendi bileşenleriyle gösterebilen ayrı bir programdır. <code>and eklenti yeni</code> çalışan bir proje oluşturur; gerisini ${a(`${DOSYA}/EKLENTILER.md`, 'eklenti rehberi')} anlatır.`],
         ['Moderasyonu kim yapar?', 'Anahtarı AND’ın içine gömülü olan kurucu ve kurucunun imzalı sertifikalarla atadığı moderatörler; sertifikalar her an iptal edilebilir. Konuları erken silebilir ve eşleri banlayabilirler; her düğüm her kararın imzasını denetler.'],
@@ -337,6 +337,7 @@ const M = {
 const SIMGE = {
   ...IKONLAR,
   ekran: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  mobil: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 17h.01',
   yenile: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
   menu: 'M4 7h16M4 12h16M4 17h16',
 };
@@ -344,7 +345,7 @@ const simge = (ad, sinif = 'simge') => `<svg class="${sinif}" viewBox="0 0 24 24
 
 // Özellikler ızgarasında her maddenin simgesi (listeyle aynı sırada) ve
 // geniş (iki sütunluk) maddeler.
-const OZELLIK_SIMGELERI = ['ekran', 'forum', 'sohbet', 'kalkan', 'gonder', 'belge', 'muhur', 'eklenti', 'palet', 'yenile', 'ara', 'kod'];
+const OZELLIK_SIMGELERI = ['ekran', 'forum', 'mobil', 'kalkan', 'gonder', 'belge', 'muhur', 'eklenti', 'palet', 'yenile', 'ara', 'kod'];
 const GENIS_OZELLIKLER = [0, 7, 11];
 
 // Girişteki ağ: ortası boş bir halkanın çevresinde AND çalıştıran
@@ -408,7 +409,6 @@ function agCizimi(m) {
 const KOD = `git clone ${DEPO}.git
 cd AND
 go build -o and ./cmd/and
-go build -o Eklentiler/forum/and-plugin-forum ./Eklentiler/forum
 ./and`;
 
 function bas(m) {
@@ -637,7 +637,7 @@ html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; backgrou
 <div class="og-marka"><img src="/assets/img/logo.png" alt=""><pre class="t-amblem" aria-hidden="true">${amblem()}</pre></div>
 <span class="adres">${new URL(SITE).host}</span>
 <h1 data-tr="${e(M.tr.h1)}">${e(M.en.h1)}</h1>
-<p data-tr="Masaüstünde ya da terminalde eşten eşe forum, sohbet ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum, chat and personal sites, on your desktop or in your terminal. Free and open source.</p>
+<p data-tr="Masaüstünde, Android’de ya da terminalde eşten eşe forum ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum and personal sites on desktop, Android and terminal. Free and open source.</p>
 </div>
 <script>if (new URLSearchParams(location.search).get('dil') === 'tr') { document.documentElement.lang = 'tr'; document.querySelectorAll('[data-tr]').forEach((d) => { d.textContent = d.dataset.tr; }); }</script>
 </body>

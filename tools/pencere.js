@@ -52,7 +52,7 @@ const R = {
     kenarEtiket: 'AND sidebar (replica)',
     arama: 'Search or jump to…',
     gruplar: { topluluk: 'Community', iletisim: 'Communication', icerik: 'Content', yonetim: 'Moderation', gelistirme: 'Development' },
-    ogeler: { forum: 'Forum', sohbet: 'Chat', ozel_chat: 'Private Chat', site: 'Website', deltax: 'DeltaX', ayarlar: 'Settings', hakkinda: 'About AND' },
+    ogeler: { forum: 'Forum', ozel_chat: 'Private Chat', site: 'Website', deltax: 'DeltaX', ayarlar: 'Settings', hakkinda: 'About AND' },
     calisiyor: 'running',
     okunmamis: 'unread messages',
     kategoriEtiket: 'Forum categories',
@@ -102,19 +102,6 @@ const R = {
         },
       ],
     },
-    sohbet: {
-      aciklama: 'Public general chat; messages are deleted after 48 hours.',
-      gun: 'Today',
-      yaz: 'Write a public message…', gonder: 'Send',
-      iletiler: [
-        ['21:04', 'ece', 'anyone tried the branch view in the new DeltaX?'],
-        ['21:05', 'kaan', 'yes, the folded diffs make big files readable'],
-        ['21:07', 'deniz', 'is there a Rust category?'],
-        ['21:07', 'ece', 'there are 34 categories, Rust is one of them'],
-        ['21:09', 'umut', 'welcome, deniz'],
-        ['21:12', 'ada', 'switched the interface to English in Settings › Language, works great'],
-      ],
-    },
     ozelChat: {
       yeni: 'New conversation', listeEtiket: 'Conversations', yaz: 'Write a message…', gonder: 'Send',
       konusmalar: [['ece', 'see you at game night?', 2], ['kaan', 'sent you the level file', 0], ['deniz', 'thanks!', 0]],
@@ -142,7 +129,7 @@ const R = {
       diller: [['Türkçe', 'tr'], ['English', 'en'], ['Deutsch', 'de'], ['Español', 'es'], ['Français', 'fr'], ['Русский', 'ru']],
       dilKodu: 'en',
       eklentiGruplari: [
-        ['iletisim', 'Communication', [['Forum', '1.0.0', 'Categories, topics and replies; opening new topics and drafts.'], ['Private Chat', '2.2.0', 'Message peers directly and send files.']]],
+        ['iletisim', 'Communication', [['Private Chat', '2.2.0', 'Message peers directly and send files.']]],
         ['icerik', 'Content', [['Website', '1.4.0', 'Create and publish your own multi-page site.']]],
         ['yonetim', 'Moderation', [['Admin Panel', '4.2.0', 'Topic management, bans and moderators.']]],
         ['gelistirme', 'Development', [['DeltaX', '1.8.0', 'Private groups with their own version control.']]],
@@ -162,7 +149,7 @@ const R = {
     kenarEtiket: 'AND kenar çubuğu (kopya)',
     arama: 'Ara ya da git…',
     gruplar: { topluluk: 'Topluluk', iletisim: 'İletişim', icerik: 'İçerik', yonetim: 'Yönetim', gelistirme: 'Geliştirme' },
-    ogeler: { forum: 'Forum', sohbet: 'Sohbet', ozel_chat: 'Özel Chat', site: 'Site', deltax: 'DeltaX', ayarlar: 'Ayarlar', hakkinda: 'AND hakkında' },
+    ogeler: { forum: 'Forum', ozel_chat: 'Özel Chat', site: 'Site', deltax: 'DeltaX', ayarlar: 'Ayarlar', hakkinda: 'AND hakkında' },
     calisiyor: 'çalışıyor',
     okunmamis: 'okunmamış mesaj',
     kategoriEtiket: 'Forum kategorileri',
@@ -212,19 +199,6 @@ const R = {
         },
       ],
     },
-    sohbet: {
-      aciklama: 'Herkese açık genel sohbet; iletiler 48 saat sonra silinir.',
-      gun: 'Bugün',
-      yaz: 'Herkese açık bir ileti yaz…', gonder: 'Gönder',
-      iletiler: [
-        ['21:04', 'ece', 'yeni DeltaX’teki dal görünümünü deneyen oldu mu?'],
-        ['21:05', 'kaan', 'evet, katlanan farklar büyük dosyaları okunur yapıyor'],
-        ['21:07', 'deniz', 'Rust kategorisi var mı?'],
-        ['21:07', 'ece', '34 kategori var, Rust da içinde'],
-        ['21:09', 'umut', 'hoş geldin deniz'],
-        ['21:12', 'ada', 'Ayarlar › Dil’den arayüzü İngilizceye aldım, gayet iyi'],
-      ],
-    },
     ozelChat: {
       yeni: 'Yeni konuşma', listeEtiket: 'Konuşmalar', yaz: 'Bir mesaj yaz…', gonder: 'Gönder',
       konusmalar: [['ece', 'oyun gecesinde görüşür müyüz?', 2], ['kaan', 'bölüm dosyasını gönderdim', 0], ['deniz', 'teşekkürler!', 0]],
@@ -252,7 +226,7 @@ const R = {
       diller: [['Türkçe', 'tr'], ['English', 'en'], ['Deutsch', 'de'], ['Español', 'es'], ['Français', 'fr'], ['Русский', 'ru']],
       dilKodu: 'tr',
       eklentiGruplari: [
-        ['iletisim', 'İletişim', [['Forum', '1.0.0', 'Kategoriler, konular ve yanıtlar; yeni konu açma ve taslaklar.'], ['Özel Chat', '2.2.0', 'Eşlerle doğrudan mesajlaş, dosya gönder.']]],
+        ['iletisim', 'İletişim', [['Özel Chat', '2.2.0', 'Eşlerle doğrudan mesajlaş, dosya gönder.']]],
         ['icerik', 'İçerik', [['Site', '1.4.0', 'Kendi çok sayfalı siteni oluştur ve yayınla.']]],
         ['yonetim', 'Yönetim', [['Yönetici Paneli', '4.2.0', 'Konu yönetimi, yasaklar ve moderatörler.']]],
         ['gelistirme', 'Geliştirme', [['DeltaX', '1.8.0', 'Kendi sürüm kontrolüyle özel gruplar.']]],
@@ -294,7 +268,7 @@ function pencere(dil, { e, SURUM, DEPO, TEMALAR }) {
 <div class="p-marka"><img src="/assets/img/logo.png" width="26" height="26" alt=""><span>AND</span></div>
 <div class="p-arama" aria-hidden="true">${ikon('ara')}<span>${e(r.arama)}</span><kbd>Ctrl K</kbd></div>
 <div class="p-gezinme">
-${grup('topluluk')}${nav('forum', 'forum', calisan)}${kategoriler}${nav('sohbet', 'sohbet')}
+${grup('topluluk')}${nav('forum', 'forum')}${kategoriler}
 ${grup('iletisim')}${nav('ozel_chat', KATEGORI_IKONU.iletisim, `${calisan}<b class="p-okunmamis" aria-hidden="true"></b><span class="gorsel-gizli">, 2 ${e(r.okunmamis)}</span>`)}
 ${grup('icerik')}${nav('site', KATEGORI_IKONU.icerik)}
 ${grup('gelistirme')}${nav('deltax', KATEGORI_IKONU.gelistirme, calisan)}
@@ -303,7 +277,7 @@ ${grup('gelistirme')}${nav('deltax', KATEGORI_IKONU.gelistirme, calisan)}
 <div class="p-kullanici" aria-hidden="true">${avatar('umut', 'kucuk')}<span class="p-kullanici-bilgi"><b>umut</b><span>${e(r.profil)}</span></span>${ikon('guc')}</div>
 </div>`;
 
-  // Forum (forum eklentisi)
+  // Forum (AND'a gömülü)
   const govdeHtml = (parca) => {
     if (typeof parca === 'string') return `<p>${e(parca)}</p>`;
     if (parca.kod) return `<div class="p-kod"><div class="p-kod-ust"><span>${e(parca.dil)}</span>${ikon('kopyala')}</div><pre><code>${e(parca.kod.join('\n'))}</code></pre></div>`;
@@ -321,18 +295,6 @@ ${k.yanitlar.length ? `<h5>${e(f.yanitlar(k.yanitlar.length))}</h5><ol class="p-
   const forum = ekran('forum', arac('forum', r.ogeler.forum, `<span class="p-secim" aria-hidden="true">${e(f.tum)}${ikon('asagi')}</span>${sus(f.yeni, 'arti', 'birincil')}`) +
     `<div class="p-bolunmus p-forum"><div class="p-sol"><div class="p-suz" aria-hidden="true">${e(f.suz)}</div><div class="p-liste" role="group" aria-label="${e(f.listeEtiket)}">${liste}</div></div>
 <div class="p-sag"><button type="button" class="p-geri" data-geri>${ikon('geri')}${e(f.geri)}</button>${okumalar}</div></div>`);
-
-  // Sohbet (AND'ın kendi ekranı)
-  const s = r.sohbet;
-  let onceki = '';
-  const iletiler = s.iletiler.map(([saat, kisi, metin]) => {
-    const devam = kisi === onceki;
-    onceki = kisi;
-    return `<div class="p-ileti${devam ? ' devam' : ''}">${avatar(kisi)}<div><div class="p-ileti-ust">${ad(kisi)}<span class="p-soluk">${saat}</span></div><p>${e(metin)}</p></div></div>`;
-  }).join('');
-  const sohbet = ekran('sohbet', arac('sohbet', r.ogeler.sohbet, '', s.aciklama) +
-    `<div class="p-iletiler"><p class="p-gun">${e(s.gun)}</p>${iletiler}</div>
-<div class="p-yaz" aria-hidden="true"><span class="p-girdi">${e(s.yaz)}</span><span class="p-soluk">0 / 500</span>${sus(s.gonder, 'gonder', 'birincil')}</div>`);
 
   // Özel Chat (eklenti)
   const o = r.ozelChat;
@@ -391,7 +353,6 @@ ${k.yanitlar.length ? `<h5>${e(f.yanitlar(k.yanitlar.length))}</h5><ol class="p-
 ${kenar}
 <div class="p-ana">
 ${forum}
-${sohbet}
 ${ozelChat}
 ${site}
 ${deltax}
