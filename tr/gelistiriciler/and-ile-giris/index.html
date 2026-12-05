@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr" data-tema="klasik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web siteleri için AND ile giriş: kurulum ve denetleyici · AND</title>
+<meta name="description" content="AND kullananlar sitene tek tıkla kaydolsun: parola, e-posta ve üçüncü taraf giriş sunucusu yok. WordPress, PHP, Node.js, Python ve Go için kurulum ve kurulum denetleyicisi.">
+<link rel="canonical" href="https://and-community.vercel.app/tr/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="en" href="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="tr" href="https://and-community.vercel.app/tr/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="x-default" href="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0c24">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/logo.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/and-site-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/and-site-slab.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AND">
+<meta property="og:title" content="Web siteleri için AND ile giriş: kurulum ve denetleyici · AND">
+<meta property="og:description" content="AND kullananlar sitene tek tıkla kaydolsun: parola, e-posta ve üçüncü taraf giriş sunucusu yok. WordPress, PHP, Node.js, Python ve Go için kurulum ve kurulum denetleyicisi.">
+<meta property="og:url" content="https://and-community.vercel.app/tr/gelistiriciler/and-ile-giris/">
+<meta property="og:image" content="https://and-community.vercel.app/assets/img/og-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AND amblemi ve “Ortada sunucu olmayan bir forum.” cümlesi.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("and-tema");if(/^(klasik|turkuaz|gece-moru|kehribar|orman|gul|okyanus|gun-batimi|lavanta|mono)$/.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/giris-sihirbaz.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust sayfa">
+<a class="marka" href="/tr/" aria-label="AND ana sayfa"><img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap">AND</span></a>
+<button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ust-menu" hidden><svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>
+<div class="ust-menu" id="ust-menu">
+<nav class="ust-nav" aria-label="Ana menü"><ul><li><a href="/tr/#neler-var">Neler var</a></li><li><a href="/tr/#nasil-calisir">Nasıl çalışır</a></li><li><a href="/tr/#kurulum">Kurulum</a></li><li><a href="/tr/#guvenlik">Güvenlik</a></li><li><a href="/tr/#sorular">Sorular</a></li></ul></nav>
+<ul class="ust-sag"><li><a href="/tr/gelistiriciler/and-ile-giris/" aria-current="page">Geliştiriciler</a></li><li><a href="https://github.com/AND-community/AND">GitHub</a></li><li><a href="/gelistiriciler/and-ile-giris/" hreflang="en" lang="en">English</a></li></ul>
+</div>
+</header>
+<main id="icerik">
+<section class="giris sayfa gd-giris" aria-labelledby="giris-baslik">
+<div class="giris-metin">
+<h1 id="giris-baslik">AND ile giriş</h1>
+<p class="ozet">Sitene bir “AND ile kaydol” düğmesi ekle. AND kullanan ziyaretçiler tek tıkla ve bilgisayarlarındaki AND’da bir onayla hesap açar. Parola yok, e-posta adresi yok, üçüncü taraf giriş sunucusu yok: Ed25519 imzasını sunucun kendisi doğrular.</p>
+<p class="eylemler"><a class="dugme dugme-dolu" href="#kurulum">Kur</a><a class="dugme" href="https://github.com/AND-community/AND/tree/main/giris">GitHub’da kütüphaneler ve protokol</a></p>
+</div>
+<figure class="gd-dugmeler">
+<div class="gd-ornekler" aria-hidden="true"><span class="gd-dugme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>AND ile kaydol</span><span class="gd-dugme gd-acik"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>AND ile giriş yap</span></div>
+<figcaption>Düğme, <code>and-giris.js</code>’in çizdiği gibi. Basınca ziyaretçinin bilgisayarındaki AND’a sorar.</figcaption>
+</figure>
+</section>
+<section class="bolum" id="nasil-calisir" aria-labelledby="nasil-calisir-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="nasil-calisir-baslik">Nasıl çalışır</h2><p class="giris-metni">Arada bir AND sunucusu yok: ziyaretçinin tarayıcısı kendi bilgisayarındaki AND’la, AND da sitenle konuşur.</p></header>
+<div class="bolum-icerik">
+<ol class="adimlar gd-adimlar"><li><strong>Ziyaretçi düğmeye basar.</strong> Düğme bilgisayarındaki AND’a yerel bir bağlantıyla (127.0.0.1) ulaşır; ulaşamazsa AND’ı bir <code>and://</code> bağlantısıyla açar.</li><li><strong>AND sorar.</strong> Sitenin adını, ne istediğini ve sayfadakiyle aynı olan 8 karakterlik bir kodu gösterir. Ziyaretçi onaylamadan hiçbir şey gönderilmez.</li><li><strong>Sunucun imzayı doğrular.</strong> AND, yalnızca bu siteye özel bir anahtarla kısa ömürlü bir belge imzalar. Kütüphane onu doğrular ve hesabı bulduğun ya da açtığın giriş işlevini çağırır.</li></ol>
+<p class="soluk nasil-son">Telefonda ya da başka bir bilgisayarda sayfa sitenin adresini ve bir kod gösterir; ziyaretçi bunları bilgisayarındaki AND’a yazar.</p>
+</div>
+</section>
+<section class="bolum" id="ne-alirsin" aria-labelledby="ne-alirsin-baslik">
+<header class="bolum-bas"><h2 id="ne-alirsin-baslik">Ne alırsın</h2><p class="giris-metni">Giriş işlevin doğrulanmış bir kullanıcı alır. Başka hiçbir şey paylaşılmaz; paylaşılan da yalnızca ziyaretçinin onayladığıdır.</p></header>
+<div class="bolum-icerik">
+<dl class="kv kv-izgara"><div><dt><code>kimlik</code></dt><dd>Ziyaretçinin sitendeki kimliği: kalıcı ve alanına özel. Hesap anahtarı olarak bunu kullan.</dd></div><div><dt><code>ad</code></dt><dd>Paylaşırsa görünen adı. Göster ama kimseyi onunla tanıma.</dd></div><div><dt><code>and_kimligi</code></dt><dd>Gerçek AND kimliği; yalnızca sen istersen ve ziyaretçi kabul ederse. Her sitede aynıdır, bu yüzden yalnızca gerekiyorsa iste.</dd></div><div><dt><code>kanal</code></dt><dd>Tarayıcı sitenin kökenini AND’a doğruladıysa <code>yerel</code>, ziyaretçi bir bağlantı ya da kod kullandıysa <code>baglanti</code>.</dd></div></dl>
+</div>
+</section>
+<section class="bolum" id="kurulum" aria-labelledby="kurulum-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="kurulum-baslik">Kur</h2><p class="giris-metni">Platformunu seç ve sitenin adresini yaz: adımlar ve kod seçimlerine göre değişir. Her kütüphane, MIT lisanslı, bağımlılıksız tek bir dosyadır.</p></header>
+<div class="bolum-icerik">
+<form class="sihirbaz" data-sihirbaz data-secili="wordpress">
+<fieldset class="sh-platformlar"><legend>Platform</legend><label class="sh-platform"><input type="radio" name="platform" value="wordpress" checked><span>WordPress</span></label><label class="sh-platform"><input type="radio" name="platform" value="php"><span>PHP</span></label><label class="sh-platform"><input type="radio" name="platform" value="node"><span>Node.js</span></label><label class="sh-platform"><input type="radio" name="platform" value="python"><span>Python</span></label><label class="sh-platform"><input type="radio" name="platform" value="go"><span>Go</span></label></fieldset>
+<div class="sh-alanlar">
+<p class="sh-alan"><label for="sh-koken">Sitenin adresi</label><input id="sh-koken" name="koken" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://ornek.com"></p>
+<p class="sh-alan"><label for="sh-ad">AND’da görünecek site adı</label><input id="sh-ad" name="ad" type="text" maxlength="64" spellcheck="false" placeholder="Örnek Mağaza"></p>
+<p class="sh-kutu"><input id="sh-and-kimligi" name="and_kimligi" type="checkbox"><label for="sh-and-kimligi">Ziyaretçinin AND kimliğini de iste</label></p>
+<p class="sh-kutu"><input id="sh-yalniz-yerel" name="yalniz_yerel" type="checkbox"><label for="sh-yalniz-yerel">Yalnızca ziyaretçinin kendi bilgisayarındaki AND’ı kabul et (kod ve başka cihaz yok)</label></p>
+<p class="sh-hata" data-sihirbaz-hata role="alert" hidden></p>
+<p class="sh-wp-not soluk">WordPress kendi adresini ve site adını kullanır; yalnızca yukarıdaki iki seçenek geçerlidir.</p>
+</div>
+<div class="sh-ciktilar"><div class="sh-cikti" data-platform-cikti="wordpress"><ol class="sh-adimlar"><li><p><a href="/assets/indir/and-giris-1.0.0.zip">and-giris-1.0.0.zip</a> dosyasını indir (WordPress 6.5+, PHP 7.4+). SHA-256: <code>76642f436fdb45722695803bc724b2da83589561e660e32c92d362cb6f43c771</code></p></li><li><p>WordPress’te: Eklentiler › Yeni eklenti ekle › Eklenti yükle, zip’i seç, sonra Şimdi kur ve Etkinleştir.</p></li><li><p>Hepsi bu: düğme giriş (<code>/wp-login.php</code>) ve kayıt sayfalarındadır. Yeni hesaplar WordPress’in “Herkes kayıt olabilir” ayarına uyar; var olan kullanıcılar AND’ı profil sayfalarından bağlar.</p></li><li><p>Düğmeyi başka bir sayfaya koymak için bu kısa kodu ekle:</p><div class="kod"><pre><code id="sh-kod-wordpress-4">[and_giris metin=&quot;kaydol&quot; sonra=&quot;/hesabim/&quot;]</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-wordpress-4">Kopyala</button></div></li><li><p>Kurulumunu aşağıdaki denetleyiciyle sına, sonra giriş sayfandaki düğmeye bas.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="php"><ol class="sh-adimlar"><li><p><a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/php/and-giris.php"><code>and-giris.php</code></a> ve <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/js/and-giris.js"><code>and-giris.js</code></a> dosyalarını sitenin kök klasörüne kaydet (PHP 7.4+ ve sodium eklentisi; PHP 7.2’den beri yerleşik).</p></li><li><p>Yanlarına <code>and-giris-ayar.php</code> dosyasını oluştur:</p><div class="kod"><pre><code id="sh-kod-php-2">&lt;?php
+AndGiris::ayarla([
+    &#39;koken&#39; =&gt; &#39;https://ornek.com&#39;,
+    &#39;ad&#39; =&gt; &#39;Örnek Mağaza&#39;,
+    &#39;giris_yapildi&#39; =&gt; function (array $kullanici) {
+        // Hesabı $kullanici[&#39;kimlik&#39;] ile bul ya da aç, sonra oturumu aç.
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        $_SESSION[&#39;kullanici&#39;] = $kullanici[&#39;kimlik&#39;];
+    },
+]);</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-2">Kopyala</button></div></li><li><p>Düğmeyi giriş sayfana koy:</p><div class="kod"><pre><code id="sh-kod-php-3">&lt;?php require &#39;and-giris.php&#39;; AndGiris::dugme([&#39;sonra&#39; =&gt; &#39;/hesabim.php&#39;]); ?&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-3">Kopyala</button></div></li><li><p>Kurulumunu aşağıdaki denetleyiciyle sına, sonra giriş sayfandaki düğmeye bas.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="node"><ol class="sh-adimlar"><li><p><a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/node/and-giris.js"><code>and-giris.js</code></a> dosyasını projene kaydet (Node.js 18+, bağımlılık yok).</p></li><li><p>Express uygulamana ekle. Express yoksa aynı işlevi <code>http</code> işleyicinden çağır: <code>(req, res, next)</code>.</p><div class="kod"><pre><code id="sh-kod-node-2">const { andGiris } = require(&#39;./and-giris&#39;);
+
+app.use(andGiris({
+  koken: &#39;https://ornek.com&#39;,
+  ad: &#39;Örnek Mağaza&#39;,
+  girisYapildi: async (kullanici, req, res) =&gt; {
+    // Hesabı kullanici.kimlik ile bul ya da aç, sonra oturumu başlat.
+    req.session.kullanici = kullanici.kimlik;
+  },
+}));</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-2">Kopyala</button></div></li><li><p>Düğmeyi giriş sayfana koy:</p><div class="kod"><pre><code id="sh-kod-node-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/hesabim&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-3">Kopyala</button></div></li><li><p>Kurulumunu aşağıdaki denetleyiciyle sına, sonra giriş sayfandaki düğmeye bas.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="python"><ol class="sh-adimlar"><li><p><a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/python/and_giris.py"><code>and_giris.py</code></a> dosyasını projene kaydet (Python 3.9+, bağımlılık yok).</p></li><li><p>Giriş işlevinle oluştur:</p><div class="kod"><pre><code id="sh-kod-python-2">from and_giris import AndGiris
+
+
+def giris_yapildi(kullanici, istek):
+    # Hesabı kullanici[&#39;kimlik&#39;] ile bul ya da aç, sonra oturumu aç.
+    ...
+
+
+giris = AndGiris(
+    koken=&#39;https://ornek.com&#39;,
+    ad=&#39;Örnek Mağaza&#39;,
+    giris_yapildi=giris_yapildi,
+)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-2">Kopyala</button></div></li><li><p>Çatına bağla (bunlardan biri):</p><div class="kod"><pre><code id="sh-kod-python-3"># Flask
+app.register_blueprint(giris.flask_blueprint())
+
+# Django (urls.py)
+urlpatterns = [*giris.django_urlpatterns(), ...]
+
+# Herhangi bir WSGI uygulaması
+application = giris.wsgi_sarmala(application)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-3">Kopyala</button></div></li><li><p>Düğmeyi giriş sayfana koy:</p><div class="kod"><pre><code id="sh-kod-python-4">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/hesabim&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-4">Kopyala</button></div></li><li><p>Kurulumunu aşağıdaki denetleyiciyle sına, sonra giriş sayfandaki düğmeye bas.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="go"><ol class="sh-adimlar"><li><p>Kütüphaneyi ekle (Go 1.26+):</p><div class="kod"><pre><code id="sh-kod-go-1">go get github.com/lucian95511/and/giris</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-1">Kopyala</button></div></li><li><p>İşleyiciyi sunucuna bağla:</p><div class="kod"><pre><code id="sh-kod-go-2">h, err := giris.Isleyici(giris.Ayar{
+	Koken: &quot;https://ornek.com&quot;,
+	Ad:    &quot;Örnek Mağaza&quot;,
+	GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {
+		// Hesabı k.Kimlik ile bul ya da aç, sonra oturum çerezini w&#39;ye koy.
+		return nil
+	},
+})
+if err != nil {
+	log.Fatal(err)
+}
+mux.Handle(&quot;/.well-known/and-giris.json&quot;, h)
+mux.Handle(&quot;/and-giris/&quot;, h)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-2">Kopyala</button></div></li><li><p>Düğmeyi giriş sayfana koy:</p><div class="kod"><pre><code id="sh-kod-go-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/hesabim&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-3">Kopyala</button></div></li><li><p>Kurulumunu aşağıdaki denetleyiciyle sına, sonra giriş sayfandaki düğmeye bas.</p></li></ol></div></div>
+</form>
+</div>
+</section>
+<section class="bolum" id="denetle" aria-labelledby="denetle-baslik">
+<header class="bolum-bas"><h2 id="denetle-baslik">Kurulumu denetle</h2><p class="giris-metni">Sitenin adresini yaz. Tarayıcın sitenin keşif belgesini ve sağlık ucunu doğrudan okur; hiçbir şey bu siteden geçmez.</p></header>
+<div class="bolum-icerik">
+<form class="denetleyici" data-denetleyici novalidate>
+<p class="sh-alan"><label for="dn-adres">Site adresi</label><span class="dn-satir"><input id="dn-adres" name="adres" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="ornek.com"><button type="submit" class="dugme dugme-dolu">Kurulumu denetle</button></span></p>
+<p class="soluk dn-not">Geliştirirken <code>http://localhost:3000</code> (kendi portun) da olur.</p>
+<noscript><p class="dn-ozet dn-uyari">Denetim tarayıcında çalışır ve JavaScript ister.</p></noscript>
+<div class="dn-cikti" data-denetleyici-cikti aria-live="polite"></div>
+</form>
+</div>
+</section>
+<section class="bolum" id="bilmekte-fayda" aria-labelledby="bilmekte-fayda-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="bilmekte-fayda-baslik">Bilmekte fayda var</h2></header>
+<div class="bolum-icerik">
+<dl class="kv kv-izgara"><div><dt>Alanı bir kez seç</dt><dd>Kimlikler alanından türetilir (<code>alan</code>, varsayılanı sitenin ana bilgisayarı). Değiştirirsen her kullanıcı yeni bir kimlik alır. Aynı kullanıcıları görmesi gereken alt alan adları üst alanı kullanır.</dd></div><div><dt>Yalnızca yerel</dt><dd><code>yalnizYerel</code> ile yalnızca tarayıcının sitene kefil olduğu yerel bağlantı geçerlidir. Benzer görünen sitelere karşı daha güvenlidir ama ziyaretçiler kod ya da başka cihaz kullanamaz.</dd></div><div><dt>Birden çok sunucu</dt><dd>Bekleyen girişler 10 dakika bellekte (PHP’de dosyalarda) yaşar. Birden çok süreç ya da sunucu varsa kütüphaneye ortak bir depo ver: veritabanın ya da Redis üzerinde dört yöntem.</dd></div><div><dt>İçerik Güvenliği Politikası</dt><dd>Düğme ziyaretçinin bilgisayarındaki AND’la konuşur: <code>connect-src</code>’ye <code>http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393</code>’ü, <code>script-src</code>’ye betiğin kökenini, <code>style-src</code>’ye <code>&#39;unsafe-inline&#39;</code>’ı ekle.</dd></div><div><dt>Gizlilik</dt><dd>Bir girişi hiçbir üçüncü taraf görmez ve siteler kullanıcılarını birbirleriyle eşleştiremez: her site aynı kişi için farklı bir kimlik alır.</dd></div><div><dt>Açık protokol</dt><dd>Belgelidir ve her kütüphanenin geçtiği test vektörleri vardır: kendi kütüphaneni <a href="https://github.com/AND-community/AND/blob/main/giris/PROTOKOL.md">protokolden</a> yazabilirsin.</dd></div></dl>
+<p class="guvenlik-son">Rehberin tamamı <a href="https://github.com/AND-community/AND/blob/main/giris/README.tr.md">giris/README.tr.md</a>’de; eksiksiz bir örnek site <a href="https://github.com/AND-community/AND/tree/main/giris/ornek">giris/ornek</a>’te.</p>
+</div>
+</section>
+</main>
+<footer class="alt sayfa">
+<div class="alt-ust"><span class="marka"><img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap">AND</span></span><p>AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır. © 2026 AND katkıcıları.</p>
+<ul class="alt-nav" aria-label="Alt bilgi"><li><a href="https://github.com/AND-community/AND">GitHub</a></li><li><a href="https://www.instagram.com/andcomunity.tr/">Instagram</a></li><li><a href="https://github.com/AND-community/AND/releases">Sürümler</a></li><li><a href="https://github.com/AND-community/AND/blob/main/SECURITY.md">Güvenlik politikası</a></li><li><a href="/tr/gelistiriciler/and-ile-giris/">Web siteleri için AND ile giriş</a></li><li><a href="/gelistiriciler/and-ile-giris/" hreflang="en" lang="en">English</a></li></ul></div>
+<p class="alt-gizlilik">Bu sayfa çerez kullanmaz ve ziyaretçi istatistiği tutmaz. Kurulum denetimi tarayıcında çalışır ve yalnızca yazdığın siteye sorar.</p>
+</footer>
+</body>
+</html>

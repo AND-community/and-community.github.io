@@ -259,7 +259,7 @@ denetim('kopya-isaret-noktasi', () => {
 
 denetim('metin-guncelleme', () => {
   const tarih = [...oku('sitemap.xml').matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  bekle(tarih.length === 2 && tarih.every((t) => t >= '2026-11-25'), `sitemap lastmod: ${tarih.join(', ')}`);
+  bekle(tarih.length === 4 && tarih.every((t) => t >= '2026-11-25'), `sitemap lastmod: ${tarih.join(', ')}`);
 });
 
 // ─── Vercel ve adresler ─────────────────────────────────────────────────────
@@ -267,9 +267,7 @@ denetim('metin-guncelleme', () => {
 denetim('vercel-csp', () => {
   // vercel.json'daki CSP, sayfalardaki her satır içi betiğin özetini taşımalı;
   // yoksa tarayıcı betiği engeller (tema seçimi bozulur).
-  const ayar = JSON.parse(oku('vercel.json'));
-  const basliklar = ayar.headers.find((h) => h.source === '/(.*)').headers;
-  const csp = (basliklar.find((b) => b.key === 'Content-Security-Policy') || {}).value || '';
+  const csp = vercelCsp('/')[0] || '';
   const betikSrc = (csp.match(/script-src ([^;]+)/) || [])[1] || '';
   for (const [ad, html] of Object.entries({ ...sayfalar, '404': bulunamadi })) {
     const betikler = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
@@ -290,6 +288,206 @@ denetim('adres-tutarliligi', () => {
   bekle(sayfalar.tr.includes(`<link rel="canonical" href="${kok}/tr/">`), 'tr kanonik adresi farklı kökte');
   bekle(oku('sitemap.xml').includes(`<loc>${kok}/</loc>`), 'sitemap.xml farklı kökte');
   bekle(oku('robots.txt').includes(`Sitemap: ${kok}/sitemap.xml`), 'robots.txt farklı kökte');
+});
+
+// ─── Geliştiriciler: AND ile giriş ──────────────────────────────────────────
+
+const GELISTIRICI = { en: 'gelistiriciler/and-ile-giris/index.html', tr: 'tr/gelistiriciler/and-ile-giris/index.html' };
+const GELISTIRICI_YOL = { en: '/gelistiriciler/and-ile-giris/', tr: '/tr/gelistiriciler/and-ile-giris/' };
+const PLATFORMLAR = ['wordpress', 'php', 'node', 'python', 'go'];
+const varMi = (yol) => fs.existsSync(path.join(KOK, yol));
+const gelistirici = Object.fromEntries(Object.entries(GELISTIRICI).map(([d, y]) => [d, varMi(y) ? oku(y) : '']));
+let sihirbaz = null;
+try {
+  sihirbaz = require(path.join(KOK, 'assets/js/giris-sihirbaz.js'));
+} catch (h) {
+  sihirbaz = null;
+}
+const SITE_KOK = (sayfalar.en.match(/<link rel="canonical" href="([^"]+)\/">/) || [])[1];
+const oznitelikler = (html, oz) => [...html.matchAll(new RegExp(`\\s${oz}="([^"]*)"`, 'g'))].map((m) => m[1]);
+
+denetim('gelistirici-sayfalar', () => {
+  for (const [dil, html] of Object.entries(gelistirici)) {
+    bekle(html, `${GELISTIRICI[dil]} yok (node tools/olustur.js)`);
+    bekle(html.includes(`<html lang="${dil}"`), `${dil}: lang`);
+    bekle(html.includes(`<link rel="canonical" href="${SITE_KOK}${GELISTIRICI_YOL[dil]}">`), `${dil}: kanonik adres`);
+    for (const d of ['en', 'tr']) bekle(html.includes(`<link rel="alternate" hreflang="${d}" href="${SITE_KOK}${GELISTIRICI_YOL[d]}">`), `${dil}: hreflang ${d}`);
+    const diger = dil === 'en' ? 'tr' : 'en';
+    bekle(html.includes(`href="${GELISTIRICI_YOL[diger]}" hreflang="${diger}"`), `${dil}: öteki dildeki sayfaya bağlantı yok`);
+    bekle(html.includes('<script src="/assets/js/giris-sihirbaz.js" defer></script>'), `${dil}: sihirbaz betiği yok`);
+    bekle(html.includes('data-sihirbaz') && html.includes('data-denetleyici'), `${dil}: sihirbaz ya da denetleyici yok`);
+    const secenek = [...html.matchAll(/<input type="radio" name="platform" value="([a-z]+)"( checked)?/g)];
+    bekle(ayni(secenek.map((m) => m[1]), PLATFORMLAR), `${dil}: platformlar: ${secenek.map((m) => m[1]).join(', ')}`);
+    bekle(ayni(secenek.filter((m) => m[2]).map((m) => m[1]), ['wordpress']), `${dil}: başta seçili platform WordPress olmalı`);
+    bekle(ayni(oznitelikler(html, 'data-platform-cikti'), PLATFORMLAR), `${dil}: hazır çıktılar: ${oznitelikler(html, 'data-platform-cikti').join(', ')}`);
+    bekle(/<noscript>[\s\S]*?<\/noscript>/.test(html), `${dil}: JavaScript'siz denetleyici notu yok`);
+  }
+});
+
+denetim('gelistirici-esitlik', () => {
+  // Bölüm kimlikleri dile göre değişir (#how-it-works / #nasil-calisir);
+  // sihirbaz ve denetleyici öğelerininkiler (sh-, dn-) iki dilde aynıdır.
+  const ortakId = (html) => oznitelikler(html, 'id').filter((id) => /^(sh|dn)-/.test(id));
+  bekle(ayni(ortakId(gelistirici.en), ortakId(gelistirici.tr)), 'id: EN ve TR farklı');
+  for (const oz of ['name', 'value', 'data-platform-cikti', 'data-kopyala', 'for']) {
+    bekle(ayni(oznitelikler(gelistirici.en, oz), oznitelikler(gelistirici.tr, oz)), `${oz}: EN ve TR farklı`);
+  }
+  const say = (html, re) => (html.match(re) || []).length;
+  for (const [ad, re] of [['section', /<section /g], ['dt', /<dt>/g], ['li', /<li[ >]/g], ['code', /<code/g]]) {
+    bekle(say(gelistirici.en, re) === say(gelistirici.tr, re), `${ad}: EN ${say(gelistirici.en, re)}, TR ${say(gelistirici.tr, re)}`);
+  }
+});
+
+denetim('gelistirici-id', () => {
+  for (const [dil, html] of Object.entries(gelistirici)) {
+    const idler = oznitelikler(html, 'id');
+    const tekrar = idler.filter((id, i) => idler.indexOf(id) !== i);
+    bekle(!tekrar.length, `${dil}: birden fazla kez: ${tekrar.join(', ')}`);
+    const eksik = oznitelikler(html, 'data-kopyala').filter((id) => !idler.includes(id));
+    bekle(!eksik.length, `${dil}: kopyalama hedefi yok: ${eksik.join(', ')}`);
+    const etiketsiz = oznitelikler(html, 'for').filter((id) => !idler.includes(id));
+    bekle(!etiketsiz.length, `${dil}: label for hedefi yok: ${etiketsiz.join(', ')}`);
+  }
+});
+
+denetim('gelistirici-baglantilar', () => {
+  for (const [dil, html] of Object.entries(sayfalar)) bekle(html.includes(`href="${GELISTIRICI_YOL[dil]}"`), `${dil}: ana sayfadan geliştirici sayfasına bağlantı yok`);
+  const harita = oku('sitemap.xml');
+  for (const yol of Object.values(GELISTIRICI_YOL)) bekle(harita.includes(`<loc>${SITE_KOK}${yol}</loc>`), `sitemap.xml: ${yol} yok`);
+});
+
+// vercelCsp, verilen yola uygulanan CSP'lerdir (kaynağı yolla eşleşen kurallar).
+function vercelCsp(yol) {
+  const ayar = JSON.parse(oku('vercel.json'));
+  return ayar.headers
+    .filter((h) => new RegExp(`^${h.source}$`).test(yol))
+    .flatMap((h) => h.headers.filter((b) => b.key === 'Content-Security-Policy').map((b) => b.value));
+}
+
+denetim('gelistirici-csp', () => {
+  for (const [dil, html] of Object.entries(gelistirici)) {
+    const csp = vercelCsp(GELISTIRICI_YOL[dil]);
+    bekle(csp.length === 1, `${dil}: ${csp.length} CSP uygulanıyor (1 bekleniyor)`);
+    const baglan = (csp[0].match(/connect-src ([^;]+)/) || [])[1] || '';
+    for (const k of ['https:', 'http://localhost:*', 'http://127.0.0.1:*']) bekle(baglan.split(' ').includes(k), `${dil}: connect-src'de ${k} yok`);
+    bekle(!/upgrade-insecure-requests/.test(csp[0]), `${dil}: upgrade-insecure-requests http://localhost denetimini bozar`);
+    const betikSrc = (csp[0].match(/script-src ([^;]+)/) || [])[1] || '';
+    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
+      const o = `'sha256-${require('crypto').createHash('sha256').update(m[1], 'utf8').digest('base64')}'`;
+      bekle(betikSrc.includes(o), `${dil}: satır içi betiğin özeti CSP'de yok`);
+    }
+    for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) bekle(m[1].startsWith('/'), `${dil}: dış betik ${m[1]}`);
+  }
+  for (const yol of ['/', '/tr/', '/404.html']) {
+    const csp = vercelCsp(yol);
+    bekle(csp.length === 1, `${yol}: ${csp.length} CSP uygulanıyor (1 bekleniyor)`);
+    bekle(!/connect-src[^;]*https:(?!\/\/)/.test(csp[0]), `${yol}: connect-src bütün https adreslerine açık`);
+  }
+});
+
+// Sihirbaz çıktıları CSS'le gizlenir; seçili platformunkini site.css gösterir
+// (:has() ile ve onu bilmeyen tarayıcılar için data-secili ile). Kuralı eksik bir
+// platformun adımları hiç görünmezdi.
+denetim('gelistirici-css', () => {
+  const css = oku('assets/css/site.css');
+  for (const p of PLATFORMLAR) {
+    bekle(css.includes(`.sihirbaz:has(input[value="${p}"]:checked) [data-platform-cikti="${p}"]`), `site.css: ${p} seçilince çıktısı görünmüyor (:has)`);
+    bekle(css.includes(`.sihirbaz[data-secili="${p}"] [data-platform-cikti="${p}"]`), `site.css: ${p} seçilince çıktısı görünmüyor (data-secili)`);
+  }
+});
+
+denetim('giris-zip', () => {
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { ZIP } = sihirbaz;
+  const yol = ZIP.yol.replace(/^\//, '');
+  bekle(varMi(yol), `${yol} yok`);
+  const veri = fs.readFileSync(path.join(KOK, yol));
+  bekle(veri.subarray(0, 4).toString('latin1') === 'PK\x03\x04', `${yol}: zip değil`);
+  const ozet = require('crypto').createHash('sha256').update(veri).digest('hex');
+  bekle(ozet === ZIP.sha256, `${yol}: SHA-256 ${ozet}, sihirbazda ${ZIP.sha256}`);
+  for (const [dil, html] of Object.entries(gelistirici)) bekle(html.includes(ZIP.sha256) && html.includes(`href="${ZIP.yol}"`), `${dil}: zip bağlantısı ya da özeti yok`);
+});
+
+denetim('giris-betik-sri', () => {
+  // AND deposu bu deponun yanındaysa düğme betiğinin özeti oradaki dosyayla
+  // karşılaştırılır (giris/js/test.js aynısını AND'ın README'si için yapar).
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { BETIK } = sihirbaz;
+  bekle(/^https:\/\/cdn\.jsdelivr\.net\/gh\/AND-community\/AND@giris-v[0-9.]+\/giris\/js\/and-giris\.js$/.test(BETIK.adres), `adres: ${BETIK.adres}`);
+  const kaynak = path.join(KOK, '..', 'AND', 'giris', 'js', 'and-giris.js');
+  if (!fs.existsSync(kaynak)) return;
+  const metin = fs.readFileSync(kaynak, 'utf8').replace(/\r\n/g, '\n');
+  const sri = 'sha384-' + require('crypto').createHash('sha384').update(metin).digest('base64');
+  bekle(sri === BETIK.sri, `AND/giris/js/and-giris.js: ${sri}, sihirbazda ${BETIK.sri}`);
+  const surum = (/var SURUM = '([^']+)'/.exec(metin) || [])[1];
+  bekle(BETIK.adres.includes(`@giris-v${surum}/`), `sürüm: dosyada ${surum}`);
+});
+
+denetim('sihirbaz-kod', () => {
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { kodlar } = sihirbaz;
+  const ayar = { koken: 'https://ornek.com', ad: "Ali'nin \\ Dükkanı", andKimligi: true, yalnizYerel: true };
+  const beklenen = {
+    wordpress: ['/assets/indir/and-giris-1.0.0.zip', '[and_giris'],
+    php: ["AndGiris::ayarla([", "'koken' => 'https://ornek.com'", "'ad' => 'Ali\\'nin \\\\ Dükkanı'", "'istenenler' => ['ad', 'and_kimligi']", "'yalniz_yerel' => true", "AndGiris::dugme(["],
+    node: ["require('./and-giris')", 'app.use(andGiris({', "koken: 'https://ornek.com'", "ad: 'Ali\\'nin \\\\ Dükkanı'", "istenenler: ['ad', 'and_kimligi']", 'yalnizYerel: true', 'girisYapildi: async (kullanici, req, res) =>', 'integrity="sha384-'],
+    python: ['from and_giris import AndGiris', "koken='https://ornek.com'", "ad='Ali\\'nin \\\\ Dükkanı'", "istenenler=['ad', 'and_kimligi']", 'yalniz_yerel=True', 'giris_yapildi=giris_yapildi', 'flask_blueprint()', 'django_urlpatterns()', 'wsgi_sarmala('],
+    go: ['go get github.com/lucian95511/and/giris', 'giris.Isleyici(giris.Ayar{', 'Koken:       "https://ornek.com"', 'Ad:          "Ali\'nin \\\\ Dükkanı"', 'Istenenler:  []string{giris.IstenenAd, giris.IstenenAndKimligi}', 'YalnizYerel: true', 'GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {', 'mux.Handle("/and-giris/", h)'],
+  };
+  for (const dil of ['en', 'tr']) {
+    for (const p of PLATFORMLAR) {
+      const metin = kodlar(p, ayar, dil).map((a) => `${a.metin}\n${a.kod || ''}`).join('\n');
+      const eksik = beklenen[p].filter((s) => !metin.includes(s));
+      bekle(!eksik.length, `${dil} ${p}: eksik: ${eksik.join(' | ')}`);
+    }
+    // Varsayılanlar yazılmaz; http://localhost geliştirici kipini açar.
+    const yalin = kodlar('node', { koken: 'https://ornek.com', ad: '', andKimligi: false, yalnizYerel: false }, dil).map((a) => a.kod || '').join('\n');
+    for (const s of ['istenenler', 'yalnizYerel', 'gelistirici', 'ad:']) bekle(!yalin.includes(s), `${dil} node: varsayılan "${s}" yazılmış`);
+    const yerel = kodlar('php', { koken: 'http://localhost:8000', ad: '', andKimligi: false, yalnizYerel: false }, dil).map((a) => a.kod || '').join('\n');
+    bekle(yerel.includes("'gelistirici' => true"), `${dil} php: localhost'ta gelistirici yok`);
+  }
+});
+
+denetim('denetleyici-adres', () => {
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { kesifAdaylari, kokenNormalize } = sihirbaz;
+  const a = kesifAdaylari('Ornek.com');
+  bekle(a.koken === 'https://ornek.com' && a.adaylar[0] === 'https://ornek.com/.well-known/and-giris.json' && a.adaylar.length > 1, `ornek.com: ${JSON.stringify(a)}`);
+  bekle(ayni(kesifAdaylari('https://ornek.com/and-giris.php').adaylar, ['https://ornek.com/and-giris.php?u=kesif']), '.php yolu');
+  bekle(ayni(kesifAdaylari('ornek.com/blog/wp-json/and-giris/v1/').adaylar, ['https://ornek.com/blog/wp-json/and-giris/v1/kesif']), 'alt yol');
+  bekle(kesifAdaylari('localhost:3000').koken === 'http://localhost:3000', 'localhost http olmalı');
+  bekle(kesifAdaylari('http://ornek.com').hata === 'https', 'http://ornek.com reddedilmeli');
+  bekle(kesifAdaylari('').hata === 'bos' && kesifAdaylari('ht tp://x y').hata === 'gecersiz', 'boş/geçersiz');
+  bekle(kokenNormalize('HTTPS://Ornek.com:443/yol/').koken === 'https://ornek.com', 'kokenNormalize');
+  bekle(kokenNormalize('http://127.0.0.1:3000').koken === 'http://127.0.0.1:3000', 'kokenNormalize 127.0.0.1');
+  bekle(kokenNormalize('ftp://ornek.com').hata === 'gecersiz', 'kokenNormalize ftp');
+});
+
+denetim('denetleyici-sonuc', () => {
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { degerlendir, sonuclarHtml } = sihirbaz;
+  const simdi = 1796500000;
+  const kesif = { adres: 'https://ornek.com/.well-known/and-giris.json', ilk: true,
+    belge: { surum: 1, ad: 'Ö', istek_adresi: 'https://ornek.com/and-giris/istek', yanit_adresi: 'https://ornek.com/and-giris/yanit' } };
+  const saglik = { adres: 'https://ornek.com/and-giris/saglik', belge: { surum: 1, koken: 'https://ornek.com', alan: 'ornek.com', saat: simdi + 3, kesif: true } };
+  const temel = { koken: 'https://ornek.com', kesif, saglik, simdi, denenen: [] };
+  const kodlarIle = (s, durum) => s.filter((x) => x.durum === durum).map((x) => x.kod).sort();
+  const iyi = degerlendir(temel);
+  bekle(!kodlarIle(iyi, 'hata').length && !kodlarIle(iyi, 'uyari').length, `iyi: ${JSON.stringify(iyi)}`);
+  const durum = (ek) => degerlendir({ ...temel, ...ek });
+  bekle(ayni(kodlarIle(durum({ kesif: null, denenen: [{ adres: kesif.adres, hata: 'durum', durum: 404 }] }), 'hata'), ['ulasilamadi']), 'ulaşılamıyor');
+  bekle(ayni(kodlarIle(durum({ saglik: { ...saglik, belge: { ...saglik.belge, koken: 'https://www.ornek.com' } } }), 'hata'), ['koken']), 'köken');
+  bekle(ayni(kodlarIle(durum({ saglik: { ...saglik, belge: { ...saglik.belge, saat: simdi - 120 } } }), 'hata'), ['saat']), 'saat');
+  bekle(ayni(kodlarIle(durum({ saglik: { ...saglik, belge: { ...saglik.belge, sodium: false } } }), 'hata'), ['sodium']), 'sodium');
+  bekle(ayni(kodlarIle(durum({ kesif: { ...kesif, ilk: false, adres: 'https://ornek.com/and-giris.php?u=kesif' } }), 'uyari'), ['kesif']), 'keşif yok uyarısı');
+  bekle(ayni(kodlarIle(durum({ kesif: { ...kesif, belge: { ...kesif.belge, istek_adresi: 'https://baska.com/istek' } } }), 'hata'), ['kesif-koken']), 'keşif kökeni');
+  bekle(ayni(kodlarIle(durum({ saglik: { adres: saglik.adres, hata: 'ag' } }), 'hata'), ['saglik']), 'sağlık ucu');
+  bekle(ayni(kodlarIle(degerlendir({ hata: 'https', girdi: 'http://ornek.com' }), 'hata'), ['https']), 'https');
+  // Siteden gelen değerler HTML olarak yorumlanmaz.
+  for (const dil of ['en', 'tr']) {
+    const html = sonuclarHtml(durum({ saglik: { ...saglik, belge: { ...saglik.belge, koken: '<img src=x onerror=alert(1)>' } } }), dil);
+    bekle(!html.includes('<img') && html.includes('&lt;img'), `${dil}: kaçış yok`);
+  }
 });
 
 if (basarisiz) {

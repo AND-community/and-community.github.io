@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { pencere, IKONLAR } = require('./pencere');
+const { gelistiriciSayfasi, YOL: GELISTIRICI_YOL } = require('./gelistirici');
 
 const KOK = path.resolve(__dirname, '..');
 // Sitenin ana adresi (Vercel): kanonik bağlantılar, paylaşım görselleri,
@@ -23,7 +24,7 @@ const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
 const SURUM = 'v0.1.0';
-const GUNCELLEME = '2026-12-01';
+const GUNCELLEME = '2026-12-05';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -112,7 +113,7 @@ const M = {
     aciklama: 'AND is a free, open-source peer-to-peer forum and personal-site network for desktop, Android and terminal. No accounts and no central server.',
     ogResim: '/assets/img/og.png',
     ogAlt: 'The AND emblem and the line: a forum with no server in the middle.',
-    atla: 'Skip to content', ana: 'AND home', navEtiket: 'Main', altNavEtiket: 'Footer',
+    atla: 'Skip to content', ana: 'AND home', navEtiket: 'Main', altNavEtiket: 'Footer', gelistiriciAdi: 'Developers',
     nav: [['features', 'What’s in it'], ['how-it-works', 'How it works'], ['get-and', 'Get AND'], ['security', 'Security'], ['questions', 'Questions']],
     h1: 'A forum with no server in the middle.',
     ozet: 'AND opens in its own window on your computer, on Android, or in the terminal. Forum topics, replies and private messages travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
@@ -204,6 +205,7 @@ const M = {
         ['Is it free?', 'Yes. AND is free software under the GNU AGPL-3.0: you can use, study, change and share it. If you run a modified version for others over a network, you have to offer them its source code.'],
         ['Can I write my own plugin?', `Yes. A plugin is a separate program that talks to AND over a local HTTP API with its own key, and can show its screens with AND’s own components. <code>and plugin new</code> creates a working project; the ${a(`${DOSYA}/PLUGINS.md`, 'plugin guide')} explains the rest.`],
         ['Who moderates?', 'The founder, whose key is built into AND, and the moderators the founder appoints with signed certificates, which can be revoked at any time. They can delete topics early and ban peers; every node checks each decision’s signature.'],
+        ['Can I sign in to websites with AND?', `Yes, on sites with a “Sign up with AND” button: you confirm in AND, and the site gets an identity made only for it, without a password or an e-mail address. Sites can’t match you with each other. Run a website? ${a(GELISTIRICI_YOL.en, 'Add the button to your site')}.`],
       ],
     },
     katki: {
@@ -213,7 +215,7 @@ const M = {
     },
     alt: {
       lisans: 'AND is free software under the GNU AGPL-3.0. © 2026 AND contributors.',
-      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.en, 'Instagram'], [`${DEPO}/releases`, 'Releases'], [`${DOSYA}/SECURITY.md`, 'Security policy']],
+      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.en, 'Instagram'], [`${DEPO}/releases`, 'Releases'], [`${DOSYA}/SECURITY.md`, 'Security policy'], [GELISTIRICI_YOL.en, 'Sign in with AND for websites']],
       gizlilik: 'This site sets no cookies and has no analytics. To show the latest release it asks GitHub’s API; nothing else is loaded from another server.',
     },
   },
@@ -223,7 +225,7 @@ const M = {
     aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı, eşten eşe bir forum ve kişisel site ağıdır. Hesap yok, merkezi sunucu yok.',
     ogResim: '/assets/img/og-tr.png',
     ogAlt: 'AND amblemi ve “Ortada sunucu olmayan bir forum.” cümlesi.',
-    atla: 'İçeriğe geç', ana: 'AND ana sayfa', navEtiket: 'Ana menü', altNavEtiket: 'Alt bilgi',
+    atla: 'İçeriğe geç', ana: 'AND ana sayfa', navEtiket: 'Ana menü', altNavEtiket: 'Alt bilgi', gelistiriciAdi: 'Geliştiriciler',
     nav: [['neler-var', 'Neler var'], ['nasil-calisir', 'Nasıl çalışır'], ['kurulum', 'Kurulum'], ['guvenlik', 'Güvenlik'], ['sorular', 'Sorular']],
     h1: 'Ortada sunucu olmayan bir forum.',
     ozet: 'AND bilgisayarında kendi penceresinde, Android’de ya da terminalde açılır. Forum konuları, yanıtlar ve özel mesajlar onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
@@ -315,6 +317,7 @@ const M = {
         ['Ücretsiz mi?', 'Evet. AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsin. Değiştirdiğin bir sürümü ağ üzerinden başkalarına sunarsan kaynak kodunu da onlara sunman gerekir.'],
         ['Kendi eklentimi yazabilir miyim?', `Evet. Eklenti, AND’la yerel bir HTTP API üzerinden kendi anahtarıyla konuşan ve ekranlarını AND’ın kendi bileşenleriyle gösterebilen ayrı bir programdır. <code>and eklenti yeni</code> çalışan bir proje oluşturur; gerisini ${a(`${DOSYA}/EKLENTILER.md`, 'eklenti rehberi')} anlatır.`],
         ['Moderasyonu kim yapar?', 'Anahtarı AND’ın içine gömülü olan kurucu ve kurucunun imzalı sertifikalarla atadığı moderatörler; sertifikalar her an iptal edilebilir. Konuları erken silebilir ve eşleri banlayabilirler; her düğüm her kararın imzasını denetler.'],
+        ['AND ile web sitelerine giriş yapabilir miyim?', `Evet, “AND ile kaydol” düğmesi olan sitelerde: AND’da onaylarsın; site de parola ya da e-posta adresi olmadan yalnızca kendisine özel bir kimlik alır. Siteler seni birbirleriyle eşleştiremez. Bir web siten mi var? ${a(GELISTIRICI_YOL.tr, 'Düğmeyi sitene ekle')}.`],
       ],
     },
     katki: {
@@ -324,7 +327,7 @@ const M = {
     },
     alt: {
       lisans: 'AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır. © 2026 AND katkıcıları.',
-      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.tr, 'Instagram'], [`${DEPO}/releases`, 'Sürümler'], [`${DOSYA}/SECURITY.md`, 'Güvenlik politikası']],
+      baglantilar: [[DEPO, 'GitHub'], [INSTAGRAM.tr, 'Instagram'], [`${DEPO}/releases`, 'Sürümler'], [`${DOSYA}/SECURITY.md`, 'Güvenlik politikası'], [GELISTIRICI_YOL.tr, 'Web siteleri için AND ile giriş']],
       gizlilik: 'Bu site çerez kullanmaz ve ziyaretçi istatistiği tutmaz. Son sürümü göstermek için GitHub’ın API’sine sorar; başka hiçbir sunucudan bir şey yüklenmez.',
     },
   },
@@ -411,8 +414,14 @@ cd AND
 go build -o and ./cmd/and
 ./and`;
 
-function bas(m) {
-  const url = SITE + m.yol;
+// bas, sayfanın <head>'idir. s (isteğe bağlı, ana sayfa dışındakiler için):
+// {yol, alternatif: {en, tr}, baslik, aciklama, betikler: [adres], gelistirici}.
+function bas(m, s = {}) {
+  const url = SITE + (s.yol || m.yol);
+  const alt = s.alternatif || { en: '/', tr: '/tr/' };
+  const baslik = s.baslik || m.baslik;
+  const aciklama = s.aciklama || m.aciklama;
+  const ek = (s.betikler || []).map((b) => `<script src="${b}" defer></script>\n`).join('');
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -434,12 +443,12 @@ function bas(m) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(m.baslik)}</title>
-<meta name="description" content="${e(m.aciklama)}">
+<title>${e(baslik)}</title>
+<meta name="description" content="${e(aciklama)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${SITE}/">
-<link rel="alternate" hreflang="tr" href="${SITE}/tr/">
-<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<link rel="alternate" hreflang="en" href="${SITE}${alt.en}">
+<link rel="alternate" hreflang="tr" href="${SITE}${alt.tr}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${alt.en}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c24">
 ${SIMGELER}
@@ -448,8 +457,8 @@ ${SIMGELER}
 <link rel="stylesheet" href="/assets/css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AND">
-<meta property="og:title" content="${e(m.baslik)}">
-<meta property="og:description" content="${e(m.aciklama)}">
+<meta property="og:title" content="${e(baslik)}">
+<meta property="og:description" content="${e(aciklama)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${m.ogResim}">
 <meta property="og:image:width" content="1200">
@@ -460,18 +469,21 @@ ${SIMGELER}
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("and-tema");if(/^(klasik|turkuaz|gece-moru|kehribar|orman|gul|okyanus|gun-batimi|lavanta|mono)$/.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
 <script src="/assets/js/site.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-</head>`;
+${ek}${s.gelistirici ? '' : `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`}</head>`;
 }
 
-function ust(m) {
+// ust, üst çubuktur. Ana sayfa dışındaki sayfalarda bölüm bağlantıları ana
+// sayfaya, dil bağlantısı aynı sayfanın öteki diline gider.
+function ust(m, s = {}) {
+  const onek = s.gelistirici ? m.yol : '';
+  const digerYol = s.alternatif ? s.alternatif[m.diger.dil] : m.diger.yol;
   return `<a class="atla" href="#icerik">${e(m.atla)}</a>
 <header class="ust sayfa">
 <a class="marka" href="${m.yol}" aria-label="${e(m.ana)}">${MARKA}</a>
 <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ust-menu" hidden>${simge('menu')}<span>${e(m.menu)}</span></button>
 <div class="ust-menu" id="ust-menu">
-<nav class="ust-nav" aria-label="${e(m.navEtiket)}"><ul>${m.nav.map(([id, t]) => `<li><a href="#${id}">${e(t)}</a></li>`).join('')}</ul></nav>
-<ul class="ust-sag"><li><a href="${DEPO}">GitHub</a></li><li><a href="${m.diger.yol}" hreflang="${m.diger.dil}" lang="${m.diger.dil}">${m.diger.ad}</a></li></ul>
+<nav class="ust-nav" aria-label="${e(m.navEtiket)}"><ul>${m.nav.map(([id, t]) => `<li><a href="${onek}#${id}">${e(t)}</a></li>`).join('')}</ul></nav>
+<ul class="ust-sag"><li><a href="${GELISTIRICI_YOL[m.dil]}"${s.gelistirici ? ' aria-current="page"' : ''}>${e(m.gelistiriciAdi)}</a></li><li><a href="${DEPO}">GitHub</a></li><li><a href="${digerYol}" hreflang="${m.diger.dil}" lang="${m.diger.dil}">${m.diger.ad}</a></li></ul>
 </div>
 </header>`;
 }
@@ -487,11 +499,12 @@ ${icerik}
 </section>`;
 }
 
-function altBilgi(m) {
+function altBilgi(m, s = {}) {
+  const digerYol = s.alternatif ? s.alternatif[m.diger.dil] : m.diger.yol;
   return `<footer class="alt sayfa">
 <div class="alt-ust"><span class="marka">${MARKA}</span><p>${e(m.alt.lisans)}</p>
-<ul class="alt-nav" aria-label="${e(m.altNavEtiket)}">${m.alt.baglantilar.map(([h, t]) => `<li>${a(h, e(t))}</li>`).join('')}<li><a href="${m.diger.yol}" hreflang="${m.diger.dil}" lang="${m.diger.dil}">${m.diger.ad}</a></li></ul></div>
-<p class="alt-gizlilik">${e(m.alt.gizlilik)}</p>
+<ul class="alt-nav" aria-label="${e(m.altNavEtiket)}">${m.alt.baglantilar.map(([h, t]) => `<li>${a(h, e(t))}</li>`).join('')}<li><a href="${digerYol}" hreflang="${m.diger.dil}" lang="${m.diger.dil}">${m.diger.ad}</a></li></ul></div>
+<p class="alt-gizlilik">${e(s.gizlilik || m.alt.gizlilik)}</p>
 </footer>`;
 }
 
@@ -595,14 +608,17 @@ ${SIMGELER}
 }
 
 function siteHaritasi() {
-  const url = (yol) => `<url><loc>${SITE}${yol}</loc><lastmod>${GUNCELLEME}</lastmod>
-<xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>
-<xhtml:link rel="alternate" hreflang="tr" href="${SITE}/tr/"/>
+  const url = (yol, alt) => `<url><loc>${SITE}${yol}</loc><lastmod>${GUNCELLEME}</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="${SITE}${alt.en}"/>
+<xhtml:link rel="alternate" hreflang="tr" href="${SITE}${alt.tr}"/>
 </url>`;
+  const ana = { en: '/', tr: '/tr/' };
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${url('/')}
-${url('/tr/')}
+${url('/', ana)}
+${url('/tr/', ana)}
+${url(GELISTIRICI_YOL.en, GELISTIRICI_YOL)}
+${url(GELISTIRICI_YOL.tr, GELISTIRICI_YOL)}
 </urlset>
 `;
 }
@@ -659,22 +675,44 @@ const yaz = (yol, icerik) => {
 const satirIciBetikler = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const ozet = (s) => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 
-function vercelAyari(sayfalar) {
+// Geliştirici sayfaları ayrı bir CSP alır: kurulum denetleyicisi, ziyaretçinin
+// yazdığı sitenin keşif belgesini ve sağlık ucunu tarayıcıdan okur (her https
+// adresi; geliştirirken http://localhost). Bu yüzden upgrade-insecure-requests
+// de yoktur (localhost isteklerini https'e çevirirdi). Öteki sayfalar yalnızca
+// GitHub API'sine bağlanır.
+const GELISTIRICI_KAYNAK = '/(gelistiriciler|tr/gelistiriciler)/(.*)';
+const ANA_KAYNAK = '/((?!gelistiriciler/|tr/gelistiriciler/).*)';
+
+function cspYaz(sayfalar, baglan, yukselt) {
   const ozetler = [...new Set(sayfalar.flatMap(satirIciBetikler).map(ozet))].sort();
-  const csp = [
+  return [
     "default-src 'none'",
     `script-src 'self' ${ozetler.join(' ')}`,
     // Tema örneklerinin renkleri style="--o:…" özniteliğiyle verilir.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self'",
     "font-src 'self'",
-    'connect-src https://api.github.com',
+    `connect-src ${baglan}`,
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
-    'upgrade-insecure-requests',
+    ...(yukselt ? ['upgrade-insecure-requests'] : []),
   ].join('; ');
+}
+
+function vercelAyari(anaSayfalar, gelistiriciSayfalari) {
+  const guvenlik = (kaynak, csp) => ({
+    source: kaynak,
+    headers: [
+      { key: 'Content-Security-Policy', value: csp },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+    ],
+  });
   const onbellek = (kaynak, deger) => ({ source: kaynak, headers: [{ key: 'Cache-Control', value: deger }] });
   return `${JSON.stringify({
     $schema: 'https://openapi.vercel.sh/vercel.json',
@@ -684,20 +722,12 @@ function vercelAyari(sayfalar) {
     cleanUrls: true,
     trailingSlash: true,
     headers: [
-      {
-        source: '/(.*)',
-        headers: [
-          { key: 'Content-Security-Policy', value: csp },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-        ],
-      },
+      guvenlik(ANA_KAYNAK, cspYaz(anaSayfalar, 'https://api.github.com', true)),
+      guvenlik(GELISTIRICI_KAYNAK, cspYaz(gelistiriciSayfalari, "'self' https: http://localhost:* http://127.0.0.1:*", false)),
       // Dosya adları sürüm taşımadığı için önbellek süreleri ölçülü tutulur;
       // HTML, CSS ve JS her ziyarette Vercel'in kenar sunucusundan doğrulanır.
       onbellek('/assets/fonts/(.*)', 'public, max-age=2592000, stale-while-revalidate=86400'),
+      onbellek('/assets/indir/(.*)', 'public, max-age=86400, stale-while-revalidate=86400'),
       onbellek('/assets/img/(.*)', 'public, max-age=604800, stale-while-revalidate=86400'),
       onbellek('/favicon.ico', 'public, max-age=604800, stale-while-revalidate=86400'),
       onbellek('/(sitemap\\.xml|robots\\.txt)', 'public, max-age=3600'),
@@ -716,11 +746,15 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `;
 
+const ortak = { e, bas, ust, altBilgi, bolum, M, DEPO, DOSYA };
 const uretilen = { en: sayfa('en'), tr: sayfa('tr'), yok: bulunamadi() };
+const gelistirici = { en: gelistiriciSayfasi('en', ortak), tr: gelistiriciSayfasi('tr', ortak) };
 yaz('index.html', uretilen.en);
 yaz('tr/index.html', uretilen.tr);
 yaz('404.html', uretilen.yok);
+yaz(`${GELISTIRICI_YOL.en.slice(1)}index.html`, gelistirici.en);
+yaz(`${GELISTIRICI_YOL.tr.slice(1)}index.html`, gelistirici.tr);
 yaz('sitemap.xml', siteHaritasi());
 yaz('robots.txt', robots());
-yaz('vercel.json', vercelAyari(Object.values(uretilen)));
+yaz('vercel.json', vercelAyari(Object.values(uretilen), Object.values(gelistirici)));
 yaz('tools/og.html', ogSablonu());

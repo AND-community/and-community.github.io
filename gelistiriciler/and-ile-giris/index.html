@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-tema="klasik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in with AND for websites: setup and checker · AND</title>
+<meta name="description" content="Let AND users sign up on your site with one click: no passwords, no e-mail, no third-party login server. Setup for WordPress, PHP, Node.js, Python and Go, and a setup checker.">
+<link rel="canonical" href="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="en" href="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="tr" href="https://and-community.vercel.app/tr/gelistiriciler/and-ile-giris/">
+<link rel="alternate" hreflang="x-default" href="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0c24">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/logo.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/and-site-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/and-site-slab.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AND">
+<meta property="og:title" content="Sign in with AND for websites: setup and checker · AND">
+<meta property="og:description" content="Let AND users sign up on your site with one click: no passwords, no e-mail, no third-party login server. Setup for WordPress, PHP, Node.js, Python and Go, and a setup checker.">
+<meta property="og:url" content="https://and-community.vercel.app/gelistiriciler/and-ile-giris/">
+<meta property="og:image" content="https://and-community.vercel.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The AND emblem and the line: a forum with no server in the middle.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("and-tema");if(/^(klasik|turkuaz|gece-moru|kehribar|orman|gul|okyanus|gun-batimi|lavanta|mono)$/.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/giris-sihirbaz.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">Skip to content</a>
+<header class="ust sayfa">
+<a class="marka" href="/" aria-label="AND home"><img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap">AND</span></a>
+<button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ust-menu" hidden><svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+<div class="ust-menu" id="ust-menu">
+<nav class="ust-nav" aria-label="Main"><ul><li><a href="/#features">What’s in it</a></li><li><a href="/#how-it-works">How it works</a></li><li><a href="/#get-and">Get AND</a></li><li><a href="/#security">Security</a></li><li><a href="/#questions">Questions</a></li></ul></nav>
+<ul class="ust-sag"><li><a href="/gelistiriciler/and-ile-giris/" aria-current="page">Developers</a></li><li><a href="https://github.com/AND-community/AND">GitHub</a></li><li><a href="/tr/gelistiriciler/and-ile-giris/" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+</div>
+</header>
+<main id="icerik">
+<section class="giris sayfa gd-giris" aria-labelledby="giris-baslik">
+<div class="giris-metin">
+<h1 id="giris-baslik">Sign in with AND</h1>
+<p class="ozet">Add a “Sign up with AND” button to your site. Visitors who use AND create an account with one click and a confirmation in AND on their computer. No passwords, no e-mail addresses, no third-party login server: your server checks an Ed25519 signature itself.</p>
+<p class="eylemler"><a class="dugme dugme-dolu" href="#set-it-up">Set it up</a><a class="dugme" href="https://github.com/AND-community/AND/tree/main/giris">Libraries and protocol on GitHub</a></p>
+</div>
+<figure class="gd-dugmeler">
+<div class="gd-ornekler" aria-hidden="true"><span class="gd-dugme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>Sign up with AND</span><span class="gd-dugme gd-acik"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>Sign in with AND</span></div>
+<figcaption>The button, as <code>and-giris.js</code> draws it. Pressing it asks AND on the visitor’s computer.</figcaption>
+</figure>
+</section>
+<section class="bolum" id="how-it-works" aria-labelledby="how-it-works-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="how-it-works-baslik">How it works</h2><p class="giris-metni">There is no AND server in between: the visitor’s browser talks to AND on their own computer, and AND talks to your site.</p></header>
+<div class="bolum-icerik">
+<ol class="adimlar gd-adimlar"><li><strong>The visitor presses the button.</strong> It reaches AND on their computer through a local connection (127.0.0.1); if it can’t, it opens AND with an <code>and://</code> link.</li><li><strong>AND asks.</strong> It shows your site’s name, what you ask for, and an 8-character code that matches the one on the page. Nothing is sent before the visitor approves.</li><li><strong>Your server checks the signature.</strong> AND signs a short-lived statement with a key made only for your site. The library verifies it and calls your sign-in function, where you find or create the account.</li></ol>
+<p class="soluk nasil-son">On a phone or another computer, the page shows your address and a code, and the visitor types them into AND on their computer.</p>
+</div>
+</section>
+<section class="bolum" id="what-you-get" aria-labelledby="what-you-get-baslik">
+<header class="bolum-bas"><h2 id="what-you-get-baslik">What you get</h2><p class="giris-metni">Your sign-in function receives a verified user. Nothing else is shared, and only what the visitor approved.</p></header>
+<div class="bolum-icerik">
+<dl class="kv kv-izgara"><div><dt><code>kimlik</code></dt><dd>The visitor’s identity on your site: permanent and unique to your domain. Use it as the account key.</dd></div><div><dt><code>ad</code></dt><dd>Their display name, if they share it. Show it, but don’t identify anyone by it.</dd></div><div><dt><code>and_kimligi</code></dt><dd>Their real AND identity, only if you ask for it and they agree. It is the same on every site, so ask only if you need it.</dd></div><div><dt><code>kanal</code></dt><dd><code>yerel</code> when the browser confirmed your site to AND, <code>baglanti</code> when the visitor used a link or a code.</dd></div></dl>
+</div>
+</section>
+<section class="bolum" id="set-it-up" aria-labelledby="set-it-up-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="set-it-up-baslik">Set it up</h2><p class="giris-metni">Pick your platform and enter your site’s address: the steps and the code follow your choices. Each library is one dependency-free file under the MIT license.</p></header>
+<div class="bolum-icerik">
+<form class="sihirbaz" data-sihirbaz data-secili="wordpress">
+<fieldset class="sh-platformlar"><legend>Platform</legend><label class="sh-platform"><input type="radio" name="platform" value="wordpress" checked><span>WordPress</span></label><label class="sh-platform"><input type="radio" name="platform" value="php"><span>PHP</span></label><label class="sh-platform"><input type="radio" name="platform" value="node"><span>Node.js</span></label><label class="sh-platform"><input type="radio" name="platform" value="python"><span>Python</span></label><label class="sh-platform"><input type="radio" name="platform" value="go"><span>Go</span></label></fieldset>
+<div class="sh-alanlar">
+<p class="sh-alan"><label for="sh-koken">Your site’s address</label><input id="sh-koken" name="koken" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com"></p>
+<p class="sh-alan"><label for="sh-ad">Site name shown in AND</label><input id="sh-ad" name="ad" type="text" maxlength="64" spellcheck="false" placeholder="Example Shop"></p>
+<p class="sh-kutu"><input id="sh-and-kimligi" name="and_kimligi" type="checkbox"><label for="sh-and-kimligi">Also ask for the visitor’s AND identity</label></p>
+<p class="sh-kutu"><input id="sh-yalniz-yerel" name="yalniz_yerel" type="checkbox"><label for="sh-yalniz-yerel">Accept only AND on the visitor’s own computer (no codes, no other devices)</label></p>
+<p class="sh-hata" data-sihirbaz-hata role="alert" hidden></p>
+<p class="sh-wp-not soluk">WordPress uses its own address and site name; only the two options above apply.</p>
+</div>
+<div class="sh-ciktilar"><div class="sh-cikti" data-platform-cikti="wordpress"><ol class="sh-adimlar"><li><p>Download <a href="/assets/indir/and-giris-1.0.0.zip">and-giris-1.0.0.zip</a> (WordPress 6.5+, PHP 7.4+). SHA-256: <code>76642f436fdb45722695803bc724b2da83589561e660e32c92d362cb6f43c771</code></p></li><li><p>In WordPress: Plugins › Add New Plugin › Upload Plugin, choose the zip, then Install Now and Activate.</p></li><li><p>That’s all: the button is on the login page (<code>/wp-login.php</code>) and the registration page. New accounts follow WordPress’s “Anyone can register” setting; existing users link AND on their profile page.</p></li><li><p>To put the button on any other page, add this shortcode:</p><div class="kod"><pre><code id="sh-kod-wordpress-4">[and_giris metin=&quot;kaydol&quot; sonra=&quot;/my-account/&quot;]</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-wordpress-4">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="php"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/php/and-giris.php"><code>and-giris.php</code></a> and <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/js/and-giris.js"><code>and-giris.js</code></a> in your site’s root folder (PHP 7.4+ with the sodium extension, built in since PHP 7.2).</p></li><li><p>Next to them, create <code>and-giris-ayar.php</code>:</p><div class="kod"><pre><code id="sh-kod-php-2">&lt;?php
+AndGiris::ayarla([
+    &#39;koken&#39; =&gt; &#39;https://example.com&#39;,
+    &#39;ad&#39; =&gt; &#39;Example Shop&#39;,
+    &#39;giris_yapildi&#39; =&gt; function (array $kullanici) {
+        // Find the account by $kullanici[&#39;kimlik&#39;] or create it, then sign it in.
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        $_SESSION[&#39;user&#39;] = $kullanici[&#39;kimlik&#39;];
+    },
+]);</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-php-3">&lt;?php require &#39;and-giris.php&#39;; AndGiris::dugme([&#39;sonra&#39; =&gt; &#39;/account.php&#39;]); ?&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="node"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/node/and-giris.js"><code>and-giris.js</code></a> in your project (Node.js 18+, no dependencies).</p></li><li><p>Add it to your Express app. Without Express, call the same function from your <code>http</code> handler: <code>(req, res, next)</code>.</p><div class="kod"><pre><code id="sh-kod-node-2">const { andGiris } = require(&#39;./and-giris&#39;);
+
+app.use(andGiris({
+  koken: &#39;https://example.com&#39;,
+  ad: &#39;Example Shop&#39;,
+  girisYapildi: async (kullanici, req, res) =&gt; {
+    // Find the account by kullanici.kimlik or create it, then start the session.
+    req.session.user = kullanici.kimlik;
+  },
+}));</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-node-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="python"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/python/and_giris.py"><code>and_giris.py</code></a> in your project (Python 3.9+, no dependencies).</p></li><li><p>Create it with your sign-in function:</p><div class="kod"><pre><code id="sh-kod-python-2">from and_giris import AndGiris
+
+
+def giris_yapildi(kullanici, istek):
+    # Find the account by kullanici[&#39;kimlik&#39;] or create it, then sign it in.
+    ...
+
+
+giris = AndGiris(
+    koken=&#39;https://example.com&#39;,
+    ad=&#39;Example Shop&#39;,
+    giris_yapildi=giris_yapildi,
+)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-2">Copy</button></div></li><li><p>Mount it in your framework (one of these):</p><div class="kod"><pre><code id="sh-kod-python-3"># Flask
+app.register_blueprint(giris.flask_blueprint())
+
+# Django (urls.py)
+urlpatterns = [*giris.django_urlpatterns(), ...]
+
+# Any WSGI application
+application = giris.wsgi_sarmala(application)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-3">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-python-4">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-4">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="go"><ol class="sh-adimlar"><li><p>Add the library (Go 1.26+):</p><div class="kod"><pre><code id="sh-kod-go-1">go get github.com/lucian95511/and/giris</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-1">Copy</button></div></li><li><p>Mount the handler in your server:</p><div class="kod"><pre><code id="sh-kod-go-2">h, err := giris.Isleyici(giris.Ayar{
+	Koken: &quot;https://example.com&quot;,
+	Ad:    &quot;Example Shop&quot;,
+	GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {
+		// Find the account by k.Kimlik or create it, then set your session cookie on w.
+		return nil
+	},
+})
+if err != nil {
+	log.Fatal(err)
+}
+mux.Handle(&quot;/.well-known/and-giris.json&quot;, h)
+mux.Handle(&quot;/and-giris/&quot;, h)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-go-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-YwhHXzfjJ+ZjEuVO5enX76Nt2+eZzdONR/T5KP1CzgjfUY0ZcVhGR9Q92IJWwSh1&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div></div>
+</form>
+</div>
+</section>
+<section class="bolum" id="check" aria-labelledby="check-baslik">
+<header class="bolum-bas"><h2 id="check-baslik">Check your setup</h2><p class="giris-metni">Enter your site’s address. Your browser reads the site’s discovery document and health endpoint directly; nothing goes through this website.</p></header>
+<div class="bolum-icerik">
+<form class="denetleyici" data-denetleyici novalidate>
+<p class="sh-alan"><label for="dn-adres">Site address</label><span class="dn-satir"><input id="dn-adres" name="adres" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com"><button type="submit" class="dugme dugme-dolu">Check setup</button></span></p>
+<p class="soluk dn-not">While developing, <code>http://localhost:3000</code> (your port) works too.</p>
+<noscript><p class="dn-ozet dn-uyari">The check runs in your browser and needs JavaScript.</p></noscript>
+<div class="dn-cikti" data-denetleyici-cikti aria-live="polite"></div>
+</form>
+</div>
+</section>
+<section class="bolum" id="good-to-know" aria-labelledby="good-to-know-baslik" data-zemin="koyu">
+<header class="bolum-bas"><h2 id="good-to-know-baslik">Good to know</h2></header>
+<div class="bolum-icerik">
+<dl class="kv kv-izgara"><div><dt>Choose the domain once</dt><dd>Identities are derived from your domain (<code>alan</code>, by default your site’s host). Changing it gives every user a new identity. Subdomains that should share users set the parent domain.</dd></div><div><dt>Local only</dt><dd>With <code>yalnizYerel</code>, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device.</dd></div><div><dt>More than one server</dt><dd>Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store: four methods on your database or Redis.</dd></div><div><dt>Content Security Policy</dt><dd>The button talks to AND on the visitor’s computer: allow <code>http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393</code> in <code>connect-src</code>, the script’s origin in <code>script-src</code>, and <code>&#39;unsafe-inline&#39;</code> in <code>style-src</code>.</dd></div><div><dt>Privacy</dt><dd>No third party sees a sign-in, and sites can’t match their users with each other: every site gets a different identity for the same person.</dd></div><div><dt>An open protocol</dt><dd>Documented, with test vectors that every library passes: write your own from the <a href="https://github.com/AND-community/AND/blob/main/giris/PROTOKOL.md">protocol</a> (in Turkish).</dd></div></dl>
+<p class="guvenlik-son">The full guide is <a href="https://github.com/AND-community/AND/blob/main/giris/README.md">giris/README.md</a>; a complete example site is in <a href="https://github.com/AND-community/AND/tree/main/giris/ornek">giris/ornek</a>.</p>
+</div>
+</section>
+</main>
+<footer class="alt sayfa">
+<div class="alt-ust"><span class="marka"><img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap">AND</span></span><p>AND is free software under the GNU AGPL-3.0. © 2026 AND contributors.</p>
+<ul class="alt-nav" aria-label="Footer"><li><a href="https://github.com/AND-community/AND">GitHub</a></li><li><a href="https://www.instagram.com/andcomunity.en/">Instagram</a></li><li><a href="https://github.com/AND-community/AND/releases">Releases</a></li><li><a href="https://github.com/AND-community/AND/blob/main/SECURITY.md">Security policy</a></li><li><a href="/gelistiriciler/and-ile-giris/">Sign in with AND for websites</a></li><li><a href="/tr/gelistiriciler/and-ile-giris/" hreflang="tr" lang="tr">Türkçe</a></li></ul></div>
+<p class="alt-gizlilik">This page sets no cookies and has no analytics. The setup check runs in your browser and asks only the site you enter.</p>
+</footer>
+</body>
+</html>

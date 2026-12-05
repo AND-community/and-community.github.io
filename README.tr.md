@@ -7,8 +7,9 @@ Vercel onu `main` dalından yayımlar; GitHub Pages aynı dosyaları
 <https://and-community.github.io/> adresinde de sunar, kanonik bağlantıları Vercel adresini gösterir.
 
 Statik bir sitedir: GitHub hiçbir şey derlemez, sayfalar üçüncü taraflara istek göndermez. Yazı
-tipleri bu depodadır, çerez ya da ziyaretçi istatistiği yoktur; başka bir sunucuya giden tek istek,
-indirme bölümünün son sürümü GitHub'ın API'sine sormasıdır.
+tipleri bu depodadır, çerez ya da ziyaretçi istatistiği yoktur. Ana sayfadan başka bir sunucuya giden
+tek istek, indirme bölümünün son sürümü GitHub'ın API'sine sormasıdır; geliştirici sayfasındaki kurulum
+denetleyicisi ise ziyaretçinin yazdığı adresi doğrudan onun tarayıcısından okur.
 
 ## Yapı
 
@@ -16,14 +17,18 @@ indirme bölümünün son sürümü GitHub'ın API'sine sormasıdır.
 |---|---|
 | `index.html`, `tr/index.html` | İngilizce ve Türkçe sayfalar (üretilir) |
 | `404.html` | GitHub Pages'in bilinmeyen adreslerde gösterdiği sayfa (üretilir) |
+| `gelistiriciler/and-ile-giris/`, `tr/gelistiriciler/and-ile-giris/` | Site sahipleri için "AND ile giriş": kurulum sihirbazı ve denetleyici (üretilir) |
 | `assets/css/site.css` | Bütün stiller. Renkler AND'ın on temasıdır (AND'da `ui/theme.go`); masaüstü penceresi kopyası `internal/masaustu/web/uygulama.css`'i izler |
 | `assets/js/site.js` | Tema seçimi, masaüstü penceresi kopyası (ekranlar, forum, ayarlar, dar ekran), sürüm sorgusu, kopyalama düğmeleri |
+| `assets/js/giris-sihirbaz.js` | Geliştirici sayfasının kurulum sihirbazı (WordPress, PHP, Node.js, Python, Go için kod) ve denetleyicisi; `tools/` kodu önceden üretmek için aynı dosyayı kullanır |
+| `assets/indir/` | WordPress eklentisinin zip'i (AND'da `node giris/wordpress/paketle.js` üretir) |
 | `assets/fonts/` | AND Site Mono, AND Site Slab ve AND Site Sans, lisanslarıyla (`OFL.txt`, `OFL-sans.txt`) |
 | `assets/img/`, `favicon.ico` | Simgeler ve paylaşım görselleri |
 | `tools/olustur.js` | Sayfaları, `sitemap.xml`'i, `robots.txt`'yi, `vercel.json`'u ve görsel şablonlarını tek şablondan üretir |
 | `vercel.json` | Vercel ayarları: güvenlik başlıkları (satır içi betiklerin özetleriyle CSP), önbellek, yönlendirmeler (üretilir) |
 | `.vercelignore` | Vercel'in yayımlamadığı dosyalar (`tools/`, README'ler) |
 | `tools/pencere.js` | Masaüstü penceresi kopyası: metinleri (`R` tablosu, iki dil) ve HTML'i |
+| `tools/gelistirici.js` | Geliştirici sayfası: metinleri (`G` tablosu, iki dil) ve HTML'i |
 | `tools/denetle.js` | Üretilen sayfaları denetler: temalar, kopyanın yapısı, metinler, İngilizce/Türkçe eşitliği |
 | `tools/tema-tonlari.js` | Bir temanın koyu ve açık tonlarını mevcut temalar nasıl yapıldıysa öyle türetir |
 | `tools/og.html` | Paylaşım görsellerinin şablonu (üretilir) |
@@ -57,7 +62,9 @@ Aynı depo [Vercel](https://vercel.com)'de de derleme adımı olmadan yayımlan�
 adresinden içe aktar, çatı ayarını **Other** bırak; `main`'e her gönderim yayına girer, her pull
 request'e ayrı bir önizleme adresi verilir. Vercel, `tools/olustur.js`'in yazdığı `vercel.json`'u
 okur. İçerik güvenlik politikası (CSP) her satır içi betiğin SHA-256 özetini listeler; bir betiği
-değiştirince sayfaları yeniden üret, bir özet eksikse `tools/denetle.js` başarısız olur.
+değiştirince sayfaları yeniden üret, bir özet eksikse `tools/denetle.js` başarısız olur. Geliştirici
+sayfalarının politikası ayrıdır: denetleyici her `https:` adresine ve `http://localhost`'a bağlanabilir,
+`upgrade-insecure-requests` da yoktur.
 
 Kanonik bağlantılar, `sitemap.xml` ve `robots.txt` varsayılan olarak
 `https://and-community.vercel.app`'i gösterir. Başka bir adresi ana adres yapmak için:

@@ -1546,6 +1546,346 @@ h3 {
 
 .alt-gizlilik { max-width: 70ch; }
 
+/* ─── Geliştiriciler: AND ile giriş ──────────────────────────────────────
+   Girişte düğmenin iki görünümü (and-giris.js'in çizdiği renklerle), altta
+   kurulum sihirbazı ve denetleyici. Sihirbazın çıktıları sayfayla birlikte
+   hazır gelir; seçili platformunki görünür. :has() olmayan tarayıcılarda
+   seçimi giris-sihirbaz.js form[data-secili]'ye yazar. */
+
+.ust-sag a[aria-current="page"] { color: var(--text); }
+
+.gd-giris h1 { max-width: 12ch; }
+
+.gd-dugmeler {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ink-deep);
+}
+
+.gd-ornekler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* and-giris.js'teki .d ve .d.acik ile aynı ölçü ve renkler. */
+.gd-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6d5dfc, #8b5cf6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+}
+
+.gd-dugme.gd-acik {
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  color: #4338ca;
+}
+
+.gd-dugmeler figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.gd-adimlar { max-width: 72ch; }
+
+/* Sihirbaz: solda seçimler, sağda adımlar ve kod. */
+
+.sihirbaz {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.5rem 4rem;
+}
+
+.sh-platformlar,
+.sh-alanlar { grid-column: 1; }
+
+.sh-ciktilar {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+.sh-platformlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sh-platformlar legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.sh-platform { position: relative; }
+
+.sh-platform input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sh-platform span {
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--soft);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sh-platform:hover span { border-color: var(--accent); color: var(--text); }
+
+.sh-platform input:checked + span {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--sel) 45%, transparent);
+  color: var(--text);
+}
+
+.sh-platform input:focus-visible + span {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+.sh-alanlar {
+  display: grid;
+  gap: 1rem;
+}
+
+.sh-alan {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.sh-alan label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.sh-alan input,
+.dn-satir input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+  font: 0.9375rem/1.3 var(--mono);
+}
+
+.sh-alan input::placeholder,
+.dn-satir input::placeholder { color: var(--subtle); }
+
+.sh-alan input:focus-visible,
+.dn-satir input:focus-visible {
+  border-color: var(--accent);
+  outline-offset: 1px;
+}
+
+.sh-alan input[aria-invalid="true"] { border-color: var(--err); }
+
+.sh-kutu {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--soft);
+}
+
+.sh-kutu input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.32rem 0 0;
+  accent-color: var(--accent);
+}
+
+.sh-hata {
+  margin: 0;
+  color: var(--err);
+  font-size: 0.9375rem;
+}
+
+.sh-wp-not {
+  display: none;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+[data-platform-cikti] { display: none; }
+
+.sihirbaz:has(input[value="wordpress"]:checked) .sh-wp-not,
+.sihirbaz:has(input[value="wordpress"]:checked) [data-platform-cikti="wordpress"],
+.sihirbaz:has(input[value="php"]:checked) [data-platform-cikti="php"],
+.sihirbaz:has(input[value="node"]:checked) [data-platform-cikti="node"],
+.sihirbaz:has(input[value="python"]:checked) [data-platform-cikti="python"],
+.sihirbaz:has(input[value="go"]:checked) [data-platform-cikti="go"] { display: block; }
+
+@supports not selector(:has(*)) {
+  .sihirbaz[data-secili="wordpress"] .sh-wp-not,
+  .sihirbaz[data-secili="wordpress"] [data-platform-cikti="wordpress"],
+  .sihirbaz[data-secili="php"] [data-platform-cikti="php"],
+  .sihirbaz[data-secili="node"] [data-platform-cikti="node"],
+  .sihirbaz[data-secili="python"] [data-platform-cikti="python"],
+  .sihirbaz[data-secili="go"] [data-platform-cikti="go"] { display: block; }
+}
+
+.sh-adimlar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sh-adim;
+}
+
+.sh-adimlar > li {
+  position: relative;
+  min-height: 1.9rem;
+  margin-bottom: 1.5rem;
+  padding-left: 2.85rem;
+  color: var(--soft);
+  counter-increment: sh-adim;
+}
+
+.sh-adimlar > li:last-child { margin-bottom: 0; }
+
+.sh-adimlar > li::before {
+  content: counter(sh-adim);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent-ink);
+  font: 650 0.9375rem/1 var(--slab);
+}
+
+.sh-adimlar p {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.sh-adimlar .kod { margin: 0.75rem 0 0; }
+
+/* Kopyala düğmesi kodun üstünde kalsın: tek satırlık kodun sonunu örtmesin. */
+.sh-adimlar .kod pre { padding-top: 2.6rem; }
+
+/* Denetleyici: adres satırı, altında sırayla sonuçlar. */
+
+.denetleyici { max-width: 60rem; }
+
+.dn-satir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dn-satir input { flex: 1 1 24ch; width: auto; }
+
+.dn-satir .dugme {
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.dn-not {
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+}
+
+.dn-cikti:not(:empty) { margin-top: 1.75rem; }
+
+.dn-ozet {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: var(--ink);
+  font-weight: 650;
+}
+
+.dn-ozet.dn-tamam { border-color: var(--ok); color: var(--ok); }
+.dn-ozet.dn-uyari { border-color: var(--warn); color: var(--warn); }
+.dn-ozet.dn-hata { border-color: var(--err); color: var(--err); }
+
+.dn-sonuclar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dn-sonuclar > li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.dn-sonuclar p {
+  margin: 0;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.dn-isaret {
+  font: 700 1rem/1.62 var(--mono);
+  text-align: center;
+}
+
+.dn-tamam .dn-isaret { color: var(--ok); }
+.dn-uyari .dn-isaret { color: var(--warn); }
+.dn-hata .dn-isaret { color: var(--err); }
+
+.dn-denenen {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.dn-denenen code { overflow-wrap: anywhere; }
+
+@media (max-width: 64rem) {
+  .sihirbaz { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+
+  .sh-platformlar,
+  .sh-alanlar,
+  .sh-ciktilar { grid-column: auto; grid-row: auto; }
+
+  .gd-dugmeler {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+}
+
 /* ─── 404 ───────────────────────────────────────────────────────────────── */
 
 .yok {
