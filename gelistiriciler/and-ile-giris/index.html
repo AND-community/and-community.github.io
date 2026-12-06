@@ -58,62 +58,65 @@
 <section class="bolum" id="how-it-works" aria-labelledby="how-it-works-baslik" data-zemin="koyu">
 <header class="bolum-bas"><h2 id="how-it-works-baslik">How it works</h2><p class="giris-metni">There is no AND server in between: the visitor’s browser talks to AND on their own computer, and AND talks to your site.</p></header>
 <div class="bolum-icerik">
-<ol class="adimlar gd-adimlar"><li><strong>The visitor presses the button.</strong> It reaches AND on their computer through a local connection (127.0.0.1); if it can’t, it opens AND with an <code>and://</code> link.</li><li><strong>AND asks.</strong> It shows your site’s name, what you ask for, and an 8-character code that matches the one on the page. Nothing is sent before the visitor approves.</li><li><strong>Your server checks the signature.</strong> AND signs a short-lived statement with a key made only for your site. The library verifies it and calls your sign-in function, where you find or create the account.</li></ol>
+<ol class="adimlar gd-adimlar"><li><strong>The visitor presses the button.</strong> It reaches AND on their computer through a local connection (127.0.0.1); if it can’t, it opens AND with an <code>and://</code> link.</li><li><strong>AND asks.</strong> It shows your site’s name, what you ask for, and an 8-character code that matches the one on the page. Nothing is sent before the visitor approves.</li><li><strong>Your server checks the signature.</strong> AND signs a short-lived statement with a key made only for your site. The library verifies it and signs the visitor in: into its own 30-day session, or through your sign-in function if your site has its own accounts.</li></ol>
 <p class="soluk nasil-son">On a phone or another computer, the page shows your address and a code, and the visitor types them into AND on their computer.</p>
 </div>
 </section>
 <section class="bolum" id="what-you-get" aria-labelledby="what-you-get-baslik">
-<header class="bolum-bas"><h2 id="what-you-get-baslik">What you get</h2><p class="giris-metni">Your sign-in function receives a verified user. Nothing else is shared, and only what the visitor approved.</p></header>
+<header class="bolum-bas"><h2 id="what-you-get-baslik">What you get</h2><p class="giris-metni">Your pages get a verified user (with your own accounts, your sign-in function does). Nothing else is shared, and only what the visitor approved.</p></header>
 <div class="bolum-icerik">
 <dl class="kv kv-izgara"><div><dt><code>kimlik</code></dt><dd>The visitor’s identity on your site: permanent and unique to your domain. Use it as the account key.</dd></div><div><dt><code>ad</code></dt><dd>Their display name, if they share it. Show it, but don’t identify anyone by it.</dd></div><div><dt><code>and_kimligi</code></dt><dd>Their real AND identity, only if you ask for it and they agree. It is the same on every site, so ask only if you need it.</dd></div><div><dt><code>kanal</code></dt><dd><code>yerel</code> when the browser confirmed your site to AND, <code>baglanti</code> when the visitor used a link or a code.</dd></div></dl>
 </div>
 </section>
 <section class="bolum" id="set-it-up" aria-labelledby="set-it-up-baslik" data-zemin="koyu">
-<header class="bolum-bas"><h2 id="set-it-up-baslik">Set it up</h2><p class="giris-metni">Pick your platform and enter your site’s address: the steps and the code follow your choices. Each library is one dependency-free file under the MIT license.</p></header>
+<header class="bolum-bas"><h2 id="set-it-up-baslik">Set it up</h2><p class="giris-metni">Pick your platform and enter your site’s address: the steps and the code follow your choices. Each library is one dependency-free file under the MIT license, and it keeps signed-in visitors in its own session: unless your site has its own accounts, you write no account code.</p></header>
 <div class="bolum-icerik">
 <form class="sihirbaz" data-sihirbaz data-secili="wordpress">
 <fieldset class="sh-platformlar"><legend>Platform</legend><label class="sh-platform"><input type="radio" name="platform" value="wordpress" checked><span>WordPress</span></label><label class="sh-platform"><input type="radio" name="platform" value="php"><span>PHP</span></label><label class="sh-platform"><input type="radio" name="platform" value="node"><span>Node.js</span></label><label class="sh-platform"><input type="radio" name="platform" value="python"><span>Python</span></label><label class="sh-platform"><input type="radio" name="platform" value="go"><span>Go</span></label></fieldset>
 <div class="sh-alanlar">
 <p class="sh-alan"><label for="sh-koken">Your site’s address</label><input id="sh-koken" name="koken" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com"></p>
 <p class="sh-alan"><label for="sh-ad">Site name shown in AND</label><input id="sh-ad" name="ad" type="text" maxlength="64" spellcheck="false" placeholder="Example Shop"></p>
+<p class="sh-kutu sh-hesaplar"><input id="sh-hesaplar" name="hesaplar" type="checkbox"><label for="sh-hesaplar">My site has its own user accounts: send AND sign-ins to my code</label></p>
 <p class="sh-kutu"><input id="sh-and-kimligi" name="and_kimligi" type="checkbox"><label for="sh-and-kimligi">Also ask for the visitor’s AND identity</label></p>
 <p class="sh-kutu"><input id="sh-yalniz-yerel" name="yalniz_yerel" type="checkbox"><label for="sh-yalniz-yerel">Accept only AND on the visitor’s own computer (no codes, no other devices)</label></p>
 <p class="sh-hata" data-sihirbaz-hata role="alert" hidden></p>
 <p class="sh-wp-not soluk">WordPress uses its own address and site name; only the two options above apply.</p>
 </div>
-<div class="sh-ciktilar"><div class="sh-cikti" data-platform-cikti="wordpress"><ol class="sh-adimlar"><li><p>Download <a href="/assets/indir/and-giris-1.0.0.zip">and-giris-1.0.0.zip</a> (WordPress 6.5+, PHP 7.4+). SHA-256: <code>69687fa8644e2728eeb4ea470ab6c2105146b5e0d2544a0edeefa3a5d041caaa</code></p></li><li><p>In WordPress: Plugins › Add New Plugin › Upload Plugin, choose the zip, then Install Now and Activate.</p></li><li><p>That’s all: the button is on the login page (<code>/wp-login.php</code>) and the registration page. New accounts follow WordPress’s “Anyone can register” setting; existing users link AND on their profile page.</p></li><li><p>To put the button on any other page, add this shortcode:</p><div class="kod"><pre><code id="sh-kod-wordpress-4">[and_giris metin=&quot;kaydol&quot; sonra=&quot;/my-account/&quot;]</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-wordpress-4">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="php"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/php/and-giris.php"><code>and-giris.php</code></a> and <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/js/and-giris.js"><code>and-giris.js</code></a> in your site’s root folder (PHP 7.4+ with the sodium extension, built in since PHP 7.2).</p></li><li><p>Next to them, create <code>and-giris-ayar.php</code>:</p><div class="kod"><pre><code id="sh-kod-php-2">&lt;?php
+<div class="sh-ciktilar"><div class="sh-cikti" data-platform-cikti="wordpress"><ol class="sh-adimlar"><li><p>Download <a href="/assets/indir/and-giris-1.0.0.zip">and-giris-1.0.0.zip</a> (WordPress 6.5+, PHP 7.4+). SHA-256: <code>ab7900e4f2987523ca81f12f24a0b0a9e97f121f7acf27ff84d7b7ed9608ac08</code></p></li><li><p>In WordPress: Plugins › Add New Plugin › Upload Plugin, choose the zip, then Install Now and Activate.</p></li><li><p>That’s all: the button is on the login page (<code>/wp-login.php</code>) and the registration page. New accounts follow WordPress’s “Anyone can register” setting; existing users link AND on their profile page.</p></li><li><p>To put the button on any other page, add this shortcode:</p><div class="kod"><pre><code id="sh-kod-wordpress-4">[and_giris metin=&quot;kaydol&quot; sonra=&quot;/my-account/&quot;]</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-wordpress-4">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="php"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/php/and-giris.php"><code>and-giris.php</code></a> and <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/js/and-giris.js"><code>and-giris.js</code></a> in your site’s root folder (PHP 7.4+ with the sodium extension, built in since PHP 7.2).</p></li><li><p>Next to them, create <code>and-giris-ayar.php</code>:</p><div class="kod"><pre><code id="sh-kod-php-2">&lt;?php
 AndGiris::ayarla([
     &#39;koken&#39; =&gt; &#39;https://example.com&#39;,
     &#39;ad&#39; =&gt; &#39;Example Shop&#39;,
-    &#39;giris_yapildi&#39; =&gt; function (array $kullanici) {
-        // Find the account by $kullanici[&#39;kimlik&#39;] or create it, then sign it in.
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_start();
-        }
-        $_SESSION[&#39;user&#39;] = $kullanici[&#39;kimlik&#39;];
-    },
-]);</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-php-3">&lt;?php require &#39;and-giris.php&#39;; AndGiris::dugme([&#39;sonra&#39; =&gt; &#39;/account.php&#39;]); ?&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="node"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/node/and-giris.js"><code>and-giris.js</code></a> in your project (Node.js 18+, no dependencies).</p></li><li><p>Add it to your Express app. Without Express, call the same function from your <code>http</code> handler: <code>(req, res, next)</code>.</p><div class="kod"><pre><code id="sh-kod-node-2">const { andGiris } = require(&#39;./and-giris&#39;);
+]);</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-2">Copy</button></div></li><li><p>Create <code>account.php</code>: it shows visitors the button and, once they’ve signed in, their name and a sign-out button. Your own pages use the same lines:</p><div class="kod"><pre><code id="sh-kod-php-3">&lt;?php
+require &#39;and-giris.php&#39;;
+$kullanici = AndGiris::kullanici(); // null, or [&#39;kimlik&#39; =&gt; …, &#39;ad&#39; =&gt; …, &#39;kanal&#39; =&gt; …]
+?&gt;
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Account&lt;/title&gt;
+&lt;?php if ($kullanici): ?&gt;
+&lt;p&gt;Hello&lt;?= isset($kullanici[&#39;ad&#39;]) ? &#39;, &#39; . htmlspecialchars($kullanici[&#39;ad&#39;]) : &#39;&#39; ?&gt;.&lt;/p&gt;
+&lt;form method=&quot;post&quot; action=&quot;&lt;?= htmlspecialchars(AndGiris::cikisAdresi(&#39;/account.php&#39;)) ?&gt;&quot;&gt;&lt;button&gt;Sign out&lt;/button&gt;&lt;/form&gt;
+&lt;?php else: ?&gt;
+&lt;?php AndGiris::dugme([&#39;sonra&#39; =&gt; &#39;/account.php&#39;]); ?&gt;
+&lt;?php endif ?&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-php-3">Copy</button></div></li><li><p>Open <code>https://example.com/account.php</code>, press the button and sign in. The checker below tests the setup too.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="node"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/node/and-giris.js"><code>and-giris.js</code></a> in your project (Node.js 18+, no dependencies).</p></li><li><p>Add it to your Express app; <code>giris.kullanici(req)</code> tells your pages who is signed in. Without Express, call <code>giris(req, res, next)</code> from your <code>http</code> handler.</p><div class="kod"><pre><code id="sh-kod-node-2">const { andGiris } = require(&#39;./and-giris&#39;);
 
-app.use(andGiris({
+const giris = andGiris({
   koken: &#39;https://example.com&#39;,
   ad: &#39;Example Shop&#39;,
-  girisYapildi: async (kullanici, req, res) =&gt; {
-    // Find the account by kullanici.kimlik or create it, then start the session.
-    req.session.user = kullanici.kimlik;
-  },
-}));</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-node-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
-&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="python"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/python/and_giris.py"><code>and_giris.py</code></a> in your project (Python 3.9+, no dependencies).</p></li><li><p>Create it with your sign-in function:</p><div class="kod"><pre><code id="sh-kod-python-2">from and_giris import AndGiris
+});
+app.use(giris);
 
-
-def giris_yapildi(kullanici, istek):
-    # Find the account by kullanici[&#39;kimlik&#39;] or create it, then sign it in.
-    ...
-
+app.get(&#39;/account&#39;, (req, res) =&gt; {
+  const kullanici = giris.kullanici(req); // null, or { kimlik, ad, kanal }
+  if (!kullanici) return res.redirect(&#39;/&#39;);
+  // … the page for kullanici.kimlik
+});</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-node-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-3">Copy</button></div></li><li><p>A sign-out button:</p><div class="kod"><pre><code id="sh-kod-node-4">&lt;form method=&quot;post&quot; action=&quot;/and-giris/cikis&quot;&gt;&lt;button&gt;Sign out&lt;/button&gt;&lt;/form&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-node-4">Copy</button></div></li><li><p>Set <code>AND_GIRIS_ANAHTAR</code> in your server’s environment to 32 or more random characters (<code>openssl rand -base64 32</code>). It signs the session cookies: keep it secret and use the same value on every server. Without it, every restart signs everyone out.</p></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="python"><ol class="sh-adimlar"><li><p>Save <a href="https://raw.githubusercontent.com/AND-community/AND/main/giris/python/and_giris.py"><code>and_giris.py</code></a> in your project (Python 3.9+, no dependencies).</p></li><li><p>Create it with your address:</p><div class="kod"><pre><code id="sh-kod-python-2">from and_giris import AndGiris
 
 giris = AndGiris(
     koken=&#39;https://example.com&#39;,
     ad=&#39;Example Shop&#39;,
-    giris_yapildi=giris_yapildi,
 )</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-2">Copy</button></div></li><li><p>Mount it in your framework (one of these):</p><div class="kod"><pre><code id="sh-kod-python-3"># Flask
 app.register_blueprint(giris.flask_blueprint())
 
@@ -121,21 +124,25 @@ app.register_blueprint(giris.flask_blueprint())
 urlpatterns = [*giris.django_urlpatterns(), ...]
 
 # Any WSGI application
-application = giris.wsgi_sarmala(application)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-3">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-python-4">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
-&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-4">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="go"><ol class="sh-adimlar"><li><p>Add the library (Go 1.26+):</p><div class="kod"><pre><code id="sh-kod-go-1">go get github.com/AND-community/AND/giris</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-1">Copy</button></div></li><li><p>Mount the handler in your server:</p><div class="kod"><pre><code id="sh-kod-go-2">h, err := giris.Isleyici(giris.Ayar{
+application = giris.wsgi_sarmala(application)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-3">Copy</button></div></li><li><p>In your views, <code>giris.kullanici(request)</code> is the signed-in visitor (with plain WSGI, pass <code>environ</code>):</p><div class="kod"><pre><code id="sh-kod-python-4">kullanici = giris.kullanici(request)  # None, or {&#39;kimlik&#39;: …, &#39;ad&#39;: …, &#39;kanal&#39;: …}</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-4">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-python-5">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-5">Copy</button></div></li><li><p>A sign-out button:</p><div class="kod"><pre><code id="sh-kod-python-6">&lt;form method=&quot;post&quot; action=&quot;/and-giris/cikis&quot;&gt;&lt;button&gt;Sign out&lt;/button&gt;&lt;/form&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-python-6">Copy</button></div></li><li><p>Set <code>AND_GIRIS_ANAHTAR</code> in your server’s environment to 32 or more random characters (<code>openssl rand -base64 32</code>). It signs the session cookies: keep it secret and use the same value on every server. Without it, every restart signs everyone out.</p></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div><div class="sh-cikti" data-platform-cikti="go"><ol class="sh-adimlar"><li><p>Add the library (Go 1.25+):</p><div class="kod"><pre><code id="sh-kod-go-1">go get github.com/AND-community/AND/giris</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-1">Copy</button></div></li><li><p>Mount it in your server; <code>site.Kullanicisi(r)</code> tells your handlers who is signed in:</p><div class="kod"><pre><code id="sh-kod-go-2">site, err := giris.Isleyici(giris.Ayar{
 	Koken: &quot;https://example.com&quot;,
 	Ad:    &quot;Example Shop&quot;,
-	GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {
-		// Find the account by k.Kimlik or create it, then set your session cookie on w.
-		return nil
-	},
 })
 if err != nil {
 	log.Fatal(err)
 }
-mux.Handle(&quot;/.well-known/and-giris.json&quot;, h)
-mux.Handle(&quot;/and-giris/&quot;, h)</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-go-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
-&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-3">Copy</button></div></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div></div>
+mux.Handle(&quot;/.well-known/and-giris.json&quot;, site)
+mux.Handle(&quot;/and-giris/&quot;, site)
+mux.HandleFunc(&quot;/account&quot;, func(w http.ResponseWriter, r *http.Request) {
+	k, ok := site.Kullanicisi(r)
+	if !ok {
+		http.Redirect(w, r, &quot;/&quot;, http.StatusSeeOther)
+		return
+	}
+	_ = k // … the page for k.Kimlik
+})</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-2">Copy</button></div></li><li><p>Put the button on your sign-in page:</p><div class="kod"><pre><code id="sh-kod-go-3">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js&quot; integrity=&quot;sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic&quot; crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;div data-and-giris data-sonra=&quot;/account&quot;&gt;&lt;/div&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-3">Copy</button></div></li><li><p>A sign-out button:</p><div class="kod"><pre><code id="sh-kod-go-4">&lt;form method=&quot;post&quot; action=&quot;/and-giris/cikis&quot;&gt;&lt;button&gt;Sign out&lt;/button&gt;&lt;/form&gt;</code></pre><button type="button" class="kopyala" data-kopyala="sh-kod-go-4">Copy</button></div></li><li><p>Set <code>AND_GIRIS_ANAHTAR</code> in your server’s environment to 32 or more random characters (<code>openssl rand -base64 32</code>). It signs the session cookies: keep it secret and use the same value on every server. Without it, every restart signs everyone out.</p></li><li><p>Check your setup with the checker below, then press the button on your sign-in page.</p></li></ol></div></div>
 </form>
 </div>
 </section>
@@ -153,7 +160,7 @@ mux.Handle(&quot;/and-giris/&quot;, h)</code></pre><button type="button" class="
 <section class="bolum" id="good-to-know" aria-labelledby="good-to-know-baslik" data-zemin="koyu">
 <header class="bolum-bas"><h2 id="good-to-know-baslik">Good to know</h2></header>
 <div class="bolum-icerik">
-<dl class="kv kv-izgara"><div><dt>Choose the domain once</dt><dd>Identities are derived from your domain (<code>alan</code>, by default your site’s host). Changing it gives every user a new identity. Subdomains that should share users set the parent domain.</dd></div><div><dt>Local only</dt><dd>With <code>yalnizYerel</code>, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device.</dd></div><div><dt>More than one server</dt><dd>Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store: four methods on your database or Redis.</dd></div><div><dt>Content Security Policy</dt><dd>The button talks to AND on the visitor’s computer: allow <code>http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393</code> in <code>connect-src</code> and the script’s origin in <code>script-src</code>. <code>style-src</code> needs nothing: the button uses a constructable stylesheet.</dd></div><div><dt>Privacy</dt><dd>No third party sees a sign-in, and sites can’t match their users with each other: every site gets a different identity for the same person.</dd></div><div><dt>An open protocol</dt><dd>Documented, with test vectors that every library passes: write your own from the <a href="https://github.com/AND-community/AND/blob/main/giris/PROTOKOL.md">protocol</a> (in Turkish).</dd></div></dl>
+<dl class="kv kv-izgara"><div><dt>Choose the domain once</dt><dd>Identities are derived from your domain (<code>alan</code>, by default your site’s host). Changing it gives every user a new identity. Subdomains that should share users set the parent domain.</dd></div><div><dt>Local only</dt><dd>With <code>yalnizYerel</code>, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device.</dd></div><div><dt>The built-in session</dt><dd>Without your own accounts, the library sets a signed, HttpOnly cookie for 30 days. <code>/and-giris/ben</code> tells your scripts who is signed in, and a form posted to <code>/and-giris/cikis</code> signs out (<code>and-giris.php?u=ben</code> and <code>?u=cikis</code> with PHP).</dd></div><div><dt>More than one server</dt><dd>Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store (four methods on your database or Redis) and the same <code>AND_GIRIS_ANAHTAR</code> on each.</dd></div><div><dt>Content Security Policy</dt><dd>The button talks to AND on the visitor’s computer: allow <code>http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393</code> in <code>connect-src</code> and the script’s origin in <code>script-src</code>. <code>style-src</code> needs nothing: the button uses a constructable stylesheet.</dd></div><div><dt>Privacy</dt><dd>No third party sees a sign-in, and sites can’t match their users with each other: every site gets a different identity for the same person.</dd></div><div><dt>An open protocol</dt><dd>Documented, with test vectors that every library passes: write your own from the <a href="https://github.com/AND-community/AND/blob/main/giris/PROTOKOL.md">protocol</a> (in Turkish).</dd></div></dl>
 <p class="guvenlik-son">The full guide is <a href="https://github.com/AND-community/AND/blob/main/giris/README.md">giris/README.md</a>; a complete example site is in <a href="https://github.com/AND-community/AND/tree/main/giris/ornek">giris/ornek</a>.</p>
 </div>
 </section>

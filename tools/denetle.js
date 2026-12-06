@@ -321,6 +321,8 @@ denetim('gelistirici-sayfalar', () => {
     bekle(ayni(secenek.filter((m) => m[2]).map((m) => m[1]), ['wordpress']), `${dil}: başta seçili platform WordPress olmalı`);
     bekle(ayni(oznitelikler(html, 'data-platform-cikti'), PLATFORMLAR), `${dil}: hazır çıktılar: ${oznitelikler(html, 'data-platform-cikti').join(', ')}`);
     bekle(/<noscript>[\s\S]*?<\/noscript>/.test(html), `${dil}: JavaScript'siz denetleyici notu yok`);
+    // "Kendi hesaplarım var" başta seçili değil: varsayılan kurulum hazır oturumdur.
+    bekle(/<p class="sh-kutu sh-hesaplar"><input id="sh-hesaplar" name="hesaplar" type="checkbox">/.test(html), `${dil}: "kendi hesaplar" kutusu yok ya da seçili`);
   }
 });
 
@@ -394,6 +396,8 @@ denetim('gelistirici-css', () => {
     bekle(css.includes(`.sihirbaz:has(input[value="${p}"]:checked) [data-platform-cikti="${p}"]`), `site.css: ${p} seçilince çıktısı görünmüyor (:has)`);
     bekle(css.includes(`.sihirbaz[data-secili="${p}"] [data-platform-cikti="${p}"]`), `site.css: ${p} seçilince çıktısı görünmüyor (data-secili)`);
   }
+  // WordPress kendi hesaplarını kullanır: "kendi hesaplar" kutusu orada gizlenir.
+  bekle(css.includes('.sihirbaz:has(input[value="wordpress"]:checked) .sh-hesaplar') && css.includes('.sihirbaz[data-secili="wordpress"] .sh-hesaplar'), 'site.css: WordPress\'te "kendi hesaplar" kutusu gizlenmiyor');
 });
 
 denetim('giris-zip', () => {
@@ -408,13 +412,57 @@ denetim('giris-zip', () => {
   for (const [dil, html] of Object.entries(gelistirici)) bekle(html.includes(ZIP.sha256) && html.includes(`href="${ZIP.yol}"`), `${dil}: zip bağlantısı ya da özeti yok`);
 });
 
+// PHP için hazır zip: and-giris.php ile and-giris.js'in sürüme sabit kopyaları
+// bu sitededir; sihirbaz onları özetleriyle doğrulayıp ayar dosyası ve örnek
+// sayfayla birlikte tarayıcıda zip'ler. AND deposu yanındaysa (ya da AND_DEPO
+// verildiyse) kopyalar oradakilerle bayt bayt aynı olmalı.
+const AND_DEPO = process.env.AND_DEPO ? path.resolve(process.env.AND_DEPO) : path.join(KOK, '..', 'AND');
+denetim('php-zip', () => {
+  bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
+  const { PHP_DOSYALAR, zipYap, crc32 } = sihirbaz;
+  const kaynak = { 'and-giris.php': 'giris/php/and-giris.php', 'and-giris.js': 'giris/js/and-giris.js' };
+  bekle(Array.isArray(PHP_DOSYALAR) && ayni(PHP_DOSYALAR.map((d) => d.ad), Object.keys(kaynak)), 'PHP_DOSYALAR');
+  for (const d of PHP_DOSYALAR) {
+    const yol = d.yol.replace(/^\//, '');
+    bekle(d.yol.startsWith('/assets/indir/') && varMi(yol), `${yol} yok`);
+    const veri = fs.readFileSync(path.join(KOK, yol));
+    const ozet = require('crypto').createHash('sha256').update(veri).digest('hex');
+    bekle(ozet === d.sha256, `${yol}: SHA-256 ${ozet}, sihirbazda ${d.sha256}`);
+    const k = path.join(AND_DEPO, kaynak[d.ad]);
+    // Windows'ta core.autocrlf CRLF ile çekebilir; depodaki bayt LF'dir.
+    if (fs.existsSync(k)) bekle(fs.readFileSync(k, 'utf8').replace(/\r\n/g, '\n') === veri.toString('utf8'), `${yol}: ${k} ile aynı değil`);
+  }
+  bekle(crc32(Buffer.from('123456789')) === 0xcbf43926, 'crc32');
+  // Üretilen zip'i baştan okur: son kayıt → merkez dizin → yerel başlıklar → veri.
+  const dosyalar = [{ ad: 'a.txt', veri: Buffer.from('merhaba\n') }, { ad: 'hesabım.php', veri: Buffer.from('<?php echo 1;\n') }];
+  const z = Buffer.from(zipYap(dosyalar, new Date(2026, 11, 6, 12, 30, 10)));
+  const son = z.length - 22;
+  bekle(z.readUInt32LE(son) === 0x06054b50, 'zip: son kayıt yok');
+  bekle(z.readUInt16LE(son + 10) === dosyalar.length, 'zip: kayıt sayısı');
+  let m = z.readUInt32LE(son + 16);
+  bekle(m + z.readUInt32LE(son + 12) === son, 'zip: merkez dizinin yeri ya da boyu');
+  for (const d of dosyalar) {
+    bekle(z.readUInt32LE(m) === 0x02014b50, `zip: ${d.ad}: merkez kaydı yok`);
+    const adBoy = z.readUInt16LE(m + 28);
+    const boy = z.readUInt32LE(m + 24);
+    const yerel = z.readUInt32LE(m + 42);
+    bekle(z.subarray(m + 46, m + 46 + adBoy).toString('utf8') === d.ad && (z.readUInt16LE(m + 8) & 0x800), `zip: ${d.ad}: ad (UTF-8)`);
+    bekle(z.readUInt16LE(m + 10) === 0 && z.readUInt32LE(m + 16) === crc32(d.veri) && boy === d.veri.length && z.readUInt32LE(m + 20) === boy, `zip: ${d.ad}: yöntem, CRC ya da boy`);
+    bekle(z.readUInt16LE(m + 12) === ((12 << 11) | (30 << 5) | 5) && z.readUInt16LE(m + 14) === ((46 << 9) | (12 << 5) | 6), `zip: ${d.ad}: tarih`);
+    bekle(z.readUInt32LE(yerel) === 0x04034b50 && z.readUInt32LE(yerel + 14) === crc32(d.veri), `zip: ${d.ad}: yerel başlık`);
+    const bas = yerel + 30 + z.readUInt16LE(yerel + 26) + z.readUInt16LE(yerel + 28);
+    bekle(z.subarray(bas, bas + boy).equals(d.veri), `zip: ${d.ad}: veri`);
+    m += 46 + adBoy + z.readUInt16LE(m + 30) + z.readUInt16LE(m + 32);
+  }
+});
+
 denetim('giris-betik-sri', () => {
   // AND deposu bu deponun yanındaysa düğme betiğinin özeti oradaki dosyayla
   // karşılaştırılır (giris/js/test.js aynısını AND'ın README'si için yapar).
   bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
   const { BETIK } = sihirbaz;
   bekle(/^https:\/\/cdn\.jsdelivr\.net\/gh\/AND-community\/AND@giris-v[0-9.]+\/giris\/js\/and-giris\.js$/.test(BETIK.adres), `adres: ${BETIK.adres}`);
-  const kaynak = path.join(KOK, '..', 'AND', 'giris', 'js', 'and-giris.js');
+  const kaynak = path.join(AND_DEPO, 'giris', 'js', 'and-giris.js');
   if (!fs.existsSync(kaynak)) return;
   const metin = fs.readFileSync(kaynak, 'utf8').replace(/\r\n/g, '\n');
   const sri = 'sha384-' + require('crypto').createHash('sha384').update(metin).digest('base64');
@@ -425,21 +473,58 @@ denetim('giris-betik-sri', () => {
 
 denetim('sihirbaz-kod', () => {
   bekle(sihirbaz, 'assets/js/giris-sihirbaz.js yüklenemedi');
-  const { kodlar } = sihirbaz;
-  const ayar = { koken: 'https://ornek.com', ad: "Ali'nin \\ Dükkanı", andKimligi: true, yalnizYerel: true };
+  const { kodlar, adimlarHtml } = sihirbaz;
+  const metni = (p, a, dil) => kodlar(p, a, dil).map((x) => `${x.metin}\n${x.kod || ''}`).join('\n');
+  // Kendi hesapları olan site: giriş işlevi yazılır, hazır oturum yok.
+  const ayar = { koken: 'https://ornek.com', ad: "Ali'nin \\ Dükkanı", andKimligi: true, yalnizYerel: true, hesaplar: true };
   const beklenen = {
     wordpress: ['/assets/indir/and-giris-1.0.0.zip', '[and_giris'],
-    php: ["AndGiris::ayarla([", "'koken' => 'https://ornek.com'", "'ad' => 'Ali\\'nin \\\\ Dükkanı'", "'istenenler' => ['ad', 'and_kimligi']", "'yalniz_yerel' => true", "AndGiris::dugme(["],
-    node: ["require('./and-giris')", 'app.use(andGiris({', "koken: 'https://ornek.com'", "ad: 'Ali\\'nin \\\\ Dükkanı'", "istenenler: ['ad', 'and_kimligi']", 'yalnizYerel: true', 'girisYapildi: async (kullanici, req, res) =>', 'integrity="sha384-'],
+    php: ["AndGiris::ayarla([", "'koken' => 'https://ornek.com'", "'ad' => 'Ali\\'nin \\\\ Dükkanı'", "'istenenler' => ['ad', 'and_kimligi']", "'yalniz_yerel' => true", "'giris_yapildi' => function (array $kullanici) {", "AndGiris::dugme(["],
+    node: ["require('./and-giris')", 'app.use(andGiris({', "koken: 'https://ornek.com'", "ad: 'Ali\\'nin \\\\ Dükkanı'", "istenenler: ['ad', 'and_kimligi']", 'yalnizYerel: true', 'girisYapildi: async (kullanici, req, res) =>', 'express-session', 'integrity="sha384-'],
     python: ['from and_giris import AndGiris', "koken='https://ornek.com'", "ad='Ali\\'nin \\\\ Dükkanı'", "istenenler=['ad', 'and_kimligi']", 'yalniz_yerel=True', 'giris_yapildi=giris_yapildi', 'flask_blueprint()', 'django_urlpatterns()', 'wsgi_sarmala('],
-    go: ['go get github.com/AND-community/AND/giris', 'giris.Isleyici(giris.Ayar{', 'Koken:       "https://ornek.com"', 'Ad:          "Ali\'nin \\\\ Dükkanı"', 'Istenenler:  []string{giris.IstenenAd, giris.IstenenAndKimligi}', 'YalnizYerel: true', 'GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {', 'mux.Handle("/and-giris/", h)'],
+    go: ['go get github.com/AND-community/AND/giris', 'Go 1.25+', 'site, err := giris.Isleyici(giris.Ayar{', 'Koken:       "https://ornek.com"', 'Ad:          "Ali\'nin \\\\ Dükkanı"', 'Istenenler:  []string{giris.IstenenAd, giris.IstenenAndKimligi}', 'YalnizYerel: true', 'GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {', 'mux.Handle("/and-giris/", site)'],
   };
+  const hesapsiz = ['kullanici(', 'Kullanicisi(', '/and-giris/cikis', 'cikisAdresi', 'AND_GIRIS_ANAHTAR'];
+  // Hazır oturum (varsayılan): giriş işlevi yok; sayfalar kullanıcıyı kütüphaneden
+  // okur, çıkış formu kütüphanenin ucuna gider, anahtar ortamdan gelir.
+  const ANAHTAR = 'Q'.repeat(43);
+  const oturum = { koken: 'https://ornek.com', ad: 'Örnek', andKimligi: false, yalnizYerel: false, hesaplar: false, anahtar: ANAHTAR, zip: true };
+  const oturumBeklenen = {
+    php: ["'koken' => 'https://ornek.com'", 'AndGiris::kullanici()', 'AndGiris::cikisAdresi(', 'AndGiris::dugme(['],
+    node: ['const giris = andGiris({', 'app.use(giris);', 'giris.kullanici(req)', '<form method="post" action="/and-giris/cikis">', `AND_GIRIS_ANAHTAR=${ANAHTAR}`, 'integrity="sha384-'],
+    python: ['giris = AndGiris(', "koken='https://ornek.com'", 'giris.kullanici(request)', 'flask_blueprint()', '<form method="post" action="/and-giris/cikis">', `AND_GIRIS_ANAHTAR=${ANAHTAR}`],
+    go: ['site, err := giris.Isleyici(giris.Ayar{', 'mux.Handle("/and-giris/", site)', 'site.Kullanicisi(r)', '<form method="post" action="/and-giris/cikis">', `AND_GIRIS_ANAHTAR=${ANAHTAR}`],
+  };
+  const oturumdaYok = ['giris_yapildi', 'girisYapildi', 'GirisYapildi', 'oturum_anahtari'];
   for (const dil of ['en', 'tr']) {
     for (const p of PLATFORMLAR) {
-      const metin = kodlar(p, ayar, dil).map((a) => `${a.metin}\n${a.kod || ''}`).join('\n');
+      const metin = metni(p, ayar, dil);
       const eksik = beklenen[p].filter((s) => !metin.includes(s));
       bekle(!eksik.length, `${dil} ${p}: eksik: ${eksik.join(' | ')}`);
+      if (p === 'wordpress') continue;
+      const fazla = hesapsiz.filter((s) => metin.includes(s));
+      bekle(!fazla.length, `${dil} ${p} (kendi hesaplar): hazır oturum kodu: ${fazla.join(' | ')}`);
+      const o = metni(p, oturum, dil);
+      const oEksik = oturumBeklenen[p].filter((s) => !o.includes(s));
+      bekle(!oEksik.length, `${dil} ${p} (hazır oturum): eksik: ${oEksik.join(' | ')}`);
+      const oFazla = oturumdaYok.filter((s) => o.includes(s));
+      bekle(!oFazla.length, `${dil} ${p} (hazır oturum): fazla: ${oFazla.join(' | ')}`);
+      bekle(!/Go 1\.2[^5]/.test(o + metin), `${dil} ${p}: Go sürümü 1.25+ olmalı`);
     }
+    // Anahtarı tarayıcı üretmediyse (JavaScript'siz sayfa) nasıl üretileceği yazılır.
+    const anahtarsiz = metni('node', { ...oturum, anahtar: undefined }, dil);
+    bekle(anahtarsiz.includes('openssl rand -base64 32') && !anahtarsiz.includes('AND_GIRIS_ANAHTAR='), `${dil} node: anahtarsız kurulum`);
+    // PHP'nin anahtarı depo klasöründedir: ortam değişkeni adımı yok.
+    bekle(!metni('php', oturum, dil).includes('AND_GIRIS_ANAHTAR'), `${dil} php: anahtar adımı olmamalı`);
+    // Zip yalnızca tarayıcıda hazırlanabilir; ziptekiler (dosya) ayar ve örnek sayfadır.
+    const zipsiz = kodlar('php', { ...oturum, zip: false }, dil);
+    bekle(adimlarHtml('php', oturum, dil).includes('<button type="button" class="sh-zip" data-php-zip>and-giris-php.zip</button>'), `${dil} php: zip düğmesi yok`);
+    bekle(!adimlarHtml('php', { ...oturum, zip: false }, dil).includes('data-php-zip') && zipsiz.some((a) => a.metin.includes('and-giris.php')), `${dil} php: zipsiz adımlar`);
+    const dosyalar = kodlar('php', oturum, dil).filter((a) => a.dosya).map((a) => a.dosya);
+    bekle(ayni(dosyalar, ['and-giris-ayar.php', dil === 'tr' ? 'hesabim.php' : 'account.php']), `${dil} php: zipteki dosyalar: ${dosyalar.join(', ')}`);
+    bekle(ayni(kodlar('php', ayar, dil).filter((a) => a.dosya).map((a) => a.dosya), ['and-giris-ayar.php']), `${dil} php (kendi hesaplar): zipte yalnızca ayar`);
+    // WordPress kendi hesaplarını kullanır: seçim adımları değiştirmez.
+    bekle(metni('wordpress', ayar, dil) === metni('wordpress', { ...ayar, hesaplar: false }, dil), `${dil} wordpress: hesaplar seçimi etkilememeli`);
     // Varsayılanlar yazılmaz; http://localhost geliştirici kipini açar.
     const yalin = kodlar('node', { koken: 'https://ornek.com', ad: '', andKimligi: false, yalnizYerel: false }, dil).map((a) => a.kod || '').join('\n');
     for (const s of ['istenenler', 'yalnizYerel', 'gelistirici', 'ad:']) bekle(!yalin.includes(s), `${dil} node: varsayılan "${s}" yazılmış`);
@@ -483,6 +568,15 @@ denetim('denetleyici-sonuc', () => {
   bekle(ayni(kodlarIle(durum({ kesif: { ...kesif, belge: { ...kesif.belge, istek_adresi: 'https://baska.com/istek' } } }), 'hata'), ['kesif-koken']), 'keşif kökeni');
   bekle(ayni(kodlarIle(durum({ saglik: { adres: saglik.adres, hata: 'ag' } }), 'hata'), ['saglik']), 'sağlık ucu');
   bekle(ayni(kodlarIle(degerlendir({ hata: 'https', girdi: 'http://ornek.com' }), 'hata'), ['https']), 'https');
+  // Hazır oturum: geçici anahtar uyarılır, kalıcı anahtar onaylanır; kendi
+  // hesapları olan sitede (yok) ve eski kütüphanelerde (alan yok) satır yok.
+  const oturumla = (o) => durum({ saglik: { ...saglik, belge: { ...saglik.belge, oturum: o } } });
+  bekle(ayni(kodlarIle(oturumla('gecici'), 'uyari'), ['oturum']), 'geçici oturum anahtarı uyarısı');
+  bekle(kodlarIle(oturumla('kalici'), 'tamam').includes('oturum') && !kodlarIle(oturumla('kalici'), 'uyari').length, 'kalıcı oturum anahtarı');
+  bekle(!oturumla('yok').some((x) => x.kod === 'oturum') && !iyi.some((x) => x.kod === 'oturum'), 'oturum yok');
+  for (const dil of ['en', 'tr']) {
+    bekle(sonuclarHtml(oturumla('gecici'), dil).includes('AND_GIRIS_ANAHTAR'), `${dil}: geçici anahtar uyarısında AND_GIRIS_ANAHTAR yok`);
+  }
   // Siteden gelen değerler HTML olarak yorumlanmaz.
   for (const dil of ['en', 'tr']) {
     const html = sonuclarHtml(durum({ saglik: { ...saglik, belge: { ...saglik.belge, koken: '<img src=x onerror=alert(1)>' } } }), dil);

@@ -1745,7 +1745,11 @@ h3 {
 .sihirbaz:has(input[value="python"]:checked) [data-platform-cikti="python"],
 .sihirbaz:has(input[value="go"]:checked) [data-platform-cikti="go"] { display: block; }
 
+/* WordPress kendi hesaplarını kullanır: "kendi hesaplar" seçimi orada yok. */
+.sihirbaz:has(input[value="wordpress"]:checked) .sh-hesaplar { display: none; }
+
 @supports not selector(:has(*)) {
+  .sihirbaz[data-secili="wordpress"] .sh-hesaplar { display: none; }
   .sihirbaz[data-secili="wordpress"] .sh-wp-not,
   .sihirbaz[data-secili="wordpress"] [data-platform-cikti="wordpress"],
   .sihirbaz[data-secili="php"] [data-platform-cikti="php"],
@@ -1793,6 +1797,28 @@ h3 {
 }
 
 .sh-adimlar .kod { margin: 0.75rem 0 0; }
+
+/* PHP zip'i tarayıcıda hazırlanır: bağlantı gibi görünen bir düğme. */
+.sh-zip {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.sh-zip:hover { color: var(--text); }
+
+.sh-zip:disabled { cursor: progress; }
+
+.sh-adimlar .sh-zip-hata {
+  margin: 0.35rem 0 0;
+  color: var(--err);
+}
 
 /* Kopyala düğmesi kodun üstünde kalsın: tek satırlık kodun sonunu örtmesin. */
 .sh-adimlar .kod pre { padding-top: 2.6rem; }

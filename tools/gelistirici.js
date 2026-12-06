@@ -30,13 +30,13 @@ function G(DEPO, DOSYA) {
         adimlar: [
           ['The visitor presses the button.', 'It reaches AND on their computer through a local connection (127.0.0.1); if it can’t, it opens AND with an `and://` link.'],
           ['AND asks.', 'It shows your site’s name, what you ask for, and an 8-character code that matches the one on the page. Nothing is sent before the visitor approves.'],
-          ['Your server checks the signature.', 'AND signs a short-lived statement with a key made only for your site. The library verifies it and calls your sign-in function, where you find or create the account.'],
+          ['Your server checks the signature.', 'AND signs a short-lived statement with a key made only for your site. The library verifies it and signs the visitor in: into its own 30-day session, or through your sign-in function if your site has its own accounts.'],
         ],
         son: 'On a phone or another computer, the page shows your address and a code, and the visitor types them into AND on their computer.',
       },
       alirsin: {
         id: 'what-you-get', baslik: 'What you get',
-        giris: 'Your sign-in function receives a verified user. Nothing else is shared, and only what the visitor approved.',
+        giris: 'Your pages get a verified user (with your own accounts, your sign-in function does). Nothing else is shared, and only what the visitor approved.',
         liste: [
           ['`kimlik`', 'The visitor’s identity on your site: permanent and unique to your domain. Use it as the account key.'],
           ['`ad`', 'Their display name, if they share it. Show it, but don’t identify anyone by it.'],
@@ -46,9 +46,10 @@ function G(DEPO, DOSYA) {
       },
       kurulum: {
         id: 'set-it-up', baslik: 'Set it up',
-        giris: 'Pick your platform and enter your site’s address: the steps and the code follow your choices. Each library is one dependency-free file under the MIT license.',
+        giris: 'Pick your platform and enter your site’s address: the steps and the code follow your choices. Each library is one dependency-free file under the MIT license, and it keeps signed-in visitors in its own session: unless your site has its own accounts, you write no account code.',
         platform: 'Platform',
         koken: 'Your site’s address', ad: 'Site name shown in AND',
+        hesaplar: 'My site has its own user accounts: send AND sign-ins to my code',
         andKimligi: 'Also ask for the visitor’s AND identity',
         yalnizYerel: 'Accept only AND on the visitor’s own computer (no codes, no other devices)',
         wpNot: 'WordPress uses its own address and site name; only the two options above apply.',
@@ -66,7 +67,8 @@ function G(DEPO, DOSYA) {
         liste: [
           ['Choose the domain once', 'Identities are derived from your domain (`alan`, by default your site’s host). Changing it gives every user a new identity. Subdomains that should share users set the parent domain.'],
           ['Local only', 'With `yalnizYerel`, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device.'],
-          ['More than one server', 'Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store: four methods on your database or Redis.'],
+          ['The built-in session', 'Without your own accounts, the library sets a signed, HttpOnly cookie for 30 days. `/and-giris/ben` tells your scripts who is signed in, and a form posted to `/and-giris/cikis` signs out (`and-giris.php?u=ben` and `?u=cikis` with PHP).'],
+          ['More than one server', 'Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store (four methods on your database or Redis) and the same `AND_GIRIS_ANAHTAR` on each.'],
           ['Content Security Policy', 'The button talks to AND on the visitor’s computer: allow `http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393` in `connect-src` and the script’s origin in `script-src`. `style-src` needs nothing: the button uses a constructable stylesheet.'],
           ['Privacy', 'No third party sees a sign-in, and sites can’t match their users with each other: every site gets a different identity for the same person.'],
           ['An open protocol', `Documented, with test vectors that every library passes: write your own from the ${'[protocol](' + DOSYA + '/giris/PROTOKOL.md)'} (in Turkish).`],
@@ -89,13 +91,13 @@ function G(DEPO, DOSYA) {
         adimlar: [
           ['Ziyaretçi düğmeye basar.', 'Düğme bilgisayarındaki AND’a yerel bir bağlantıyla (127.0.0.1) ulaşır; ulaşamazsa AND’ı bir `and://` bağlantısıyla açar.'],
           ['AND sorar.', 'Sitenin adını, ne istediğini ve sayfadakiyle aynı olan 8 karakterlik bir kodu gösterir. Ziyaretçi onaylamadan hiçbir şey gönderilmez.'],
-          ['Sunucun imzayı doğrular.', 'AND, yalnızca bu siteye özel bir anahtarla kısa ömürlü bir belge imzalar. Kütüphane onu doğrular ve hesabı bulduğun ya da açtığın giriş işlevini çağırır.'],
+          ['Sunucun imzayı doğrular.', 'AND, yalnızca bu siteye özel bir anahtarla kısa ömürlü bir belge imzalar. Kütüphane onu doğrular ve ziyaretçiyi içeri alır: kendi 30 günlük oturumuna ya da sitenin kendi hesapları varsa giriş işlevin aracılığıyla.'],
         ],
         son: 'Telefonda ya da başka bir bilgisayarda sayfa sitenin adresini ve bir kod gösterir; ziyaretçi bunları bilgisayarındaki AND’a yazar.',
       },
       alirsin: {
         id: 'ne-alirsin', baslik: 'Ne alırsın',
-        giris: 'Giriş işlevin doğrulanmış bir kullanıcı alır. Başka hiçbir şey paylaşılmaz; paylaşılan da yalnızca ziyaretçinin onayladığıdır.',
+        giris: 'Sayfaların doğrulanmış bir kullanıcı alır (kendi hesapların varsa giriş işlevin alır). Başka hiçbir şey paylaşılmaz; paylaşılan da yalnızca ziyaretçinin onayladığıdır.',
         liste: [
           ['`kimlik`', 'Ziyaretçinin sitendeki kimliği: kalıcı ve alanına özel. Hesap anahtarı olarak bunu kullan.'],
           ['`ad`', 'Paylaşırsa görünen adı. Göster ama kimseyi onunla tanıma.'],
@@ -105,9 +107,10 @@ function G(DEPO, DOSYA) {
       },
       kurulum: {
         id: 'kurulum', baslik: 'Kur',
-        giris: 'Platformunu seç ve sitenin adresini yaz: adımlar ve kod seçimlerine göre değişir. Her kütüphane, MIT lisanslı, bağımlılıksız tek bir dosyadır.',
+        giris: 'Platformunu seç ve sitenin adresini yaz: adımlar ve kod seçimlerine göre değişir. Her kütüphane, MIT lisanslı, bağımlılıksız tek bir dosyadır ve giriş yapan ziyaretçiyi kendi oturumunda tutar: sitenin kendi hesapları yoksa hesap kodu yazmazsın.',
         platform: 'Platform',
         koken: 'Sitenin adresi', ad: 'AND’da görünecek site adı',
+        hesaplar: 'Sitemin kendi kullanıcı hesapları var: AND girişlerini koduma gönder',
         andKimligi: 'Ziyaretçinin AND kimliğini de iste',
         yalnizYerel: 'Yalnızca ziyaretçinin kendi bilgisayarındaki AND’ı kabul et (kod ve başka cihaz yok)',
         wpNot: 'WordPress kendi adresini ve site adını kullanır; yalnızca yukarıdaki iki seçenek geçerlidir.',
@@ -125,7 +128,8 @@ function G(DEPO, DOSYA) {
         liste: [
           ['Alanı bir kez seç', 'Kimlikler alanından türetilir (`alan`, varsayılanı sitenin ana bilgisayarı). Değiştirirsen her kullanıcı yeni bir kimlik alır. Aynı kullanıcıları görmesi gereken alt alan adları üst alanı kullanır.'],
           ['Yalnızca yerel', '`yalnizYerel` ile yalnızca tarayıcının sitene kefil olduğu yerel bağlantı geçerlidir. Benzer görünen sitelere karşı daha güvenlidir ama ziyaretçiler kod ya da başka cihaz kullanamaz.'],
-          ['Birden çok sunucu', 'Bekleyen girişler 10 dakika bellekte (PHP’de dosyalarda) yaşar. Birden çok süreç ya da sunucu varsa kütüphaneye ortak bir depo ver: veritabanın ya da Redis üzerinde dört yöntem.'],
+          ['Hazır oturum', 'Kendi hesapların yoksa kütüphane 30 günlük, imzalı, HttpOnly bir çerez koyar. `/and-giris/ben` betiklerine kimin giriş yaptığını söyler, `/and-giris/cikis`’e gönderilen bir form oturumu kapatır (PHP’de `and-giris.php?u=ben` ve `?u=cikis`).'],
+          ['Birden çok sunucu', 'Bekleyen girişler 10 dakika bellekte (PHP’de dosyalarda) yaşar. Birden çok süreç ya da sunucu varsa kütüphaneye ortak bir depo (veritabanın ya da Redis üzerinde dört yöntem) ve her birinde aynı `AND_GIRIS_ANAHTAR`’ı ver.'],
           ['İçerik Güvenliği Politikası', 'Düğme ziyaretçinin bilgisayarındaki AND’la konuşur: `connect-src`’ye `http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393`’ü, `script-src`’ye betiğin kökenini ekle. `style-src`’ye bir şey gerekmez: düğme kurulabilir bir stil sayfası kullanır.'],
           ['Gizlilik', 'Bir girişi hiçbir üçüncü taraf görmez ve siteler kullanıcılarını birbirleriyle eşleştiremez: her site aynı kişi için farklı bir kimlik alır.'],
           ['Açık protokol', `Belgelidir ve her kütüphanenin geçtiği test vektörleri vardır: kendi kütüphaneni ${'[protokolden](' + DOSYA + '/giris/PROTOKOL.md)'} yazabilirsin.`],
@@ -144,7 +148,8 @@ function gelistiriciSayfasi(dil, y) {
   const { e } = y;
   const b = (s) => sihirbaz.bicimle(s);
   const v = sihirbaz.VARSAYILAN[dil];
-  const ayar = { koken: v.koken, ad: v.ad, andKimligi: false, yalnizYerel: false };
+  // JavaScript'siz hâl: hazır oturum, anahtar ve zip yok (tarayıcı üretir).
+  const ayar = { koken: v.koken, ad: v.ad, andKimligi: false, yalnizYerel: false, hesaplar: false };
   const k = g.kurulum;
   const d = g.denetle;
 
@@ -154,6 +159,7 @@ function gelistiriciSayfasi(dil, y) {
 <div class="sh-alanlar">
 <p class="sh-alan"><label for="sh-koken">${e(k.koken)}</label><input id="sh-koken" name="koken" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="${e(v.koken)}"></p>
 <p class="sh-alan"><label for="sh-ad">${e(k.ad)}</label><input id="sh-ad" name="ad" type="text" maxlength="64" spellcheck="false" placeholder="${e(v.ad)}"></p>
+<p class="sh-kutu sh-hesaplar"><input id="sh-hesaplar" name="hesaplar" type="checkbox"><label for="sh-hesaplar">${e(k.hesaplar)}</label></p>
 <p class="sh-kutu"><input id="sh-and-kimligi" name="and_kimligi" type="checkbox"><label for="sh-and-kimligi">${e(k.andKimligi)}</label></p>
 <p class="sh-kutu"><input id="sh-yalniz-yerel" name="yalniz_yerel" type="checkbox"><label for="sh-yalniz-yerel">${e(k.yalnizYerel)}</label></p>
 <p class="sh-hata" data-sihirbaz-hata role="alert" hidden></p>
