@@ -51,7 +51,7 @@ function G(DEPO, DOSYA) {
         koken: 'Your site’s address', ad: 'Site name shown in AND',
         hesaplar: 'My site has its own user accounts: send AND sign-ins to my code',
         andKimligi: 'Also ask for the visitor’s AND identity',
-        yalnizYerel: 'Accept only AND on the visitor’s own computer (no codes, no other devices)',
+        yalnizYerel: 'Accept only AND on the visitor’s own computer (no codes, no other devices). Recommended for money, sensitive accounts and admin areas',
         wpNot: 'WordPress uses its own address and site name; only the two options above apply.',
       },
       denetle: {
@@ -66,7 +66,7 @@ function G(DEPO, DOSYA) {
         giris: '',
         liste: [
           ['Choose the domain once', 'Identities are derived from your domain (`alan`, by default your site’s host). Changing it gives every user a new identity. Subdomains that should share users set the parent domain.'],
-          ['Local only', 'With `yalnizYerel`, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device.'],
+          ['Local only', 'With `yalnizYerel`, only the local connection counts, where the browser vouches for your site. That is safer against look-alike sites, but visitors can’t use a code or another device. It is the recommended setting for sites that handle money or sensitive accounts. Even without it, AND warns visitors who signed in to your site through the local connection before when a later request for it arrives by link or code, and asks them to check the address bar.'],
           ['The built-in session', 'Without your own accounts, the library sets a signed, HttpOnly cookie for 30 days. `/and-giris/ben` tells your scripts who is signed in, and a form posted to `/and-giris/cikis` signs out (`and-giris.php?u=ben` and `?u=cikis` with PHP).'],
           ['More than one server', 'Pending sign-ins live for 10 minutes in memory (in files with PHP). With several processes or servers, give the library a shared store (four methods on your database or Redis) and the same `AND_GIRIS_ANAHTAR` on each.'],
           ['Content Security Policy', 'The button talks to AND on the visitor’s computer: allow `http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393` in `connect-src` and the script’s origin in `script-src`. `style-src` needs nothing: the button uses a constructable stylesheet.'],
@@ -112,7 +112,7 @@ function G(DEPO, DOSYA) {
         koken: 'Sitenin adresi', ad: 'AND’da görünecek site adı',
         hesaplar: 'Sitemin kendi kullanıcı hesapları var: AND girişlerini koduma gönder',
         andKimligi: 'Ziyaretçinin AND kimliğini de iste',
-        yalnizYerel: 'Yalnızca ziyaretçinin kendi bilgisayarındaki AND’ı kabul et (kod ve başka cihaz yok)',
+        yalnizYerel: 'Yalnızca ziyaretçinin kendi bilgisayarındaki AND’ı kabul et (kod ve başka cihaz yok). Para, hassas hesaplar ve yönetim bölümleri için önerilir',
         wpNot: 'WordPress kendi adresini ve site adını kullanır; yalnızca yukarıdaki iki seçenek geçerlidir.',
       },
       denetle: {
@@ -127,7 +127,7 @@ function G(DEPO, DOSYA) {
         giris: '',
         liste: [
           ['Alanı bir kez seç', 'Kimlikler alanından türetilir (`alan`, varsayılanı sitenin ana bilgisayarı). Değiştirirsen her kullanıcı yeni bir kimlik alır. Aynı kullanıcıları görmesi gereken alt alan adları üst alanı kullanır.'],
-          ['Yalnızca yerel', '`yalnizYerel` ile yalnızca tarayıcının sitene kefil olduğu yerel bağlantı geçerlidir. Benzer görünen sitelere karşı daha güvenlidir ama ziyaretçiler kod ya da başka cihaz kullanamaz.'],
+          ['Yalnızca yerel', '`yalnizYerel` ile yalnızca tarayıcının sitene kefil olduğu yerel bağlantı geçerlidir. Benzer görünen sitelere karşı daha güvenlidir ama ziyaretçiler kod ya da başka cihaz kullanamaz. Para ya da hassas hesaplarla çalışan siteler için önerilen ayar budur. Kapalıyken de AND, sitene daha önce yerel bağlantıyla girmiş bir ziyaretçiyi, sonraki istek bağlantıyla ya da kodla gelirse uyarır ve adres çubuğunu kontrol etmesini ister.'],
           ['Hazır oturum', 'Kendi hesapların yoksa kütüphane 30 günlük, imzalı, HttpOnly bir çerez koyar. `/and-giris/ben` betiklerine kimin giriş yaptığını söyler, `/and-giris/cikis`’e gönderilen bir form oturumu kapatır (PHP’de `and-giris.php?u=ben` ve `?u=cikis`).'],
           ['Birden çok sunucu', 'Bekleyen girişler 10 dakika bellekte (PHP’de dosyalarda) yaşar. Birden çok süreç ya da sunucu varsa kütüphaneye ortak bir depo (veritabanın ya da Redis üzerinde dört yöntem) ve her birinde aynı `AND_GIRIS_ANAHTAR`’ı ver.'],
           ['İçerik Güvenliği Politikası', 'Düğme ziyaretçinin bilgisayarındaki AND’la konuşur: `connect-src`’ye `http://127.0.0.1:47391 http://127.0.0.1:47392 http://127.0.0.1:47393`’ü, `script-src`’ye betiğin kökenini ekle. `style-src`’ye bir şey gerekmez: düğme kurulabilir bir stil sayfası kullanır.'],
