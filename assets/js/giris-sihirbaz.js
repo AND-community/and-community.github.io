@@ -26,14 +26,14 @@
     surum: '1.0.0',
     ad: 'and-giris-1.0.0.zip',
     yol: '/assets/indir/and-giris-1.0.0.zip',
-    sha256: '4dbbb82bbc7aa38aba7ebcb96ddd91994bacd8e0f7e1ee35ffef7e79c382030e',
+    sha256: '69687fa8644e2728eeb4ea470ab6c2105146b5e0d2544a0edeefa3a5d041caaa',
   };
 
   // Düğme betiği: sürüme sabit jsDelivr adresi ve SRI özeti (AND deposunda
   // giris/js/and-giris.js; README'deki aynı satırı giris/js/test.js denetler).
   const BETIK = {
     adres: 'https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js',
-    sri: 'sha384-dB4x61tG8ijLrA1EMQuukqZ1DgnnFl6syzkiQu9DfTneGh9bdhMF2m2PdwlBl8a7',
+    sri: 'sha384-CQJTP307JPM8w7enFm/SnScC3C+bcX9XJrrgl+0FBBYmM+RQZ1Cre43nsnB/TRic',
   };
 
   const HAM = 'https://raw.githubusercontent.com/AND-community/AND/main/giris';
