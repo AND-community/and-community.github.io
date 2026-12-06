@@ -334,7 +334,7 @@
         '\t},', '})', 'if err != nil {', '\tlog.Fatal(err)', '}',
         'mux.Handle("/.well-known/and-giris.json", h)', 'mux.Handle("/and-giris/", h)'].join('\n');
       return [
-        { metin: A.goIndir, kod: 'go get github.com/lucian95511/and/giris' },
+        { metin: A.goIndir, kod: 'go get github.com/AND-community/AND/giris' },
         { metin: A.goKur, kod },
         { metin: A.dugmeHtml, kod: dugme },
         ...son,

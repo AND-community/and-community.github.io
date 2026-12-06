@@ -432,7 +432,7 @@ denetim('sihirbaz-kod', () => {
     php: ["AndGiris::ayarla([", "'koken' => 'https://ornek.com'", "'ad' => 'Ali\\'nin \\\\ Dükkanı'", "'istenenler' => ['ad', 'and_kimligi']", "'yalniz_yerel' => true", "AndGiris::dugme(["],
     node: ["require('./and-giris')", 'app.use(andGiris({', "koken: 'https://ornek.com'", "ad: 'Ali\\'nin \\\\ Dükkanı'", "istenenler: ['ad', 'and_kimligi']", 'yalnizYerel: true', 'girisYapildi: async (kullanici, req, res) =>', 'integrity="sha384-'],
     python: ['from and_giris import AndGiris', "koken='https://ornek.com'", "ad='Ali\\'nin \\\\ Dükkanı'", "istenenler=['ad', 'and_kimligi']", 'yalniz_yerel=True', 'giris_yapildi=giris_yapildi', 'flask_blueprint()', 'django_urlpatterns()', 'wsgi_sarmala('],
-    go: ['go get github.com/lucian95511/and/giris', 'giris.Isleyici(giris.Ayar{', 'Koken:       "https://ornek.com"', 'Ad:          "Ali\'nin \\\\ Dükkanı"', 'Istenenler:  []string{giris.IstenenAd, giris.IstenenAndKimligi}', 'YalnizYerel: true', 'GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {', 'mux.Handle("/and-giris/", h)'],
+    go: ['go get github.com/AND-community/AND/giris', 'giris.Isleyici(giris.Ayar{', 'Koken:       "https://ornek.com"', 'Ad:          "Ali\'nin \\\\ Dükkanı"', 'Istenenler:  []string{giris.IstenenAd, giris.IstenenAndKimligi}', 'YalnizYerel: true', 'GirisYapildi: func(w http.ResponseWriter, r *http.Request, k giris.Kullanici) error {', 'mux.Handle("/and-giris/", h)'],
   };
   for (const dil of ['en', 'tr']) {
     for (const p of PLATFORMLAR) {
