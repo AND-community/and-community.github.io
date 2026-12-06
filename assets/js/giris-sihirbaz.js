@@ -26,14 +26,14 @@
     surum: '1.0.0',
     ad: 'and-giris-1.0.0.zip',
     yol: '/assets/indir/and-giris-1.0.0.zip',
-    sha256: 'd710ad0cdc02ef95138d8e6bc11ccb1b5df9c79467ca2b7b0e99e88a42da6e15',
+    sha256: '625165a34157e9ef63986d4c021c5e4f81f446b3043d92157a897719eddffd27',
   };
 
   // Düğme betiği: sürüme sabit jsDelivr adresi ve SRI özeti (AND deposunda
   // giris/js/and-giris.js; README'deki aynı satırı giris/js/test.js denetler).
   const BETIK = {
     adres: 'https://cdn.jsdelivr.net/gh/AND-community/AND@giris-v1.0.0/giris/js/and-giris.js',
-    sri: 'sha384-Oe2V0xbFAZGq1eX9LQJOIbHITJvPHiWMh7oYNoyzAmQzkr4MzG7wxFtHnwCAj4eb',
+    sri: 'sha384-AwN4Jj7QwFMVYg14MlOo53nd35vk5X2kaquWYt8921cPjuDXyf/SsjxRB/kmvVFO',
   };
 
   // PHP için hazır zip: kütüphane ile düğme betiğinin bu siteden sunulan,
@@ -43,7 +43,7 @@
   // ve kopyaların depodakilerle aynılığını denetler).
   const PHP_DOSYALAR = [
     { ad: 'and-giris.php', yol: '/assets/indir/giris-1.0.0/and-giris.php.txt', sha256: '8bb5ec9003cea8464f63635914b2e3bb98480e6e0de8810bfa6d1e70bbda9b10' },
-    { ad: 'and-giris.js', yol: '/assets/indir/giris-1.0.0/and-giris.js', sha256: 'bd87972cbd6992b682f00fa00b6c2ee9079231880cbbe8e5e76afdefba978563' },
+    { ad: 'and-giris.js', yol: '/assets/indir/giris-1.0.0/and-giris.js', sha256: 'c5482723671edd905703ce546491a8dfb5882ebaa29c2ed6d6b03cfbdaaed70b' },
   ];
   const PHP_ZIP = 'and-giris-php.zip';
 
