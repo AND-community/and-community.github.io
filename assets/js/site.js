@@ -26,7 +26,7 @@
       hepsi: 'All platforms',
       mobil: 'AND runs on desktop computers with Windows, Linux or macOS.',
       notlar: 'Release notes',
-      arsivNot: 'Extract the archive and run and (and.exe on Windows). The plugins are already in place, and AND keeps itself and its plugins up to date.',
+      arsivNot: 'Extract the archive and run and (and.exe on Windows). Plugins are optional: install the ones you want in Settings › Plugins. AND keeps itself and its plugins up to date.',
       ozetNot: ['Check your download against ', ', and that file against its signature, ', ', with the key in the Security section.'],
     },
     tr: {
@@ -46,7 +46,7 @@
       hepsi: 'Bütün platformlar',
       mobil: 'AND, Windows, Linux ya da macOS çalıştıran masaüstü bilgisayarlarda çalışır.',
       notlar: 'Sürüm notları',
-      arsivNot: 'Arşivi aç ve içindeki and’ı (Windows’ta and.exe) çalıştır. Eklentiler yerinde; AND kendini ve eklentilerini güncel tutar.',
+      arsivNot: 'Arşivi aç ve içindeki and’ı (Windows’ta and.exe) çalıştır. Eklentiler isteğe bağlıdır: istediklerini Ayarlar › Eklentiler’den kur. AND kendini ve eklentilerini güncel tutar.',
       ozetNot: ['İndirdiğin dosyayı ', ' ile, o dosyayı da imzası ', ' ve Güvenlik bölümündeki anahtarla denetleyebilirsin.'],
     },
   }[dil];
