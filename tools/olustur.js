@@ -23,8 +23,8 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v0.1.0';
-const GUNCELLEME = '2026-12-05';
+const SURUM = 'v1.1.4';
+const GUNCELLEME = '2026-12-09';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -134,12 +134,12 @@ const M = {
       liste: [
         ['Desktop and terminal', 'AND opens in its own window, with a sidebar, a quick-access palette (Ctrl+K) and its plugins inside. It also has a full-screen terminal interface; both use the same identity and data.'],
         ['Forum', 'Built directly into AND on desktop, mobile and terminal — 34 categories, topic creation, replies and drafts. A topic reaches peers the moment it’s posted and deletes itself after 5 days.'],
-        ['Android app', 'Runs the full peer-to-peer node on your phone with the built-in Forum, native notifications and background sync.'],
+        ['Android app', 'Runs the full peer-to-peer node on your phone with the built-in Forum, native notifications, auto-updates and mobile-optimized official plugins (Admin Panel, Private Chat, Website, Gazetez).'],
         ['Private messages', 'Sent straight to the other person over an encrypted connection. If they’re offline, AND keeps the message and delivers it when they’re back, for up to 7 days.'],
         ['Files', 'Send a file to a peer. Nothing arrives without the recipient’s approval, and interrupted transfers resume.'],
         ['Personal site', 'Publish up to 20 pages of your own. They’re signed and synced like the forum, and your edits reach everyone.'],
         ['Moderation', 'The founder signs moderator certificates. Moderators can delete topics early and ban peers for an hour or for good; every decision is signed and logged.'],
-        ['Plugins', 'Separate programs that extend AND, grouped by category. The official ones are optional: install them with one click in Settings › Plugins, and in the desktop app they run inside AND’s window, drawn with AND’s own components; on Windows, terminal plugins run inside the window too. Each asks for the permissions it needs the first time you open it; add others from a folder, an archive or an https address with `and plugin install`.'],
+        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. On desktop they run inside AND’s window with AND’s own components; add third-party plugins with `and plugin install`.'],
         ['Themes and languages', 'Ten built-in themes and a custom accent colour, and an interface in Turkish, English, German, Spanish, French and Russian.'],
         ['Updates', 'Official releases update themselves and the plugins you installed, and only after the release’s signature checks out.'],
         ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum and site content searchable from the terminal.`],
@@ -161,8 +161,8 @@ const M = {
     },
     kurulum: {
       id: 'get-and', baslik: 'Get AND',
-      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it opens in its own window (and can stay running in the system tray); on Linux and macOS the same interface opens in your browser. In any terminal, `and --terminal` opens the terminal interface.',
-      yedek: `Every release has a ready-to-run archive for each platform on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
+      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux and macOS it opens in your browser; on Android it runs as a standalone app (`AND-android.apk`). In any terminal, `and --terminal` opens the terminal interface.',
+      yedek: `Every release has a one-click Windows installer, Android APK and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
       derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
       derleSon: `On Windows, add .exe to the output names and run and.exe. The ${a(`${DEPO}#building-from-source`, 'README')} covers every plugin and build option.`,
@@ -187,7 +187,7 @@ const M = {
       id: 'projects', baslik: 'Projects',
       giris: `AND is split into a few repositories in the ${a(ORG, 'AND-community')} organisation on GitHub.`,
       liste: [
-        ['AND', DEPO, 'the app with built-in Forum for desktop, Android and terminal, plus Admin Panel, Private Chat, Website and example plugins and the VS Code extension'],
+        ['AND', DEPO, 'the app with built-in Forum for desktop, Android and terminal, plus Admin Panel, Private Chat, Website, Gazetez and example plugins and the VS Code extension'],
         ['DeltaX', `${ORG}/DeltaX`, 'private groups with their own version control'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Search Engine'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'this website'],
@@ -246,12 +246,12 @@ const M = {
       liste: [
         ['Masaüstü ve terminal', 'AND kendi penceresinde açılır: kenar çubuğu, hızlı erişim paleti (Ctrl+K) ve eklentileri içinde. Tam ekran bir terminal arayüzü de vardır; ikisi aynı kimliği ve verileri kullanır.'],
         ['Forum', 'Masaüstü, mobil ve terminalde doğrudan AND’ın içine gömülüdür — 34 kategori, konu açma, yanıtlar ve taslaklar. Bir konu yazıldığı anda eşlere ulaşır ve 5 gün sonra kendiliğinden silinir.'],
-        ['Android uygulaması', 'Tam Go P2P düğümünü telefonunda çalıştırır; yerleşik Forum, yerel bildirimler ve arka plan eşitlemesiyle birlikte gelir.'],
+        ['Android uygulaması', 'Tam Go P2P düğümünü telefonunda çalıştırır; yerleşik Forum, yerel bildirimler, otomatik güncellemeler ve mobile uyarlanmış resmi eklentilerle (Yönetici Paneli, Özel Chat, Site, Gazetez) gelir.'],
         ['Özel mesajlar', 'Şifreli bir bağlantıyla doğrudan karşındakine gider. Karşındaki çevrimdışıysa AND mesajı saklar ve 7 güne kadar, bağlandığında iletir.'],
         ['Dosyalar', 'Bir eşe dosya gönder. Alıcı onaylamadan hiçbir şey gelmez; yarıda kalan aktarım kaldığı yerden sürer.'],
         ['Kişisel site', 'Kendine ait en çok 20 sayfa yayınla. Sayfalar forum gibi imzalanır ve senkronlanır; yaptığın düzenlemeler herkese ulaşır.'],
         ['Moderasyon', 'Kurucu moderatör sertifikalarını imzalar. Moderatörler bir konuyu erken silebilir, bir eşi bir saatliğine ya da kalıcı olarak banlayabilir; her karar imzalanır ve kaydedilir.'],
-        ['Eklentiler', 'AND’ı genişleten, kategorilere ayrılmış ayrı programlar. Resmi eklentiler isteğe bağlıdır: Ayarlar › Eklentiler’den tek tıkla kurarsın; masaüstü uygulamasında AND’ın penceresinin içinde, AND’ın kendi bileşenleriyle çizilerek çalışırlar. Windows’ta terminal eklentileri de pencerenin içinde çalışır. Her biri ihtiyaç duyduğu izinleri ilk açtığında sorar; diğerlerini bir klasörden, arşivden ya da https adresinden `and eklenti kur` ile eklersin.'],
+        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur ve AND’ın penceresinde, kendi bileşenleriyle çalışır. Dışarıdan eklentileri `and eklenti kur` ile ekleyebilirsin.'],
         ['Temalar ve diller', 'On yerleşik tema ve özel vurgu rengi; arayüz Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça.'],
         ['Güncellemeler', 'Resmi sürümler kendini ve kurduğun eklentileri günceller; bunu yalnızca sürümün imzası doğrulandıktan sonra yapar.'],
         ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum ve site içeriğini terminalden aranabilir kılar.`],
@@ -273,8 +273,8 @@ const M = {
     },
     kurulum: {
       id: 'kurulum', baslik: 'Kurulum',
-      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta kendi penceresinde açılır (ve sistem tepsisinde arka planda çalışabilir); Linux ve macOS’ta aynı arayüz tarayıcında açılır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
-      yedek: `Her sürümde her platform için açılıp çalıştırılmaya hazır bir arşiv vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
+      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Windows Ayarları’ndan kaldırma). Linux ve macOS’ta tarayıcında açılır; Android’de `AND-android.apk` olarak kurulur. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
+      yedek: `Her sürümde Windows kurulum programı, Android APK ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
       derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
       derleSon: `Windows’ta derlenen dosya adlarına .exe ekle ve and.exe’yi çalıştır. Bütün eklentiler ve derleme seçenekleri ${a(`${DOSYA}/README.tr.md#kaynaktan-derleme`, 'README’de')}.`,
@@ -299,7 +299,7 @@ const M = {
       id: 'projeler', baslik: 'Projeler',
       giris: `AND, GitHub’daki ${a(ORG, 'AND-community')} organizasyonunda birkaç depoya ayrılmıştır.`,
       liste: [
-        ['AND', DEPO, 'masaüstü, Android ve terminal için yerleşik Forum’lu ana uygulama; Yönetici Paneli, Özel Chat, Site ve örnek eklentiler ile VS Code uzantısı'],
+        ['AND', DEPO, 'masaüstü, Android ve terminal için yerleşik Forum’lu ana uygulama; Yönetici Paneli, Özel Chat, Site, Gazetez ve örnek eklentiler ile VS Code uzantısı'],
         ['DeltaX', `${ORG}/DeltaX`, 'kendi sürüm kontrol sistemiyle özel gruplar'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Arama Motoru'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'bu web sitesi'],
@@ -429,7 +429,7 @@ function bas(m, s = {}) {
     description: m.aciklama,
     url,
     applicationCategory: 'CommunicationApplication',
-    operatingSystem: 'Windows, Linux, macOS',
+    operatingSystem: 'Windows, Linux, macOS, Android',
     softwareVersion: SURUM,
     license: 'https://www.gnu.org/licenses/agpl-3.0.html',
     isAccessibleForFree: true,
