@@ -23,7 +23,7 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v1.1.4';
+const SURUM = 'v1.1.5';
 const GUNCELLEME = '2026-12-09';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
@@ -142,7 +142,7 @@ const M = {
         ['Files', 'Send a file to a peer. Nothing arrives without the recipient’s approval, and interrupted transfers resume.'],
         ['Personal site', 'Publish up to 20 pages of your own. They’re signed and synced like the forum, and your edits reach everyone.'],
         ['Moderation', 'The founder signs moderator certificates. Moderators can delete topics early and ban peers for an hour or for good; every decision is signed and logged.'],
-        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. On desktop they run inside AND’s window with AND’s own components; add third-party plugins with `and plugin install`.'],
+        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. Community `.and` plugins run across Windows, Linux, macOS and Android as portable WebAssembly/WASI packages inside an isolated sandbox; install via double-click, drag-and-drop, HTTPS link, or `and plugin install`.'],
         ['Themes and languages', 'Ten built-in themes and a custom accent colour, and an interface in Turkish, English, German, Spanish, French and Russian.'],
         ['Updates', 'Official releases update themselves and the plugins you installed, and only after the release’s signature checks out.'],
         ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum and site content searchable from the terminal.`],
@@ -179,7 +179,7 @@ const M = {
         ['What’s public', 'Topics, replies, profiles and personal sites are public: they spread to other nodes and are stored there. AND is pseudonymous, not anonymous; the nodes you connect to can see your IP address.'],
         ['Private messages', 'They travel over a direct, encrypted connection, and your message history is stored encrypted on your computer.'],
         ['Updates', 'Before replacing anything, an official release checks the release’s SHA-256 checksums and their Ed25519 signature. Builds you make from source never update themselves.'],
-        ['Plugins', 'Each plugin runs as a separate program with its own API key and only the permissions you approved. AND checks the screens a plugin sends before drawing them.'],
+        ['Plugins', 'Portable `.and` community plugins run inside an isolated WebAssembly/WASI sandbox (64 MiB memory limit, access restricted to their own `/data` folder) without raw OS or disk access. Each plugin receives only the permissions you approved; AND verifies screens before drawing them and keeps API keys outside guest memory.'],
         ['The interface', 'The desktop interface is served only on 127.0.0.1, to a window that opens with a one-time code, under a strict Content Security Policy; content from the network is never treated as HTML. In the terminal, text from the network is cleaned of escape sequences and control characters before it’s drawn.'],
         ['Telemetry', 'None. AND doesn’t collect or send usage data or crash reports.'],
       ],
@@ -254,7 +254,7 @@ const M = {
         ['Dosyalar', 'Bir eşe dosya gönder. Alıcı onaylamadan hiçbir şey gelmez; yarıda kalan aktarım kaldığı yerden sürer.'],
         ['Kişisel site', 'Kendine ait en çok 20 sayfa yayınla. Sayfalar forum gibi imzalanır ve senkronlanır; yaptığın düzenlemeler herkese ulaşır.'],
         ['Moderasyon', 'Kurucu moderatör sertifikalarını imzalar. Moderatörler bir konuyu erken silebilir, bir eşi bir saatliğine ya da kalıcı olarak banlayabilir; her karar imzalanır ve kaydedilir.'],
-        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur ve AND’ın penceresinde, kendi bileşenleriyle çalışır. Dışarıdan eklentileri `and eklenti kur` ile ekleyebilirsin.'],
+        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur. Topluluk `.and` eklentileri ise Windows, Linux, macOS ve Android’de tek taşınabilir WebAssembly/WASI paketi olarak korumalı sanal alanda çalışır; çift tıkla, sürükle-bırakla, HTTPS bağlantısıyla ya da `and eklenti kur` ile kurulur.'],
         ['Temalar ve diller', 'On yerleşik tema ve özel vurgu rengi; arayüz Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça.'],
         ['Güncellemeler', 'Resmi sürümler kendini ve kurduğun eklentileri günceller; bunu yalnızca sürümün imzası doğrulandıktan sonra yapar.'],
         ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum ve site içeriğini terminalden aranabilir kılar.`],
@@ -291,7 +291,7 @@ const M = {
         ['Herkese açık olan', 'Konular, yanıtlar, profiller ve kişisel siteler herkese açıktır: diğer düğümlere yayılır ve orada saklanır. AND anonim değil, takma adlıdır; bağlandığın düğümler IP adresini görebilir.'],
         ['Özel mesajlar', 'Doğrudan, şifreli bir bağlantıyla gider; mesaj geçmişin bilgisayarında şifreli saklanır.'],
         ['Güncellemeler', 'Resmi bir sürüm, hiçbir şeyi değiştirmeden önce sürümün SHA-256 özetlerini ve onların Ed25519 imzasını denetler. Kaynaktan derlediğin sürümler kendini hiç güncellemez.'],
-        ['Eklentiler', 'Her eklenti kendi API anahtarıyla, yalnızca senin onayladığın izinlerle ayrı bir program olarak çalışır. AND, bir eklentinin gönderdiği ekranları çizmeden önce denetler.'],
+        ['Eklentiler', 'Taşınabilir `.and` topluluk eklentileri yalıtılmış WebAssembly/WASI sanal alanında (64 MiB bellek sınırı ve yalnızca kendi `/data` klasörü) çalışır; işletim sistemine veya diğer dosyalara doğrudan erişemez. Her eklenti yalnızca senin onayladığın izinleri alır; API anahtarı konuk belleğine hiç verilmez ve ekranlar çizilmeden önce AND tarafından denetlenir.'],
         ['Arayüz', 'Masaüstü arayüzü yalnızca 127.0.0.1’de, tek kullanımlık bir kodla açılan pencereye ve sıkı bir içerik güvenliği politikasıyla sunulur; ağdan gelen içerik hiçbir zaman HTML sayılmaz. Terminalde, ağdan gelen metin ekrana basılmadan önce kaçış dizilerinden ve kontrol karakterlerinden temizlenir.'],
         ['Telemetri', 'Yok. AND kullanım verisi ya da hata raporu toplamaz, göndermez.'],
       ],
