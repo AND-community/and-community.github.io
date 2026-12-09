@@ -109,14 +109,14 @@ function cizim(dil) {
 const M = {
   en: {
     dil: 'en', yerel: 'en_US', yol: '/', diger: { dil: 'tr', yol: '/tr/', ad: 'Türkçe' },
-    baslik: 'AND: a forum with no server in the middle',
-    aciklama: 'AND is a free, open-source peer-to-peer forum and personal-site network for desktop, Android and terminal. No accounts and no central server.',
+    baslik: 'AND: a platform with no server in the middle',
+    aciklama: 'AND is a free, open-source peer-to-peer platform with a built-in forum, private messaging and personal sites for desktop, Android and terminal. No accounts and no central server.',
     ogResim: '/assets/img/og.png',
-    ogAlt: 'The AND emblem and the line: a forum with no server in the middle.',
+    ogAlt: 'The AND emblem and the line: a platform with no server in the middle.',
     atla: 'Skip to content', ana: 'AND home', navEtiket: 'Main', altNavEtiket: 'Footer', gelistiriciAdi: 'Developers',
     nav: [['features', 'What’s in it'], ['how-it-works', 'How it works'], ['get-and', 'Get AND'], ['security', 'Security'], ['questions', 'Questions']],
-    h1: 'A forum with no server in the middle.',
-    ozet: 'AND opens in its own window on your computer, on Android, or in the terminal. Forum topics, replies and private messages travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
+    h1: 'A platform with no server in the middle.',
+    ozet: 'AND opens in its own window on your computer, on Android, or in the terminal. Forum topics, replies, private messages and personal sites travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
     cta1: 'Get AND', cta2: 'Source code on GitHub',
     ekranBaslik: 'AND’s desktop window',
     ekranNot: 'This is AND’s desktop window, drawn in HTML with the app’s own colours and text. Pick a screen in the sidebar, open a topic or try a theme. AND also has a full-screen terminal interface: `and --terminal`.',
@@ -221,14 +221,14 @@ const M = {
   },
   tr: {
     dil: 'tr', yerel: 'tr_TR', yol: '/tr/', diger: { dil: 'en', yol: '/', ad: 'English' },
-    baslik: 'AND: ortada sunucu olmayan bir forum',
-    aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı, eşten eşe bir forum ve kişisel site ağıdır. Hesap yok, merkezi sunucu yok.',
+    baslik: 'AND: ortada sunucu olmayan bir platform',
+    aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı, eşten eşe bir platformdur: yerleşik forum, özel mesajlaşma ve kişisel siteler. Hesap yok, merkezi sunucu yok.',
     ogResim: '/assets/img/og-tr.png',
-    ogAlt: 'AND amblemi ve “Ortada sunucu olmayan bir forum.” cümlesi.',
+    ogAlt: 'AND amblemi ve “Ortada sunucu olmayan bir platform.” cümlesi.',
     atla: 'İçeriğe geç', ana: 'AND ana sayfa', navEtiket: 'Ana menü', altNavEtiket: 'Alt bilgi', gelistiriciAdi: 'Geliştiriciler',
     nav: [['neler-var', 'Neler var'], ['nasil-calisir', 'Nasıl çalışır'], ['kurulum', 'Kurulum'], ['guvenlik', 'Güvenlik'], ['sorular', 'Sorular']],
-    h1: 'Ortada sunucu olmayan bir forum.',
-    ozet: 'AND bilgisayarında kendi penceresinde, Android’de ya da terminalde açılır. Forum konuları, yanıtlar ve özel mesajlar onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
+    h1: 'Ortada sunucu olmayan bir platform.',
+    ozet: 'AND bilgisayarında kendi penceresinde, Android’de ya da terminalde açılır. Forum konuları, yanıtlar, özel mesajlar ve kişisel siteler onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
     cta1: 'AND’ı kur', cta2: 'GitHub’da kaynak kodu',
     ekranBaslik: 'AND’ın masaüstü penceresi',
     ekranNot: 'Bu, AND’ın masaüstü penceresi; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Kenar çubuğundan bir ekran seç, bir konu aç ya da bir tema dene. AND’ın tam ekran bir terminal arayüzü de var: `and --terminal`.',
@@ -653,7 +653,7 @@ html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; backgrou
 <div class="og-marka"><img src="/assets/img/logo.png" alt=""><pre class="t-amblem" aria-hidden="true">${amblem()}</pre></div>
 <span class="adres">${new URL(SITE).host}</span>
 <h1 data-tr="${e(M.tr.h1)}">${e(M.en.h1)}</h1>
-<p data-tr="Masaüstünde, Android’de ya da terminalde eşten eşe forum ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum and personal sites on desktop, Android and terminal. Free and open source.</p>
+<p data-tr="Masaüstünde, Android’de ya da terminalde eşten eşe forum, özel mesajlar ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum, private messages and personal sites on desktop, Android and terminal. Free and open source.</p>
 </div>
 <script>if (new URLSearchParams(location.search).get('dil') === 'tr') { document.documentElement.lang = 'tr'; document.querySelectorAll('[data-tr]').forEach((d) => { d.textContent = d.dataset.tr; }); }</script>
 </body>

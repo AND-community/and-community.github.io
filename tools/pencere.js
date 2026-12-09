@@ -140,7 +140,7 @@ const R = {
     },
     hakkinda: {
       sekmeler: ['General', 'Privacy', 'Rules', 'License', 'Third party'],
-      aciklama: 'A serverless, peer-to-peer forum community. No accounts and no central server: your identity is a key that stays on your computer.',
+      aciklama: 'A serverless, peer-to-peer platform. No accounts and no central server: your identity is a key that stays on your computer.',
       kv: [['License', 'GNU AGPL-3.0'], ['Source code', 'github.com/AND-community/AND'], ['Components', '151 open-source components']],
     },
   },
@@ -237,7 +237,7 @@ const R = {
     },
     hakkinda: {
       sekmeler: ['Genel', 'Gizlilik', 'Kurallar', 'Lisans', 'Üçüncü taraf'],
-      aciklama: 'Sunucusuz, eşten eşe bir forum topluluğu. Hesap yok, merkezi sunucu yok: kimliğin bilgisayarında kalan bir anahtardır.',
+      aciklama: 'Sunucusuz, eşten eşe bir platform. Hesap yok, merkezi sunucu yok: kimliğin bilgisayarında kalan bir anahtardır.',
       kv: [['Lisans', 'GNU AGPL-3.0'], ['Kaynak kodu', 'github.com/AND-community/AND'], ['Bileşenler', '151 açık kaynak bileşen']],
     },
   },
