@@ -250,14 +250,16 @@
 
   async function surumuGetir() {
     try {
-      const k = JSON.parse(sessionStorage.getItem('and-surum-v2') || 'null');
-      if (k && Date.now() - k.zaman < 10 * 60 * 1000) return k.veri;
+      sessionStorage.removeItem('and-surum');
+      sessionStorage.removeItem('and-surum-v2');
+      const k = JSON.parse(sessionStorage.getItem('and-surum-v3') || 'null');
+      if (k && Date.now() - k.zaman < 2 * 60 * 1000) return k.veri;
     } catch (e) { /* önbellek yok */ }
     const iptal = new AbortController();
     const sure = setTimeout(() => iptal.abort(), 8000);
     let veri;
     try {
-      const y = await fetch(SURUM_API, { headers: { Accept: 'application/vnd.github+json' }, signal: iptal.signal });
+      const y = await fetch(SURUM_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', signal: iptal.signal });
       if (y.status === 404) {
         veri = { yok: true };
       } else if (y.ok) {
@@ -276,7 +278,7 @@
     } finally {
       clearTimeout(sure);
     }
-    try { sessionStorage.setItem('and-surum-v2', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
+    try { sessionStorage.setItem('and-surum-v3', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
     return veri;
   }
 
@@ -318,7 +320,9 @@
     const surumSayfasi = v.sayfa.startsWith(SURUM_SAYFASI) ? v.sayfa : SURUM_SAYFASI;
 
     const ust = el('p', 'indir-surum');
-    ust.append(el('strong', '', `AND ${v.etiket}`));
+    const surumAd = el('strong', '', `AND ${v.etiket}`);
+    surumAd.setAttribute('translate', 'no');
+    ust.append(surumAd);
     if (v.tarih) {
       const t = new Intl.DateTimeFormat(dil, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(v.tarih));
       ust.append(' ', el('span', 'soluk', M.yayimlandi(t)));

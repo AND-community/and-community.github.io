@@ -37,7 +37,10 @@ const kod = (s) => (s.includes('<a ') ? s : e(s)).replace(/`([^`]+)`/g, '<code>$
 const SIMGELER = `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/logo.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">`;
-const MARKA = '<img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap">AND</span>';
+const MARKA = '<img src="/assets/img/logo.png" width="28" height="28" alt=""><span class="hap" translate="no">AND</span>';
+const dosyaSurum = (yol) => crypto.createHash('sha256').update(fs.readFileSync(path.join(KOK, yol))).digest('hex').slice(0, 8);
+const CSS_YOL = `/assets/css/site.css?v=${dosyaSurum('assets/css/site.css')}`;
+const JS_YOL = `/assets/js/site.js?v=${dosyaSurum('assets/js/site.js')}`;
 
 // AND'ın yerleşik temaları (internal/ui/theme.go Presets): vurgu, seçim
 // zemini, kişi adı ve rozet renkleri; site.css'teki tema blokları aynı
@@ -454,7 +457,7 @@ function bas(m, s = {}) {
 ${SIMGELER}
 <link rel="preload" href="/assets/fonts/and-site-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/and-site-slab.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="${CSS_YOL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AND">
 <meta property="og:title" content="${e(baslik)}">
@@ -468,7 +471,7 @@ ${SIMGELER}
 <meta property="og:locale:alternate" content="${m.dil === 'en' ? 'tr_TR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("and-tema");if(/^(klasik|turkuaz|gece-moru|kehribar|orman|gul|okyanus|gun-batimi|lavanta|mono)$/.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
-<script src="/assets/js/site.js" defer></script>
+<script src="${JS_YOL}" defer></script>
 ${ek}${s.gelistirici ? '' : `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`}</head>`;
 }
 
@@ -588,7 +591,7 @@ function bulunamadi() {
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c24">
 ${SIMGELER}
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="${CSS_YOL}">
 <script>try{var t=localStorage.getItem("and-tema");if(/^(klasik|turkuaz|gece-moru|kehribar|orman|gul|okyanus|gun-batimi|lavanta|mono)$/.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
 <body>
