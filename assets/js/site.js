@@ -26,6 +26,7 @@
       hepsi: 'All platforms',
       mobil: 'AND runs on desktop computers with Windows, Linux or macOS.',
       notlar: 'Release notes',
+      kurulumNot: 'Run the downloaded installer: AND sets itself up with Start Menu and Desktop shortcuts and keeps itself up to date.',
       arsivNot: 'Extract the archive and run and (and.exe on Windows). Plugins are optional: install the ones you want in Settings › Plugins. AND keeps itself and its plugins up to date.',
       ozetNot: ['Check your download against ', ', and that file against its signature, ', ', with the key in the Security section.'],
     },
@@ -46,6 +47,7 @@
       hepsi: 'Bütün platformlar',
       mobil: 'AND, Windows, Linux ya da macOS çalıştıran masaüstü bilgisayarlarda çalışır.',
       notlar: 'Sürüm notları',
+      kurulumNot: 'İndirdiğin kurulum dosyasını aç: AND kendini kurar, Başlat Menüsü ile Masaüstü kısayolunu ekler ve güncel tutar.',
       arsivNot: 'Arşivi aç ve içindeki and’ı (Windows’ta and.exe) çalıştır. Eklentiler isteğe bağlıdır: istediklerini Ayarlar › Eklentiler’den kur. AND kendini ve eklentilerini güncel tutar.',
       ozetNot: ['İndirdiğin dosyayı ', ' ile, o dosyayı da imzası ', ' ve Güvenlik bölümündeki anahtarla denetleyebilirsin.'],
     },
@@ -300,10 +302,15 @@
     }
 
     const arsivler = {};
+    const kurulumlar = {};
     for (const d of v.dosyalar) {
+      if (!guvenliDosya(d)) continue;
+      const km = /^AND-.+-(windows)-(amd64|arm64)-kurulum\.exe$/.exec(d.ad);
+      if (km) { kurulumlar[`${km[1]}-${km[2]}`] = d; continue; }
       const m = /^AND-.+-(windows|linux|darwin)-(amd64|arm64)\.(zip|tar\.gz)$/.exec(d.ad);
-      if (m && guvenliDosya(d)) arsivler[`${m[1]}-${m[2]}`] = d;
+      if (m) arsivler[`${m[1]}-${m[2]}`] = d;
     }
+    const paketSec = (p) => kurulumlar[p] || arsivler[p];
     const surumSayfasi = v.sayfa.startsWith(SURUM_SAYFASI) ? v.sayfa : SURUM_SAYFASI;
 
     const ust = el('p', 'indir-surum');
@@ -315,7 +322,7 @@
     ust.append(' ', baglanti(surumSayfasi, M.notlar));
     const parcalar = [ust];
 
-    const anahtarlar = PLATFORM_SIRASI.filter((p) => arsivler[p]);
+    const anahtarlar = PLATFORM_SIRASI.filter((p) => paketSec(p));
     if (!anahtarlar.length) {
       parcalar.push(el('p', 'indir-durum', M.arsivYok));
       kutu.replaceChildren(...parcalar);
@@ -324,27 +331,29 @@
 
     const bu = platformBul();
     const bilgi = (d) => `${d.ad}, ${sayi(d.boyut / 1048576)} MB`;
-    if (bu && arsivler[bu]) {
+    const buPaket = bu && paketSec(bu);
+    if (buPaket) {
       const ana = el('p', 'indir-ana');
-      ana.append(baglanti(arsivler[bu].adres, M.indir(PLATFORM[bu]), 'dugme dugme-dolu'), el('span', 'soluk', bilgi(arsivler[bu])));
+      ana.append(baglanti(buPaket.adres, M.indir(PLATFORM[bu]), 'dugme dugme-dolu'), el('span', 'soluk', bilgi(buPaket)));
       parcalar.push(ana);
     } else if (bu === 'mobil') {
       parcalar.push(el('p', '', M.mobil));
     }
 
-    const digerleri = anahtarlar.filter((p) => p !== bu || !arsivler[bu]);
+    const digerleri = anahtarlar.filter((p) => p !== bu || !paketSec(bu));
     if (digerleri.length) {
-      parcalar.push(el('p', 'soluk', bu && arsivler[bu] ? M.digerleri : M.hepsi));
+      parcalar.push(el('p', 'soluk', buPaket ? M.digerleri : M.hepsi));
       const liste = el('ul', 'platformlar');
       for (const p of digerleri) {
+        const d = paketSec(p);
         const li = el('li');
-        li.append(baglanti(arsivler[p].adres, PLATFORM[p]), el('span', 'soluk', bilgi(arsivler[p])));
+        li.append(baglanti(d.adres, PLATFORM[p]), el('span', 'soluk', bilgi(d)));
         liste.append(li);
       }
       parcalar.push(liste);
     }
 
-    parcalar.push(el('p', 'soluk', M.arsivNot));
+    parcalar.push(el('p', 'soluk', (bu && kurulumlar[bu]) ? M.kurulumNot : M.arsivNot));
     const ozet = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt' && guvenliDosya(d));
     const imza = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt.sig' && guvenliDosya(d));
     if (ozet && imza) {
