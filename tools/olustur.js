@@ -23,7 +23,7 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v1.2.0';
+const SURUM = 'v1.2.2';
 const GUNCELLEME = '2026-12-10';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
@@ -164,8 +164,8 @@ const M = {
     },
     kurulum: {
       id: 'get-and', baslik: 'Get AND',
-      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb` and `.tar.gz` with XDG `.desktop`, autostart, `.and` & `and://` handlers) and macOS (`AND.app` bundle inside the tarball) it integrates cleanly with your desktop; on Android it runs as a standalone app (`AND-android.apk`), and the repository includes a SwiftUI/`WKWebView` iOS project scaffold. In any terminal, `and --terminal` opens the terminal interface.',
-      yedek: `Every release has a one-click Windows installer, Linux \`.deb\` packages, macOS \`AND.app\` archives, Android APK and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
+      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb` and `.tar.gz` with XDG `.desktop`, autostart, `.and` & `and://` handlers) and macOS (`AND.app` bundle inside the tarball) it integrates cleanly with your desktop; on Android it runs as a standalone app (`AND-android.apk`), and each release publishes an unsigned `AND-ios-unsigned.ipa` alongside the SwiftUI/`WKWebView` iOS project. In any terminal, `and --terminal` opens the terminal interface.',
+      yedek: `Every release has a one-click Windows installer, Linux \`.deb\` packages, macOS \`AND.app\` archives, Android APK, unsigned iOS \`AND-ios-unsigned.ipa\`, and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
       derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
       derleSon: `On Windows, add .exe to the output names and run and.exe. The ${a(`${DEPO}#building-from-source`, 'README')} covers every plugin and build option.`,
@@ -276,8 +276,8 @@ const M = {
     },
     kurulum: {
       id: 'kurulum', baslik: 'Kurulum',
-      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb` ve `.tar.gz` ile XDG `.desktop`, otomatik başlatma, `.and` ve `and://` ilişkilendirmesi) ve macOS’ta (`AND.app` paketi ve LaunchAgent) masaüstüyle tam bütünleşir; Android’de `AND-android.apk` olarak kurulur, depoda ayrıca SwiftUI/`WKWebView` iOS iskeleti yer alır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
-      yedek: `Her sürümde Windows kurulum programı, Linux \`.deb\` paketleri, macOS \`AND.app\` arşivleri, Android APK ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
+      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb` ve `.tar.gz` ile XDG `.desktop`, otomatik başlatma, `.and` ve `and://` ilişkilendirmesi) ve macOS’ta (`AND.app` paketi ve LaunchAgent) masaüstüyle tam bütünleşir; Android’de `AND-android.apk` olarak kurulur, her sürümde ayrıca imzasız `AND-ios-unsigned.ipa` paketi ile SwiftUI/`WKWebView` iOS projesi yayımlanır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
+      yedek: `Her sürümde Windows kurulum programı, Linux \`.deb\` paketleri, macOS \`AND.app\` arşivleri, Android APK, imzasız iOS \`AND-ios-unsigned.ipa\` paketi ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
       derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
       derleSon: `Windows’ta derlenen dosya adlarına .exe ekle ve and.exe’yi çalıştır. Bütün eklentiler ve derleme seçenekleri ${a(`${DOSYA}/README.tr.md#kaynaktan-derleme`, 'README’de')}.`,

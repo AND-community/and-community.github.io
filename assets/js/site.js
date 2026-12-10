@@ -28,6 +28,8 @@
       notlar: 'Release notes',
       kurulumNot: 'Run the downloaded installer: AND installs itself with Start Menu and Desktop shortcuts and keeps itself up to date.',
       androidNot: 'Download AND-android.apk and open it on your Android device to install.',
+      iosNot: 'Download AND-ios-unsigned.ipa and install it on iPhone or iPad via AltStore, SideStore, Sideloadly, or Xcode.',
+      debNot: 'Install the .deb package on Debian/Ubuntu (sudo apt install ./AND-....deb) to get menu shortcuts, .and package support and and:// login.',
       arsivNot: 'Extract the archive and run and (and.exe on Windows). Plugins are optional: install the ones you want in Settings › Plugins. AND keeps itself and its plugins up to date.',
       ozetNot: ['Check your download against ', ', and that file against its signature, ', ', with the key in the Security section.'],
     },
@@ -50,16 +52,18 @@
       notlar: 'Sürüm notları',
       kurulumNot: 'İndirdiğin kurulum dosyasını aç: AND kendini kurar, Başlat Menüsü ile Masaüstü kısayolunu ekler ve güncel tutar.',
       androidNot: 'AND-android.apk dosyasını indirip Android cihazında açarak kurabilirsin.',
+      iosNot: 'AND-ios-unsigned.ipa dosyasını indirip AltStore, SideStore, Sideloadly ya da Xcode ile iPhone veya iPad’e yükleyebilirsin.',
+      debNot: 'Debian/Ubuntu’da .deb paketini kur (sudo apt install ./AND-....deb); menü kısayolu, .and paketi ve and:// giriş desteği otomatik tanımlanır.',
       arsivNot: 'Arşivi aç ve içindeki and’ı (Windows’ta and.exe) çalıştır. Eklentiler isteğe bağlıdır: istediklerini Ayarlar › Eklentiler’den kur. AND kendini ve eklentilerini güncel tutar.',
       ozetNot: ['İndirdiğin dosyayı ', ' ile, o dosyayı da imzası ', ' ve Güvenlik bölümündeki anahtarla denetleyebilirsin.'],
     },
   }[dil];
 
   const PLATFORM = {
-    en: { 'windows-amd64': 'Windows (x86-64)', android: 'Android (.apk)', 'linux-amd64': 'Linux (x86-64)', 'linux-arm64': 'Linux (ARM64)', 'darwin-arm64': 'macOS (Apple silicon)', 'darwin-amd64': 'macOS (Intel)' },
-    tr: { 'windows-amd64': 'Windows (x86-64)', android: 'Android (.apk)', 'linux-amd64': 'Linux (x86-64)', 'linux-arm64': 'Linux (ARM64)', 'darwin-arm64': 'macOS (Apple Silicon)', 'darwin-amd64': 'macOS (Intel)' },
+    en: { 'windows-amd64': 'Windows (x86-64)', android: 'Android (.apk)', ios: 'iOS (unsigned .ipa)', 'linux-amd64-deb': 'Linux (.deb, x86-64)', 'linux-arm64-deb': 'Linux (.deb, ARM64)', 'linux-amd64': 'Linux (tar.gz, x86-64)', 'linux-arm64': 'Linux (tar.gz, ARM64)', 'darwin-arm64': 'macOS (Apple silicon)', 'darwin-amd64': 'macOS (Intel)' },
+    tr: { 'windows-amd64': 'Windows (x86-64)', android: 'Android (.apk)', ios: 'iOS (imzasız .ipa)', 'linux-amd64-deb': 'Linux (.deb, x86-64)', 'linux-arm64-deb': 'Linux (.deb, ARM64)', 'linux-amd64': 'Linux (tar.gz, x86-64)', 'linux-arm64': 'Linux (tar.gz, ARM64)', 'darwin-arm64': 'macOS (Apple Silicon)', 'darwin-amd64': 'macOS (Intel)' },
   }[dil];
-  const PLATFORM_SIRASI = ['windows-amd64', 'android', 'linux-amd64', 'linux-arm64', 'darwin-arm64', 'darwin-amd64'];
+  const PLATFORM_SIRASI = ['windows-amd64', 'android', 'ios', 'linux-amd64-deb', 'linux-arm64-deb', 'linux-amd64', 'linux-arm64', 'darwin-arm64', 'darwin-amd64'];
 
   const el = (etiket, sinif, metin) => {
     const d = document.createElement(etiket);
@@ -241,7 +245,7 @@
     const ua = navigator.userAgent;
     const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     if (/android/i.test(ua)) return 'android';
-    if (/iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return 'mobil';
+    if (/iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return 'ios';
     if (/win/i.test(p) || /windows/i.test(ua)) return 'windows-amd64';
     if (/mac/i.test(p) || /mac os x/i.test(ua)) return 'darwin-arm64';
     if (/linux/i.test(p) || /linux/i.test(ua)) return /aarch64|arm64/i.test(ua + p) ? 'linux-arm64' : 'linux-amd64';
@@ -311,6 +315,9 @@
     for (const d of v.dosyalar) {
       if (!guvenliDosya(d)) continue;
       if (d.ad === 'AND-android.apk') { arsivler.android = d; continue; }
+      if (d.ad === 'AND-ios-unsigned.ipa') { arsivler.ios = d; continue; }
+      const dm = /^AND-.+-(linux)-(amd64|arm64)\.deb$/.exec(d.ad);
+      if (dm) { arsivler[`${dm[1]}-${dm[2]}-deb`] = d; continue; }
       const km = /^AND-.+-(windows)-(amd64|arm64)-kurulum\.exe$/.exec(d.ad);
       if (km) { kurulumlar[`${km[1]}-${km[2]}`] = d; continue; }
       const m = /^AND-.+-(windows|linux|darwin)-(amd64|arm64)\.(zip|tar\.gz)$/.exec(d.ad);
@@ -344,7 +351,7 @@
       const ana = el('p', 'indir-ana');
       ana.append(baglanti(buPaket.adres, M.indir(PLATFORM[bu]), 'dugme dugme-dolu'), el('span', 'soluk', bilgi(buPaket)));
       parcalar.push(ana);
-    } else if (bu === 'mobil') {
+    } else if (bu === 'ios') {
       parcalar.push(el('p', '', M.mobil));
     }
 
@@ -361,7 +368,7 @@
       parcalar.push(liste);
     }
 
-    parcalar.push(el('p', 'soluk', (bu && kurulumlar[bu]) ? M.kurulumNot : (bu === 'android' && arsivler.android) ? M.androidNot : M.arsivNot));
+    parcalar.push(el('p', 'soluk', (bu && kurulumlar[bu]) ? M.kurulumNot : (bu === 'android' && arsivler.android) ? M.androidNot : (bu === 'ios' && arsivler.ios) ? M.iosNot : ((bu === 'linux-amd64' || bu === 'linux-arm64') && arsivler[`${bu}-deb`]) ? M.debNot : M.arsivNot));
     const ozet = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt' && guvenliDosya(d));
     const imza = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt.sig' && guvenliDosya(d));
     if (ozet && imza) {
