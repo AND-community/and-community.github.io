@@ -23,7 +23,7 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v1.1.6';
+const SURUM = 'v1.2.0';
 const GUNCELLEME = '2026-12-10';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
@@ -142,7 +142,7 @@ const M = {
         ['Files', 'Send a file to a peer. Nothing arrives without the recipient’s approval, and interrupted transfers resume.'],
         ['Personal site', 'Publish up to 20 pages of your own. They’re signed and synced like the forum, and your edits reach everyone.'],
         ['Moderation', 'The founder signs moderator certificates. Moderators can delete topics early and ban peers for an hour or for good; every decision is signed and logged.'],
-        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. Community `.and` plugins run across Windows, Linux, macOS and Android as portable WebAssembly/WASI packages inside an isolated sandbox; install via double-click, drag-and-drop, HTTPS link, or `and plugin install`.'],
+        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. Community `.and` plugins run across Windows, Linux, macOS and Android as portable WebAssembly/WASI packages inside an isolated sandbox with live RAM tracking, one-click restart and `update_url` updates; install via double-click, drag-and-drop, inline Forum inspection buttons, HTTPS link, or `and plugin install`.'],
         ['Themes and languages', 'Ten built-in themes and a custom accent colour, and an interface in Turkish, English, German, Spanish, French and Russian.'],
         ['Updates', 'Official releases update themselves and the plugins you installed, and only after the release’s signature checks out.'],
         ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum and site content searchable from the terminal.`],
@@ -164,8 +164,8 @@ const M = {
     },
     kurulum: {
       id: 'get-and', baslik: 'Get AND',
-      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux and macOS it opens in your browser; on Android it runs as a standalone app (`AND-android.apk`). In any terminal, `and --terminal` opens the terminal interface.',
-      yedek: `Every release has a one-click Windows installer, Android APK and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
+      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb` and `.tar.gz` with XDG `.desktop`, autostart, `.and` & `and://` handlers) and macOS (`AND.app` bundle inside the tarball) it integrates cleanly with your desktop; on Android it runs as a standalone app (`AND-android.apk`), and the repository includes a SwiftUI/`WKWebView` iOS project scaffold. In any terminal, `and --terminal` opens the terminal interface.',
+      yedek: `Every release has a one-click Windows installer, Linux \`.deb\` packages, macOS \`AND.app\` archives, Android APK and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
       derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
       derleSon: `On Windows, add .exe to the output names and run and.exe. The ${a(`${DEPO}#building-from-source`, 'README')} covers every plugin and build option.`,
@@ -204,7 +204,7 @@ const M = {
         ['How long do posts stay?', 'Topics delete themselves 5 days after they’re posted. Content that has already spread can’t be guaranteed to disappear from every node.'],
         ['I forgot my password.', 'On the login screen click “Restore your identity” (ctrl+r in the terminal interface) and type your recovery code. AND restores your identity and asks for a new password.'],
         ['I lost my recovery code.', 'If you still know your password, open the terminal interface (`and --terminal`), go to Settings, then the Info tab, and press m to show the code. If you’ve lost both, nobody can restore your identity: it never leaves your computer.'],
-        ['Which systems does it run on?', 'Windows, Linux, macOS and Android. On Windows AND opens in its own window through WebView2 (with background system tray support); on Linux and macOS the same interface opens in your default browser, and the terminal interface works in any terminal. On Android it runs as a standalone app with built-in Forum and background sync.'],
+        ['Which systems does it run on?', 'Windows, Linux, macOS and Android (plus an iOS SwiftUI/WKWebView scaffold in the repo). On Windows AND opens in its own window through WebView2 (with system tray support); on Linux (`.deb` and XDG desktop/autostart integration) and macOS (`AND.app` and LaunchAgent) it registers icons, `.and` packages and `and://` links alongside the browser UI, and the terminal interface works anywhere. On Android it runs as a standalone app with built-in Forum and background sync.'],
         ['Is it free?', 'Yes. AND is free software under the GNU AGPL-3.0: you can use, study, change and share it. If you run a modified version for others over a network, you have to offer them its source code.'],
         ['Can I write my own plugin?', `Yes. A plugin is a separate program that talks to AND over a local HTTP API with its own key, and can show its screens with AND’s own components. <code>and plugin new</code> creates a working project; the ${a(`${DOSYA}/PLUGINS.md`, 'plugin guide')} explains the rest.`],
         ['Who moderates?', 'The founder, whose key is built into AND, and the moderators the founder appoints with signed certificates, which can be revoked at any time. They can delete topics early and ban peers; every node checks each decision’s signature.'],
@@ -254,7 +254,7 @@ const M = {
         ['Dosyalar', 'Bir eşe dosya gönder. Alıcı onaylamadan hiçbir şey gelmez; yarıda kalan aktarım kaldığı yerden sürer.'],
         ['Kişisel site', 'Kendine ait en çok 20 sayfa yayınla. Sayfalar forum gibi imzalanır ve senkronlanır; yaptığın düzenlemeler herkese ulaşır.'],
         ['Moderasyon', 'Kurucu moderatör sertifikalarını imzalar. Moderatörler bir konuyu erken silebilir, bir eşi bir saatliğine ya da kalıcı olarak banlayabilir; her karar imzalanır ve kaydedilir.'],
-        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur. Topluluk `.and` eklentileri ise Windows, Linux, macOS ve Android’de tek taşınabilir WebAssembly/WASI paketi olarak korumalı sanal alanda çalışır; çift tıkla, sürükle-bırakla, HTTPS bağlantısıyla ya da `and eklenti kur` ile kurulur.'],
+        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur. Topluluk `.and` eklentileri ise Windows, Linux, macOS ve Android’de tek taşınabilir WebAssembly/WASI paketi olarak korumalı sanal alanda canlı bellek (RAM) takibi, tek tıkla yeniden başlatma ve `update_url` güncelleme desteğiyle çalışır; çift tıkla, sürükle-bırakla, Forumdaki inceleme düğmesiyle, HTTPS bağlantısıyla ya da `and eklenti kur` ile kurulur.'],
         ['Temalar ve diller', 'On yerleşik tema ve özel vurgu rengi; arayüz Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça.'],
         ['Güncellemeler', 'Resmi sürümler kendini ve kurduğun eklentileri günceller; bunu yalnızca sürümün imzası doğrulandıktan sonra yapar.'],
         ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum ve site içeriğini terminalden aranabilir kılar.`],
@@ -276,8 +276,8 @@ const M = {
     },
     kurulum: {
       id: 'kurulum', baslik: 'Kurulum',
-      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Windows Ayarları’ndan kaldırma). Linux ve macOS’ta tarayıcında açılır; Android’de `AND-android.apk` olarak kurulur. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
-      yedek: `Her sürümde Windows kurulum programı, Android APK ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
+      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb` ve `.tar.gz` ile XDG `.desktop`, otomatik başlatma, `.and` ve `and://` ilişkilendirmesi) ve macOS’ta (`AND.app` paketi ve LaunchAgent) masaüstüyle tam bütünleşir; Android’de `AND-android.apk` olarak kurulur, depoda ayrıca SwiftUI/`WKWebView` iOS iskeleti yer alır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
+      yedek: `Her sürümde Windows kurulum programı, Linux \`.deb\` paketleri, macOS \`AND.app\` arşivleri, Android APK ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
       derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
       derleSon: `Windows’ta derlenen dosya adlarına .exe ekle ve and.exe’yi çalıştır. Bütün eklentiler ve derleme seçenekleri ${a(`${DOSYA}/README.tr.md#kaynaktan-derleme`, 'README’de')}.`,
@@ -316,7 +316,7 @@ const M = {
         ['Yazılanlar ne kadar kalır?', 'Konular yazıldıktan 5 gün sonra kendiliğinden silinir. Yayılmış bir içeriğin her düğümden silineceği garanti edilemez.'],
         ['Parolamı unuttum.', 'Giriş ekranında “Kimliğini geri yükle”ye tıkla (terminal arayüzünde ctrl+r) ve kurtarma kodunu yaz. AND kimliğini geri getirir ve yeni bir parola ister.'],
         ['Kurtarma kodumu kaybettim.', 'Parolanı hâlâ biliyorsan terminal arayüzünü aç (`and --terminal`), Ayarlar’da Bilgi sekmesine gel ve kodu göstermek için m’ye bas. İkisini de kaybettiysen kimliğini kimse geri getiremez: bilgisayarından hiç çıkmaz.'],
-        ['Hangi sistemlerde çalışır?', 'Windows, Linux, macOS ve Android. Windows’ta AND, WebView2 sayesinde kendi penceresinde açılır (sistem tepsisinde arka planda çalışabilir); Linux ve macOS’ta aynı arayüz varsayılan tarayıcında açılır, terminal arayüzü de her terminalde çalışır. Android’de yerleşik Forum ve arka plan eşitlemesiyle bağımsız uygulama olarak çalışır.'],
+        ['Hangi sistemlerde çalışır?', 'Windows, Linux, macOS ve Android (depoda ek olarak SwiftUI/WKWebView tabanlı iOS Xcode iskeleti de bulunur). Windows’ta AND, WebView2 sayesinde kendi penceresinde açılır; Linux’ta `.deb` ve XDG masaüstü/autostart entegrasyonu, macOS’ta ise `AND.app` paketi simgeleri, `.and` eklentilerini ve `and://` bağlantılarını sisteme tanımlar. Terminal arayüzü her terminalde, Android uygulaması ise yerleşik Forum ve arka plan eşitlemesiyle bağımsız çalışır.'],
         ['Ücretsiz mi?', 'Evet. AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsin. Değiştirdiğin bir sürümü ağ üzerinden başkalarına sunarsan kaynak kodunu da onlara sunman gerekir.'],
         ['Kendi eklentimi yazabilir miyim?', `Evet. Eklenti, AND’la yerel bir HTTP API üzerinden kendi anahtarıyla konuşan ve ekranlarını AND’ın kendi bileşenleriyle gösterebilen ayrı bir programdır. <code>and eklenti yeni</code> çalışan bir proje oluşturur; gerisini ${a(`${DOSYA}/EKLENTILER.md`, 'eklenti rehberi')} anlatır.`],
         ['Moderasyonu kim yapar?', 'Anahtarı AND’ın içine gömülü olan kurucu ve kurucunun imzalı sertifikalarla atadığı moderatörler; sertifikalar her an iptal edilebilir. Konuları erken silebilir ve eşleri banlayabilirler; her düğüm her kararın imzasını denetler.'],
