@@ -23,8 +23,8 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v1.1.5';
-const GUNCELLEME = '2026-12-09';
+const SURUM = 'v1.1.6';
+const GUNCELLEME = '2026-12-10';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -179,7 +179,7 @@ const M = {
         ['What’s public', 'Topics, replies, profiles and personal sites are public: they spread to other nodes and are stored there. AND is pseudonymous, not anonymous; the nodes you connect to can see your IP address.'],
         ['Private messages', 'They travel over a direct, encrypted connection, and your message history is stored encrypted on your computer.'],
         ['Updates', 'Before replacing anything, an official release checks the release’s SHA-256 checksums and their Ed25519 signature. Builds you make from source never update themselves.'],
-        ['Plugins', 'Portable `.and` community plugins run inside an isolated WebAssembly/WASI sandbox (64 MiB memory limit, access restricted to their own `/data` folder) without raw OS or disk access. Each plugin receives only the permissions you approved; AND verifies screens before drawing them and keeps API keys outside guest memory.'],
+        ['Plugins', 'Portable `.and` community plugins run inside an isolated WebAssembly/WASI sandbox (64 MiB memory limit, 64 MiB `/data` storage quota, and read-only `/assets`) without raw OS or disk access. Packages support Ed25519 developer signatures covering every bundled file and Trust-On-First-Use key pinning on updates; AND verifies screens before drawing them and keeps API keys outside guest memory.'],
         ['The interface', 'The desktop interface is served only on 127.0.0.1, to a window that opens with a one-time code, under a strict Content Security Policy; content from the network is never treated as HTML. In the terminal, text from the network is cleaned of escape sequences and control characters before it’s drawn.'],
         ['Telemetry', 'None. AND doesn’t collect or send usage data or crash reports.'],
       ],
@@ -291,7 +291,7 @@ const M = {
         ['Herkese açık olan', 'Konular, yanıtlar, profiller ve kişisel siteler herkese açıktır: diğer düğümlere yayılır ve orada saklanır. AND anonim değil, takma adlıdır; bağlandığın düğümler IP adresini görebilir.'],
         ['Özel mesajlar', 'Doğrudan, şifreli bir bağlantıyla gider; mesaj geçmişin bilgisayarında şifreli saklanır.'],
         ['Güncellemeler', 'Resmi bir sürüm, hiçbir şeyi değiştirmeden önce sürümün SHA-256 özetlerini ve onların Ed25519 imzasını denetler. Kaynaktan derlediğin sürümler kendini hiç güncellemez.'],
-        ['Eklentiler', 'Taşınabilir `.and` topluluk eklentileri yalıtılmış WebAssembly/WASI sanal alanında (64 MiB bellek sınırı ve yalnızca kendi `/data` klasörü) çalışır; işletim sistemine veya diğer dosyalara doğrudan erişemez. Her eklenti yalnızca senin onayladığın izinleri alır; API anahtarı konuk belleğine hiç verilmez ve ekranlar çizilmeden önce AND tarafından denetlenir.'],
+        ['Eklentiler', 'Taşınabilir `.and` topluluk eklentileri yalıtılmış WebAssembly/WASI sanal alanında (64 MiB bellek sınırı, 64 MiB `/data` depolama kotası ve salt-okunur `/assets` klasörü) çalışır; işletim sistemine veya diğer dosyalara doğrudan erişemez. Paketler içindeki tüm dosyalar Ed25519 geliştirici imzası ve ilk kurulum anahtarı sabitlemesi (TOFU) ile korunur; API anahtarı konuk belleğine hiç verilmez ve ekranlar çizilmeden önce denetlenir.'],
         ['Arayüz', 'Masaüstü arayüzü yalnızca 127.0.0.1’de, tek kullanımlık bir kodla açılan pencereye ve sıkı bir içerik güvenliği politikasıyla sunulur; ağdan gelen içerik hiçbir zaman HTML sayılmaz. Terminalde, ağdan gelen metin ekrana basılmadan önce kaçış dizilerinden ve kontrol karakterlerinden temizlenir.'],
         ['Telemetri', 'Yok. AND kullanım verisi ya da hata raporu toplamaz, göndermez.'],
       ],
