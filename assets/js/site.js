@@ -29,7 +29,8 @@
       kurulumNot: 'Run the downloaded installer: AND installs itself with Start Menu and Desktop shortcuts and keeps itself up to date.',
       androidNot: 'Download AND-android.apk and open it on your Android device to install.',
       iosNot: 'Download AND-ios-unsigned.ipa and install it on iPhone or iPad via AltStore, SideStore, Sideloadly, or Xcode.',
-      debNot: 'Install the .deb package on Debian/Ubuntu (sudo apt install ./AND-....deb) to get menu shortcuts, .and package support and and:// login.',
+      debNot: 'Install the .deb package once (or run the one-line command above). Future updates download automatically in the app or via and update.',
+      linuxTekKomut: 'Or install / update in one command (Ubuntu, Debian, Fedora, Arch):',
       arsivNot: 'Extract the archive and run and (and.exe on Windows). Plugins are optional: install the ones you want in Settings › Plugins. AND keeps itself and its plugins up to date.',
       ozetNot: ['Check your download against ', ', and that file against its signature, ', ', with the key in the Security section.'],
     },
@@ -53,7 +54,8 @@
       kurulumNot: 'İndirdiğin kurulum dosyasını aç: AND kendini kurar, Başlat Menüsü ile Masaüstü kısayolunu ekler ve güncel tutar.',
       androidNot: 'AND-android.apk dosyasını indirip Android cihazında açarak kurabilirsin.',
       iosNot: 'AND-ios-unsigned.ipa dosyasını indirip AltStore, SideStore, Sideloadly ya da Xcode ile iPhone veya iPad’e yükleyebilirsin.',
-      debNot: 'Debian/Ubuntu’da .deb paketini kur (sudo apt install ./AND-....deb); menü kısayolu, .and paketi ve and:// giriş desteği otomatik tanımlanır.',
+      debNot: '.deb paketini bir kez kurman (veya yukarıdaki tek komutu çalıştırman) yeterli. Sonraki sürümler uygulama içinden otomatik ya da terminalde and guncelle ile güncellenir.',
+      linuxTekKomut: 'Ya da tek komutla kur / güncelle (Ubuntu, Debian, Fedora, Arch):',
       arsivNot: 'Arşivi aç ve içindeki and’ı (Windows’ta and.exe) çalıştır. Eklentiler isteğe bağlıdır: istediklerini Ayarlar › Eklentiler’den kur. AND kendini ve eklentilerini güncel tutar.',
       ozetNot: ['İndirdiğin dosyayı ', ' ile, o dosyayı da imzası ', ' ve Güvenlik bölümündeki anahtarla denetleyebilirsin.'],
     },
@@ -257,7 +259,8 @@
       sessionStorage.removeItem('and-surum');
       sessionStorage.removeItem('and-surum-v2');
       sessionStorage.removeItem('and-surum-v3');
-      const k = JSON.parse(sessionStorage.getItem('and-surum-v4') || 'null');
+      sessionStorage.removeItem('and-surum-v4');
+      const k = JSON.parse(sessionStorage.getItem('and-surum-v5') || 'null');
       if (k && Date.now() - k.zaman < 2 * 60 * 1000) return k.veri;
     } catch (e) { /* önbellek yok */ }
     const iptal = new AbortController();
@@ -283,7 +286,7 @@
     } finally {
       clearTimeout(sure);
     }
-    try { sessionStorage.setItem('and-surum-v4', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
+    try { sessionStorage.setItem('and-surum-v5', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
     return veri;
   }
 
@@ -358,6 +361,19 @@
     }
 
     const digerleri = anahtarlar.filter((p) => p !== anaPlatform || !paketSec(anaPlatform));
+    if (bu === 'linux-amd64' || bu === 'linux-arm64') {
+      parcalar.push(el('p', 'soluk', M.linuxTekKomut));
+      const kodKutu = el('div', 'kod');
+      const pre = el('pre');
+      const code = el('code', '', `wget -qO- https://and-community.vercel.app/${dil === 'tr' ? 'kur.sh' : 'install.sh'} | sh`);
+      code.id = 'linux-kur-komut';
+      pre.append(code);
+      const kopyala = el('button', 'kopyala', M.kopyala);
+      kopyala.type = 'button';
+      kopyala.dataset.kopyala = 'linux-kur-komut';
+      kodKutu.append(pre, kopyala);
+      parcalar.push(kodKutu);
+    }
     if (digerleri.length) {
       parcalar.push(el('p', 'soluk', buPaket ? M.digerleri : M.hepsi));
       const liste = el('ul', 'platformlar');

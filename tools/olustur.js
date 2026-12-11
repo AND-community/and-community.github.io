@@ -23,7 +23,7 @@ const DEPO = `${ORG}/AND`;
 const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
-const SURUM = 'v1.2.4';
+const SURUM = 'v1.2.5';
 const GUNCELLEME = '2026-12-10';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
@@ -164,7 +164,7 @@ const M = {
     },
     kurulum: {
       id: 'get-and', baslik: 'Get AND',
-      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (WebView2 window, Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb` and `.tar.gz`) it opens directly in its own native desktop window via WebKitGTK (without CGo, falling back to Chromium `--app` or your browser) with XDG `.desktop`, autostart, `.and` & `and://` handlers; on macOS (`AND.app`) it uses a standalone Chromium `--app` window or your browser; on Android it runs as a standalone app (`AND-android.apk`), and each release publishes an unsigned `AND-ios-unsigned.ipa` alongside the SwiftUI/`WKWebView` iOS project. In any terminal, `and --terminal` opens the terminal interface.',
+      giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (WebView2 window, Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb`, `.tar.gz`, or one-command `install.sh`) it opens directly in its own native desktop window via WebKitGTK (without CGo, falling back to Chromium `--app` or your browser) with XDG `.desktop`, autostart, `.and` & `and://` handlers, automatic in-app updates (even for `.deb` installs), and `and update` in the terminal; on macOS (`AND.app`) it uses a standalone Chromium `--app` window or your browser; on Android it runs as a standalone app (`AND-android.apk`), and each release publishes an unsigned `AND-ios-unsigned.ipa` alongside the SwiftUI/`WKWebView` iOS project. In any terminal, `and --terminal` opens the terminal interface.',
       yedek: `Every release has a one-click Windows installer, Linux \`.deb\` packages, macOS \`AND.app\` archives, Android APK, unsigned iOS \`AND-ios-unsigned.ipa\`, and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
       derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
@@ -276,7 +276,7 @@ const M = {
     },
     kurulum: {
       id: 'kurulum', baslik: 'Kurulum',
-      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (WebView2 penceresi, Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb` ve `.tar.gz`) CGo gerektirmeyen yerel GTK3/WebKit2GTK penceresinde (yoksa yalıtılmış Chromium `--app` penceresinde veya tarayıcıda) açılır ve XDG `.desktop`, otomatik başlatma, `.and` + `and://` ilişkilendirmesi sunar; macOS’ta (`AND.app`) kurulu Chromium tarayıcıyla `--app` penceresinde ya da tarayıcıda açılır; Android’de `AND-android.apk` olarak kurulur ve her sürümde imzasız `AND-ios-unsigned.ipa` paketi ile SwiftUI/`WKWebView` iOS projesi yayımlanır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
+      giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (WebView2 penceresi, Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb`, `.tar.gz` ya da tek komutluk `kur.sh`) CGo gerektirmeyen yerel GTK3/WebKit2GTK penceresinde (yoksa yalıtılmış Chromium `--app` penceresinde veya tarayıcıda) açılır; XDG `.desktop`, otomatik başlatma, `.and` + `and://` ilişkilendirmesi, `.deb` kurulumlarında bile uygulama içi otomatik güncelleme ve terminalde `and guncelle` sunar. macOS’ta (`AND.app`) kurulu Chromium tarayıcıyla `--app` penceresinde ya da tarayıcıda açılır; Android’de `AND-android.apk` olarak kurulur ve her sürümde imzasız `AND-ios-unsigned.ipa` paketi ile SwiftUI/`WKWebView` iOS projesi yayımlanır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
       yedek: `Her sürümde Windows kurulum programı, Linux \`.deb\` paketleri, macOS \`AND.app\` arşivleri, Android APK, imzasız iOS \`AND-ios-unsigned.ipa\` paketi ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
       derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
@@ -734,6 +734,10 @@ function vercelAyari(anaSayfalar, gelistiriciSayfalari) {
       onbellek('/assets/img/(.*)', 'public, max-age=604800, stale-while-revalidate=86400'),
       onbellek('/favicon.ico', 'public, max-age=604800, stale-while-revalidate=86400'),
       onbellek('/(sitemap\\.xml|robots\\.txt)', 'public, max-age=3600'),
+      { source: '/(kur|install)\\.sh', headers: [{ key: 'Content-Type', value: 'text/plain; charset=utf-8' }, { key: 'Cache-Control', value: 'public, max-age=300' }] },
+    ],
+    rewrites: [
+      { source: '/install.sh', destination: '/kur.sh' },
     ],
     redirects: [
       // trailingSlash önce /en → /en/ yönlendirmesi yaptığı için ikisi de yakalanır.
