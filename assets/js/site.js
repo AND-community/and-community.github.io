@@ -256,7 +256,8 @@
     try {
       sessionStorage.removeItem('and-surum');
       sessionStorage.removeItem('and-surum-v2');
-      const k = JSON.parse(sessionStorage.getItem('and-surum-v3') || 'null');
+      sessionStorage.removeItem('and-surum-v3');
+      const k = JSON.parse(sessionStorage.getItem('and-surum-v4') || 'null');
       if (k && Date.now() - k.zaman < 2 * 60 * 1000) return k.veri;
     } catch (e) { /* önbellek yok */ }
     const iptal = new AbortController();
@@ -282,7 +283,7 @@
     } finally {
       clearTimeout(sure);
     }
-    try { sessionStorage.setItem('and-surum-v3', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
+    try { sessionStorage.setItem('and-surum-v4', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
     return veri;
   }
 
@@ -345,17 +346,18 @@
     }
 
     const bu = platformBul();
+    const anaPlatform = ((bu === 'linux-amd64' || bu === 'linux-arm64') && paketSec(`${bu}-deb`)) ? `${bu}-deb` : bu;
     const bilgi = (d) => `${d.ad}, ${sayi(d.boyut / 1048576)} MB`;
-    const buPaket = bu && paketSec(bu);
+    const buPaket = anaPlatform && paketSec(anaPlatform);
     if (buPaket) {
       const ana = el('p', 'indir-ana');
-      ana.append(baglanti(buPaket.adres, M.indir(PLATFORM[bu]), 'dugme dugme-dolu'), el('span', 'soluk', bilgi(buPaket)));
+      ana.append(baglanti(buPaket.adres, M.indir(PLATFORM[anaPlatform]), 'dugme dugme-dolu'), el('span', 'soluk', bilgi(buPaket)));
       parcalar.push(ana);
     } else if (bu === 'ios') {
       parcalar.push(el('p', '', M.mobil));
     }
 
-    const digerleri = anahtarlar.filter((p) => p !== bu || !paketSec(bu));
+    const digerleri = anahtarlar.filter((p) => p !== anaPlatform || !paketSec(anaPlatform));
     if (digerleri.length) {
       parcalar.push(el('p', 'soluk', buPaket ? M.digerleri : M.hepsi));
       const liste = el('ul', 'platformlar');
