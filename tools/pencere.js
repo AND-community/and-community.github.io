@@ -130,18 +130,18 @@ const R = {
       dilKodu: 'en',
       eklentiGruplari: [
         ['iletisim', 'Communication', [['Private Chat', '2.2.0', 'Message peers directly and send files.']]],
-        ['icerik', 'Content', [['Website', '1.4.0', 'Create and publish your own multi-page site.']]],
+        ['icerik', 'Content', [['Website', '1.4.0', 'Create and publish your own multi-page site.'], ['Gazetez', '1.0.0', 'Daily digital newspaper written by readers.']]],
         ['yonetim', 'Moderation', [['Admin Panel', '4.2.0', 'Topic management, bans and moderators.']]],
-        ['gelistirme', 'Development', [['DeltaX', '1.8.0', 'Private groups with their own version control.']]],
+        ['gelistirme', 'Development', [['DeltaX', '2.1.0', 'Private groups with their own version control.']]],
       ],
       calisiyor: 'Running',
-      vscode: ['VS Code connection', 'The VS Code extension can read and write the forum while this is on.', 'On'],
-      ag: [['Reachability', 'through a relay'], ['NAT', 'endpoint-independent'], ['Port', '4001'], ['Connected AND nodes', '4'], ['Known peers', '37']],
+      vscode: ['VS Code connection', 'The VS Code extension connects to your local AND core over its scoped API.', 'On'],
+      ag: [['Core', 'libp2p · TLS 1.3 / Noise'], ['Reachability', 'through a relay'], ['NAT', 'endpoint-independent'], ['Port', '4001'], ['Connected AND nodes', '4'], ['Known peers', '37']],
     },
     hakkinda: {
       sekmeler: ['General', 'Privacy', 'Rules', 'License', 'Third party'],
-      aciklama: 'A serverless, peer-to-peer platform. No accounts and no central server: your identity is a key that stays on your computer.',
-      kv: [['License', 'GNU AGPL-3.0'], ['Source code', 'github.com/AND-community/AND'], ['Components', '151 open-source components']],
+      aciklama: 'A modular, serverless peer-to-peer core. No accounts and no central server: your cryptographic identity stays on your device, and .and WebAssembly plugins extend what your node can do.',
+      kv: [['License', 'GNU AGPL-3.0'], ['Source code', 'github.com/AND-community/AND'], ['Components', '154 open-source components']],
     },
   },
   tr: {
@@ -227,18 +227,18 @@ const R = {
       dilKodu: 'tr',
       eklentiGruplari: [
         ['iletisim', 'İletişim', [['Özel Chat', '2.2.0', 'Eşlerle doğrudan mesajlaş, dosya gönder.']]],
-        ['icerik', 'İçerik', [['Site', '1.4.0', 'Kendi çok sayfalı siteni oluştur ve yayınla.']]],
+        ['icerik', 'İçerik', [['Site', '1.4.0', 'Kendi çok sayfalı siteni oluştur ve yayınla.'], ['Gazetez', '1.0.0', 'Okurların kaleminden günlük dijital gazete.']]],
         ['yonetim', 'Yönetim', [['Yönetici Paneli', '4.2.0', 'Konu yönetimi, yasaklar ve moderatörler.']]],
-        ['gelistirme', 'Geliştirme', [['DeltaX', '1.8.0', 'Kendi sürüm kontrolüyle özel gruplar.']]],
+        ['gelistirme', 'Geliştirme', [['DeltaX', '2.1.0', 'Kendi sürüm kontrolüyle özel gruplar.']]],
       ],
       calisiyor: 'Çalışıyor',
-      vscode: ['VS Code bağlantısı', 'Bu açıkken VS Code uzantısı forumu okuyup yazabilir.', 'Açık'],
-      ag: [['Ulaşılabilirlik', 'bir relay üzerinden'], ['NAT', 'uç noktadan bağımsız'], ['Port', '4001'], ['Bağlı AND düğümleri', '4'], ['Bilinen eşler', '37']],
+      vscode: ['VS Code bağlantısı', 'VS Code uzantısı yerel AND çekirdeğine kapsamlı API üzerinden bağlanır.', 'Açık'],
+      ag: [['Çekirdek', 'libp2p · TLS 1.3 / Noise'], ['Ulaşılabilirlik', 'bir relay üzerinden'], ['NAT', 'uç noktadan bağımsız'], ['Port', '4001'], ['Bağlı AND düğümleri', '4'], ['Bilinen eşler', '37']],
     },
     hakkinda: {
       sekmeler: ['Genel', 'Gizlilik', 'Kurallar', 'Lisans', 'Üçüncü taraf'],
-      aciklama: 'Sunucusuz, eşten eşe bir platform. Hesap yok, merkezi sunucu yok: kimliğin bilgisayarında kalan bir anahtardır.',
-      kv: [['Lisans', 'GNU AGPL-3.0'], ['Kaynak kodu', 'github.com/AND-community/AND'], ['Bileşenler', '151 açık kaynak bileşen']],
+      aciklama: 'Modüler, sunucusuz, eşten eşe bir çekirdek. Hesap yok, merkezi sunucu yok: kriptografik kimliğin cihazında kalır, .and WebAssembly eklentileri düğümünün yeteneklerini genişletir.',
+      kv: [['Lisans', 'GNU AGPL-3.0'], ['Kaynak kodu', 'github.com/AND-community/AND'], ['Bileşenler', '154 açık kaynak bileşen']],
     },
   },
 };
@@ -255,10 +255,10 @@ function pencere(dil, { e, SURUM, DEPO, TEMALAR }) {
   const arac = (ikonAd, baslik, sag = '', alt = '') => `<header class="p-arac">${ikon(ikonAd, 'p-arac-ikon')}<h3>${e(baslik)}</h3>${alt ? `<span class="p-arac-alt">${e(alt)}</span>` : ''}<span class="p-bosluk"></span>${sag}</header>`;
   const kv = (satirlar) => `<dl class="p-kv">${satirlar.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`;
   // Kopyanın ekranları ve kenar çubuğu sayfaya işaret noktası (nav, region) eklemez.
-  const ekran = (id, govde) => `<div class="p-ekran p-ekran-${id.replace('_', '-')}" role="group" data-ekran-icerik="${id}" aria-label="${e(r.ogeler[id])}"${id === 'forum' ? '' : ' hidden'}>${govde}</div>`;
+  const ekran = (id, govde) => `<div class="p-ekran p-ekran-${id.replace('_', '-')}" role="group" data-ekran-icerik="${id}" aria-label="${e(r.ogeler[id])}"${id === 'ayarlar' ? '' : ' hidden'}>${govde}</div>`;
 
   // Kenar çubuğu
-  const nav = (id, ikonAd, ek = '') => `<button type="button" class="p-nav" data-ekran="${id}"${id === 'forum' ? ' aria-current="page"' : ''}>${ikon(ikonAd)}<span>${e(r.ogeler[id])}</span>${ek}</button>`;
+  const nav = (id, ikonAd, ek = '') => `<button type="button" class="p-nav" data-ekran="${id}"${id === 'ayarlar' ? ' aria-current="page"' : ''}>${ikon(ikonAd)}<span>${e(r.ogeler[id])}</span>${ek}</button>`;
   const calisan = `<i class="p-nokta iyi" title="${e(r.calisiyor)}"></i><span class="gorsel-gizli">, ${e(r.calisiyor)}</span>`;
   const f = r.forum;
   const kategoriSayisi = (kat) => f.konular.filter((k) => k.kat === kat).length;
@@ -319,13 +319,13 @@ ${k.yanitlar.length ? `<h5>${e(f.yanitlar(k.yanitlar.length))}</h5><ol class="p-
 
   // Ayarlar (AND'ın kendi ekranı)
   const ay = r.ayarlar;
-  const sekmeler = `<div class="p-sekmeler">${ay.sekmeler.map(([id, isim, ikonAd]) => `<button type="button" class="p-sekme" data-sekme="${id}"${id === 'gorunum' ? ' aria-current="true"' : ''}>${ikon(ikonAd)}${e(isim)}</button>`).join('')}</div>`;
+  const sekmeler = `<div class="p-sekmeler">${ay.sekmeler.map(([id, isim, ikonAd]) => `<button type="button" class="p-sekme" data-sekme="${id}"${id === 'eklentiler' ? ' aria-current="true"' : ''}>${ikon(ikonAd)}${e(isim)}</button>`).join('')}</div>`;
   const temaKarti = (t) => {
     const [vurgu, secim, isim, rozet] = t.renk;
     const etkin = t.id === 'klasik';
     return `<button type="button" class="p-tema-karti${etkin ? ' etkin' : ''}" data-tema-sec="${t.id}" aria-pressed="${etkin}" style="--onizleme-vurgu:${vurgu}"><span class="p-tema-onizleme"><svg viewBox="0 0 160 64" aria-hidden="true"><path d="M8 14H152" stroke="${isim}"/><path d="M90 6V58" stroke="${secim}"/><path d="M8 50H50L74 26H152" stroke="${vurgu}"/><circle class="aktarma" cx="90" cy="14" r="5"/><circle class="durak" cx="130" cy="26" r="4" fill="${rozet}"/><circle class="sen" cx="90" cy="26" r="7" fill="${vurgu}"/></svg></span><span class="p-tema-adi">${e(t[dil])}${ikon('tamam')}</span></button>`;
   };
-  const sekmeIcerik = (id, html) => `<div class="p-sekme-icerik" data-sekme-icerik="${id}"${id === 'gorunum' ? '' : ' hidden'}>${html}</div>`;
+  const sekmeIcerik = (id, html) => `<div class="p-sekme-icerik" data-sekme-icerik="${id}"${id === 'eklentiler' ? '' : ' hidden'}>${html}</div>`;
   const p = ay.profil;
   const profilIcerik = `<div class="p-kart p-profil"><div class="p-profil-ust">${avatar('umut', 'buyuk')}<div><b class="p-profil-ad">umut</b><p>${e(p.durum)}</p></div></div><p>${e(p.bio)}</p><div class="p-cipler">${p.etiketler.map((x) => `<span class="p-cip">${e(x)}</span>`).join('')}</div></div>
 <h4 class="p-bolum-baslik">${e(p.kimlik)}</h4><div class="p-kart p-kimlik"><span class="p-soluk">${e(p.peer)}</span><code>12D3KooW9rTnPq4sXhZ1bV7cLmK2yDdWngf13xEF</code></div>`;

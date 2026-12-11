@@ -24,7 +24,7 @@ const DOSYA = `${DEPO}/blob/main`;
 // AND'ın Instagram hesapları: her sayfa kendi dilindeki hesaba bağlanır.
 const INSTAGRAM = { en: 'https://www.instagram.com/andcomunity.en/', tr: 'https://www.instagram.com/andcomunity.tr/' };
 const SURUM = 'v1.2.6';
-const GUNCELLEME = '2026-12-10';
+const GUNCELLEME = '2026-12-11';
 const IMZA_ANAHTARI = '40f36782755018ac90475013594691b41886813ab842148d537b4f44fddd89a4';
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -83,7 +83,7 @@ const m_ = (s) => `<span class="m">${s}</span>`;
 function cizim(dil) {
   if (dil === 'en') {
     return [
-      k('╭───────╮') + m_('  topic   ') + s_('╭────────╮') + '        ' + s_('╭────────╮'),
+      k('╭───────╮') + m_('  signed  ') + s_('╭────────╮') + '        ' + s_('╭────────╮'),
       k('│  you  │') + k(' ───────▶ ') + s_('│') + ' node A ' + s_('│') + k(' ─────▶ ') + s_('│') + ' node C ' + s_('│'),
       k('╰───┬───╯') + '          ' + s_('╰───') + k('┬') + s_('────╯') + '        ' + s_('╰────────╯'),
       '    ' + k('│') + ' '.repeat(18) + k('│'),
@@ -95,7 +95,7 @@ function cizim(dil) {
     ].join('\n');
   }
   return [
-    k('╭───────╮') + m_('  konu    ') + s_('╭─────────╮') + '         ' + s_('╭─────────╮'),
+    k('╭───────╮') + m_('  imza    ') + s_('╭─────────╮') + '         ' + s_('╭─────────╮'),
     k('│  sen  │') + k(' ───────▶ ') + s_('│') + ' düğüm A ' + s_('│') + k(' ──────▶ ') + s_('│') + ' düğüm C ' + s_('│'),
     k('╰───┬───╯') + '          ' + s_('╰────') + k('┬') + s_('────╯') + '         ' + s_('╰─────────╯'),
     '    ' + k('│') + ' '.repeat(19) + k('│'),
@@ -112,54 +112,56 @@ function cizim(dil) {
 const M = {
   en: {
     dil: 'en', yerel: 'en_US', yol: '/', diger: { dil: 'tr', yol: '/tr/', ad: 'Türkçe' },
-    baslik: 'AND: a platform with no server in the middle',
-    aciklama: 'AND is a free, open-source peer-to-peer platform with a built-in forum, private messaging and personal sites for desktop, Android and terminal. No accounts and no central server.',
+    baslik: 'AND: a serverless peer-to-peer core',
+    aciklama: 'AND is a free, open-source peer-to-peer core with cryptographic identity, sandboxed .and WebAssembly plugins, encrypted direct channels and passwordless web login for desktop, Android and terminal. No accounts and no central server.',
     ogResim: '/assets/img/og.png',
-    ogAlt: 'The AND emblem and the line: a platform with no server in the middle.',
+    ogAlt: 'The AND emblem and the line: a peer-to-peer core with no server in the middle.',
     atla: 'Skip to content', ana: 'AND home', navEtiket: 'Main', altNavEtiket: 'Footer', gelistiriciAdi: 'Developers',
-    nav: [['features', 'What’s in it'], ['how-it-works', 'How it works'], ['get-and', 'Get AND'], ['security', 'Security'], ['questions', 'Questions']],
-    h1: 'A platform with no server in the middle.',
-    ozet: 'AND opens in its own window on your computer, on Android, or in the terminal. Forum topics, replies, private messages and personal sites travel directly between the people using it, each signed with a key that only its author holds. There are no accounts and no central server.',
+    nav: [['features', 'Core'], ['how-it-works', 'How it works'], ['get-and', 'Get AND'], ['security', 'Security'], ['questions', 'Questions']],
+    h1: 'A peer-to-peer core with no server in the middle.',
+    ozet: 'AND turns your computer or phone into an independent node. Cryptographic identity, encrypted peer-to-peer sync, sandboxed .and WebAssembly plugins and passwordless web login run directly on your device — no accounts, no cloud backend and no central server.',
     cta1: 'Get AND', cta2: 'Source code on GitHub',
-    ekranBaslik: 'AND’s desktop window',
-    ekranNot: 'This is AND’s desktop window, drawn in HTML with the app’s own colours and text. Pick a screen in the sidebar, open a topic or try a theme. AND also has a full-screen terminal interface: `and --terminal`.',
+    cekirdekOzetBaslik: 'Core capabilities',
+    cekirdekOzet: ['libp2p P2P', 'Ed25519 Identity', 'WASM/WASI .and', 'and:// Web Login', '5 Platforms', 'GNU AGPL-3.0'],
+    ekranBaslik: 'AND’s desktop shell',
+    ekranNot: 'This is AND’s desktop shell, drawn in HTML with the app’s own colours and text. Explore the core’s plugins, network node, cryptographic identity, themes and modules, or run the full-screen terminal interface with `and --terminal`.',
     tema: 'Theme',
     temaAciklama: 'The same ten themes as in AND’s Settings › Appearance. The one you pick colours this page and the window above, and this browser remembers it.',
     menu: 'Menu',
     ag: {
-      etiket: 'A network of computers running AND, connected to each other with nothing in the middle. A message you send hops from computer to computer until everyone has it.',
+      etiket: 'A network of computers running AND, connected to each other with nothing in the middle. A signed record you emit hops from node to node until peers have it.',
       orta: 'no server', sen: 'you',
-      not: 'Each dot is a computer running AND. The middle stays empty.',
+      not: 'Each dot is a device running the AND core. The middle stays empty.',
     },
     ozellik: {
-      id: 'features', baslik: 'What’s in it',
-      giris: 'Everything here runs on your computer and on the computers of the people you talk to.',
+      id: 'features', baslik: 'What’s in the core',
+      giris: 'AND keeps the core compact and verifies everything locally on your device — modular capabilities plug right in on top.',
       liste: [
-        ['Desktop and terminal', 'AND opens in its own window, with a sidebar, a quick-access palette (Ctrl+K) and its plugins inside. It also has a full-screen terminal interface; both use the same identity and data.'],
-        ['Forum', 'Built directly into AND on desktop, mobile and terminal — 34 categories, topic creation, replies and drafts. A topic reaches peers the moment it’s posted and deletes itself after 5 days.'],
-        ['Android app', 'Runs the full peer-to-peer node on your phone with the built-in Forum, native notifications, auto-updates and mobile-optimized official plugins (Admin Panel, Private Chat, Website, Gazetez).'],
-        ['Private messages', 'Sent straight to the other person over an encrypted connection. If they’re offline, AND keeps the message and delivers it when they’re back, for up to 7 days.'],
-        ['Files', 'Send a file to a peer. Nothing arrives without the recipient’s approval, and interrupted transfers resume.'],
-        ['Personal site', 'Publish up to 20 pages of your own. They’re signed and synced like the forum, and your edits reach everyone.'],
-        ['Moderation', 'The founder signs moderator certificates. Moderators can delete topics early and ban peers for an hour or for good; every decision is signed and logged.'],
-        ['Plugins', 'Extend AND by category: Admin Panel, Private Chat, Website, Gazetez and DeltaX. Official plugins are optional and installed in one click from Settings › Plugins on both desktop and Android. Community `.and` plugins run across Windows, Linux, macOS and Android as portable WebAssembly/WASI packages inside an isolated sandbox with live RAM tracking, one-click restart and `update_url` updates; install via double-click, drag-and-drop, inline Forum inspection buttons, HTTPS link, or `and plugin install`.'],
-        ['Themes and languages', 'Ten built-in themes and a custom accent colour, and an interface in Turkish, English, German, Spanish, French and Russian.'],
-        ['Updates', 'Official releases update themselves and the plugins you installed, and only after the release’s signature checks out.'],
-        ['Search', `The ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')} joins the network as a read-only peer and makes forum and site content searchable from the terminal.`],
-        ['VS Code', 'The AND extension for VS Code brings the forum, private messages and DeltaX into the editor; its Forum tab updates live. Turn the connection on in AND’s Settings › Plugins.'],
+        ['Peer-to-peer core (`libp2p`)', 'Public DHT and local mDNS discovery, TLS 1.3 and Noise encrypted streams, NAT hole-punching and relay fallback, automatic offline sync and a local SQLite store with nothing central in between.'],
+        ['Cryptographic identity', 'An Ed25519 key pair generated from 128 bits of randomness on your device and locked with Argon2id and AES-256-GCM. Only your 32-character recovery code can restore it.'],
+        ['Sign in with AND (`and://`)', `Websites ask your local node instead of storing passwords or tracking e-mail addresses. Each site receives a distinct Ed25519 key signed locally; ${a(GELISTIRICI_YOL.en, 'add the button to your site')}.`],
+        ['Cross-platform native core', 'One Go core powers native windows on Windows (WebView2 + tray), Linux (CGo-free GTK3/WebKit2GTK), macOS (`AND.app`), Android APK, unsigned iOS IPA, and the terminal interface (`and --terminal`).'],
+        ['Encrypted direct channels', 'Peer-to-peer messages travel over end-to-end encrypted streams. If a peer is offline, AND queues delivery for up to 7 days until they reconnect.'],
+        ['Approval-gated file transfer', 'Send files straight to a peer over libp2p. Nothing writes to disk without the recipient’s explicit approval, and interrupted transfers resume cleanly.'],
+        ['Portable `.and` plugin runtime (WASM/WASI)', 'Single-file community plugins run across Windows, Linux, macOS and Android inside an isolated sandbox (64 MiB RAM limit, 64 MiB `/data` quota, live memory tracking, Ed25519 developer signatures + TOFU pinning, one-click restart and `update_url` updates). Install via double-click, drag-and-drop, HTTPS link or `and plugin install`.'],
+        ['Modular official extensions', 'Install only what you need in one click from Settings › Plugins on desktop and Android — Private Chat, Website, Gazetez, Admin Panel and DeltaX — alongside the built-in community feed.'],
+        ['Signed auto-updates', 'Official releases verify SHA-256 checksums and Ed25519 signatures automatically before replacing anything, including `.deb` installs on Linux via user overlay and `and update`.'],
+        ['Themes and 6 languages', 'Ten built-in themes with OKLab custom accent colour derivation, plus Turkish, English, German, Spanish, French and Russian interfaces synced across shell and plugins.'],
+        ['Local Plugin API & SDK', 'Every plugin runs against a scoped local HTTP/JSON bridge with its own token, draws native UI components declaratively and scaffolds in seconds with `and plugin new`.'],
+        ['Developer ecosystem', `Connect Visual Studio Code to your live core for in-editor workflows, index public state as a read-only node with ${a(`${ORG}/and-arama-motoru`, 'AND Search Engine')}, collaborate with DeltaX peer repositories, and build on the open protocol.`],
       ],
     },
     nasil: {
-      id: 'how-it-works', baslik: 'How it works',
-      giris: 'AND has no server to send things to. Every computer running it is a node: it keeps its own copy of what it receives and passes new messages on to the nodes it’s connected to.',
+      id: 'how-it-works', baslik: 'How the core works',
+      giris: 'AND has no backend server to send things to. Every device running the core is an independent node that verifies signatures locally, keeps a SQLite state copy and syncs directly with peers.',
       adimlar: [
-        ['You post a topic.', 'AND signs it with your key and publishes it to the nodes you’re connected to.'],
-        ['The nodes pass it on.', 'Every node checks the signature before storing anything, and discards messages that are unsigned or have been altered.'],
-        ['Each node keeps its own copy', 'in a local database. Topics delete themselves after 5 days.'],
-        ['A node that was offline catches up', 'when it reconnects, by syncing the history it missed directly with its peers.'],
+        ['You sign with your key.', 'Your node signs outgoing state, messages and web logins locally with your Ed25519 private key and shares them with connected peers.'],
+        ['Every node verifies.', 'Receiving nodes check cryptographic signatures before writing anything to storage, discarding unsigned or tampered payloads.'],
+        ['Each node stores locally', 'in its own WAL-backed SQLite database; ephemeral network records clean themselves up automatically.'],
+        ['Offline nodes catch up', 'on reconnect by exchanging missing signed state hashes directly with peers, with zero central coordinator.'],
       ],
-      cizimEtiket: 'Diagram: you send a topic to node A and node B; node A passes it on to node C; node D, which was offline, later syncs it from node B.',
-      cizimAlt: 'There’s no server in this picture: every box is a computer running AND.',
+      cizimEtiket: 'Diagram: you send a signed record to node A and node B; node A forwards it to node C; node D, which was offline, later syncs it from node B.',
+      cizimAlt: 'There’s no server in this picture: every box is an independent AND node.',
       son: 'Nodes find each other through the public libp2p DHT on the internet and through mDNS on your local network. AND remembers the nodes it has met and asks them for others. Connections are encrypted (TLS 1.3 or Noise). Behind a NAT, AND first tries to connect directly; otherwise a relay carries the encrypted traffic, but it can’t read it.',
     },
     kurulum: {
@@ -167,7 +169,7 @@ const M = {
       giris: 'AND runs on Windows, Linux, macOS and Android. On Windows it installs as a desktop app in one click (WebView2 window, Start Menu & Desktop shortcuts, system tray support and clean uninstall in Windows Settings). On Linux (`.deb`, `.tar.gz`, or one-command `install.sh`) it opens directly in its own native desktop window via WebKitGTK (without CGo, falling back to Chromium `--app` or your browser) with XDG `.desktop`, autostart, `.and` & `and://` handlers, automatic in-app updates (even for `.deb` installs), and `and update` in the terminal; on macOS (`AND.app`) it uses a standalone Chromium `--app` window or your browser; on Android it runs as a standalone app (`AND-android.apk`), and each release publishes an unsigned `AND-ios-unsigned.ipa` alongside the SwiftUI/`WKWebView` iOS project. In any terminal, `and --terminal` opens the terminal interface.',
       yedek: `Every release has a one-click Windows installer, Linux \`.deb\` packages, macOS \`AND.app\` archives, Android APK, unsigned iOS \`AND-ios-unsigned.ipa\`, and platform archives on the ${a(`${DEPO}/releases`, 'Releases page')}.`,
       derleBaslik: 'Build from source',
-      derle: 'You need Go 1.26.4 or later. Forum is built right into AND — one command builds everything you need:',
+      derle: 'You need Go 1.26.4 or later. One command builds the entire AND core:',
       derleSon: `On Windows, add .exe to the output names and run and.exe. The ${a(`${DEPO}#building-from-source`, 'README')} covers every plugin and build option.`,
     },
     guvenlik: {
@@ -175,8 +177,8 @@ const M = {
       giris: 'AND is built so that you don’t have to trust a server, and it tells you plainly what others can see.',
       liste: [
         ['Your identity', 'An Ed25519 key pair made on your computer from 128 bits of randomness and stored encrypted with your password (Argon2id and AES-256-GCM). The 32-character recovery code you get when you create it is the only way to restore it.'],
-        ['Signatures', 'Every topic, reply and moderation decision is signed. Nodes reject anything that’s unsigned or has been altered.'],
-        ['What’s public', 'Topics, replies, profiles and personal sites are public: they spread to other nodes and are stored there. AND is pseudonymous, not anonymous; the nodes you connect to can see your IP address.'],
+        ['Signatures', 'Every shared record, module update and moderation decision is cryptographically signed. Nodes reject anything unsigned or altered.'],
+        ['What’s public', 'Public network modules, profiles and published pages replicate to connected nodes. AND is pseudonymous, not anonymous; peers you connect to can see your IP address.'],
         ['Private messages', 'They travel over a direct, encrypted connection, and your message history is stored encrypted on your computer.'],
         ['Updates', 'Before replacing anything, an official release checks the release’s SHA-256 checksums and their Ed25519 signature. Builds you make from source never update themselves.'],
         ['Plugins', 'Portable `.and` community plugins run inside an isolated WebAssembly/WASI sandbox (64 MiB memory limit, 64 MiB `/data` storage quota, and read-only `/assets`) without raw OS or disk access. Packages support Ed25519 developer signatures covering every bundled file and Trust-On-First-Use key pinning on updates; AND verifies screens before drawing them and keeps API keys outside guest memory.'],
@@ -190,7 +192,7 @@ const M = {
       id: 'projects', baslik: 'Projects',
       giris: `AND is split into a few repositories in the ${a(ORG, 'AND-community')} organisation on GitHub.`,
       liste: [
-        ['AND', DEPO, 'the app with built-in Forum for desktop, Android and terminal, plus Admin Panel, Private Chat, Website, Gazetez and example plugins and the VS Code extension'],
+        ['AND', DEPO, 'the peer-to-peer core runtime, .and WebAssembly/WASI plugin engine, cross-platform desktop/Android/iOS/terminal app, official extensions and the VS Code extension'],
         ['DeltaX', `${ORG}/DeltaX`, 'private groups with their own version control'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Search Engine'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'this website'],
@@ -200,14 +202,14 @@ const M = {
       id: 'questions', baslik: 'Questions',
       liste: [
         ['Is AND anonymous?', 'No. AND is pseudonymous: you appear under a name and a key rather than your real identity, but the nodes you connect to can see your IP address. AND doesn’t hide it for you.'],
-        ['Do I need a server, a domain or an account?', 'No. Install AND, pick a name and a password, and you’re on the network. Every node is both a client and a server.'],
-        ['How long do posts stay?', 'Topics delete themselves 5 days after they’re posted. Content that has already spread can’t be guaranteed to disappear from every node.'],
+        ['Do I need a server, a domain or an account?', 'No. Install AND, pick a name and a password, and your device becomes a live node on the network.'],
+        ['How does the modular core work?', 'AND ships a lean core with cryptographic identity, peer-to-peer transport, storage and built-in community sync. Optional modules (Private Chat, Website, Gazetez, Admin Panel, DeltaX) and `.and` WebAssembly plugins install cleanly in one click only when you enable them.'],
         ['I forgot my password.', 'On the login screen click “Restore your identity” (ctrl+r in the terminal interface) and type your recovery code. AND restores your identity and asks for a new password.'],
         ['I lost my recovery code.', 'If you still know your password, open the terminal interface (`and --terminal`), go to Settings, then the Info tab, and press m to show the code. If you’ve lost both, nobody can restore your identity: it never leaves your computer.'],
-        ['Which systems does it run on?', 'Windows, Linux, macOS and Android (plus an iOS SwiftUI/WKWebView project and `AND-ios-unsigned.ipa`). On Windows AND opens in its own WebView2 window (with system tray support); on Linux (`.deb` and XDG desktop/autostart integration) it opens its own native GTK3/WebKit2GTK window (falling back to an isolated Chromium `--app` window or the default browser); on macOS (`AND.app` and LaunchAgent) it opens an isolated Chromium `--app` window or the default browser. The terminal interface works anywhere, and Android runs natively with built-in Forum and background sync.'],
+        ['Which systems does it run on?', 'Windows, Linux, macOS and Android (plus an iOS SwiftUI/WKWebView project and `AND-ios-unsigned.ipa`). On Windows AND opens in its own WebView2 window (with system tray support); on Linux (`.deb`, `install.sh` and XDG desktop/autostart integration) it opens its own native GTK3/WebKit2GTK window (falling back to an isolated Chromium `--app` window) and updates automatically in-app or via `and update`; on macOS (`AND.app` and LaunchAgent) it opens an isolated Chromium `--app` window or the default browser. The terminal interface works anywhere, and Android runs natively with background sync.'],
         ['Is it free?', 'Yes. AND is free software under the GNU AGPL-3.0: you can use, study, change and share it. If you run a modified version for others over a network, you have to offer them its source code.'],
-        ['Can I write my own plugin?', `Yes. A plugin is a separate program that talks to AND over a local HTTP API with its own key, and can show its screens with AND’s own components. <code>and plugin new</code> creates a working project; the ${a(`${DOSYA}/PLUGINS.md`, 'plugin guide')} explains the rest.`],
-        ['Who moderates?', 'The founder, whose key is built into AND, and the moderators the founder appoints with signed certificates, which can be revoked at any time. They can delete topics early and ban peers; every node checks each decision’s signature.'],
+        ['Can I write my own plugin?', `Yes. Package a cross-platform <code>.and</code> WebAssembly/WASI bundle or native extension talking to AND’s local HTTP API with its own scoped token and declarative UI components. <code>and plugin new</code> creates a working project and <code>and plugin install</code> tests it locally; the ${a(`${DOSYA}/PLUGINS.md`, 'plugin guide')} explains the rest.`],
+        ['Who moderates?', 'The founder, whose key is built into AND, and moderators appointed with signed certificates that can be revoked at any time; every node checks each decision’s signature.'],
         ['Can I sign in to websites with AND?', `Yes, on sites with a “Sign up with AND” button: you confirm in AND, and the site gets an identity made only for it, without a password or an e-mail address. Sites can’t match you with each other. Run a website? ${a(GELISTIRICI_YOL.en, 'Add the button to your site')}.`],
       ],
     },
@@ -224,54 +226,56 @@ const M = {
   },
   tr: {
     dil: 'tr', yerel: 'tr_TR', yol: '/tr/', diger: { dil: 'en', yol: '/', ad: 'English' },
-    baslik: 'AND: ortada sunucu olmayan bir platform',
-    aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı, eşten eşe bir platformdur: yerleşik forum, özel mesajlaşma ve kişisel siteler. Hesap yok, merkezi sunucu yok.',
+    baslik: 'AND: ortada sunucu olmayan eşten eşe çekirdek',
+    aciklama: 'AND, masaüstü, Android ve terminal için ücretsiz ve açık kaynaklı eşten eşe bir çekirdektir: kriptografik kimlik, yalıtılmış .and WebAssembly eklentileri, şifreli doğrudan kanallar ve parolasız web girişi. Hesap yok, merkezi sunucu yok.',
     ogResim: '/assets/img/og-tr.png',
-    ogAlt: 'AND amblemi ve “Ortada sunucu olmayan bir platform.” cümlesi.',
+    ogAlt: 'AND amblemi ve “Ortada sunucu olmayan eşten eşe çekirdek.” cümlesi.',
     atla: 'İçeriğe geç', ana: 'AND ana sayfa', navEtiket: 'Ana menü', altNavEtiket: 'Alt bilgi', gelistiriciAdi: 'Geliştiriciler',
-    nav: [['neler-var', 'Neler var'], ['nasil-calisir', 'Nasıl çalışır'], ['kurulum', 'Kurulum'], ['guvenlik', 'Güvenlik'], ['sorular', 'Sorular']],
-    h1: 'Ortada sunucu olmayan bir platform.',
-    ozet: 'AND bilgisayarında kendi penceresinde, Android’de ya da terminalde açılır. Forum konuları, yanıtlar, özel mesajlar ve kişisel siteler onu kullananlar arasında doğrudan dolaşır; her biri yalnızca yazarının elindeki bir anahtarla imzalanır. Hesap yok, merkezi sunucu yok.',
+    nav: [['neler-var', 'Çekirdek'], ['nasil-calisir', 'Nasıl çalışır'], ['kurulum', 'Kurulum'], ['guvenlik', 'Güvenlik'], ['sorular', 'Sorular']],
+    h1: 'Ortada sunucu olmayan eşten eşe çekirdek.',
+    ozet: 'AND, bilgisayarını ya da telefonunu bağımsız bir ağ düğümüne dönüştürür. Kriptografik kimlik, şifreli eşten eşe eşitleme, yalıtılmış .and WebAssembly eklentileri ve parolasız web girişi doğrudan cihazında çalışır — hesap yok, bulut yok, merkezi sunucu yok.',
     cta1: 'AND’ı kur', cta2: 'GitHub’da kaynak kodu',
-    ekranBaslik: 'AND’ın masaüstü penceresi',
-    ekranNot: 'Bu, AND’ın masaüstü penceresi; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Kenar çubuğundan bir ekran seç, bir konu aç ya da bir tema dene. AND’ın tam ekran bir terminal arayüzü de var: `and --terminal`.',
+    cekirdekOzetBaslik: 'Çekirdek bileşenleri',
+    cekirdekOzet: ['libp2p P2P', 'Ed25519 Kimlik', 'WASM/WASI .and', 'and:// Web Girişi', '5 Platform', 'GNU AGPL-3.0'],
+    ekranBaslik: 'AND’ın masaüstü kabuğu',
+    ekranNot: 'Bu, AND’ın masaüstü kabuğu; uygulamanın kendi renkleri ve metinleriyle HTML olarak çizildi. Çekirdeğin eklentilerini, ağ düğümünü, kriptografik kimliğini, temalarını ve modüllerini gezebilir ya da `and --terminal` ile tam ekran terminal arayüzünü açabilirsin.',
     tema: 'Tema',
     temaAciklama: 'AND’ın Ayarlar › Görünüm ekranındaki on tema. Seçtiğin tema bu sayfayı ve yukarıdaki pencereyi boyar; bu tarayıcı onu hatırlar.',
     menu: 'Menü',
     ag: {
-      etiket: 'Birbirine bağlı, AND çalıştıran bilgisayarlardan oluşan bir ağ; ortada hiçbir şey yok. Gönderdiğin bir mesaj bilgisayardan bilgisayara atlayarak herkese ulaşır.',
+      etiket: 'Birbirine bağlı, AND çalıştıran cihazlardan oluşan bir ağ; ortada hiçbir şey yok. Ürettiğin imzalı bir kayıt düğümden düğüme atlayarak eşlere ulaşır.',
       orta: 'sunucu yok', sen: 'sen',
-      not: 'Her nokta AND çalıştıran bir bilgisayar. Ortası hep boş.',
+      not: 'Her nokta AND çekirdeğini çalıştıran bir cihaz. Ortası hep boş.',
     },
     ozellik: {
-      id: 'neler-var', baslik: 'Neler var',
-      giris: 'Buradaki her şey senin bilgisayarında ve konuştuğun kişilerin bilgisayarlarında çalışır.',
+      id: 'neler-var', baslik: 'Çekirdek neler sunar',
+      giris: 'AND çekirdeği sade kalır ve her şeyi cihazında yerel olarak doğrular — modüler yetenekler ise üzerine eklenti olarak bağlanır.',
       liste: [
-        ['Masaüstü ve terminal', 'AND kendi penceresinde açılır: kenar çubuğu, hızlı erişim paleti (Ctrl+K) ve eklentileri içinde. Tam ekran bir terminal arayüzü de vardır; ikisi aynı kimliği ve verileri kullanır.'],
-        ['Forum', 'Masaüstü, mobil ve terminalde doğrudan AND’ın içine gömülüdür — 34 kategori, konu açma, yanıtlar ve taslaklar. Bir konu yazıldığı anda eşlere ulaşır ve 5 gün sonra kendiliğinden silinir.'],
-        ['Android uygulaması', 'Tam Go P2P düğümünü telefonunda çalıştırır; yerleşik Forum, yerel bildirimler, otomatik güncellemeler ve mobile uyarlanmış resmi eklentilerle (Yönetici Paneli, Özel Chat, Site, Gazetez) gelir.'],
-        ['Özel mesajlar', 'Şifreli bir bağlantıyla doğrudan karşındakine gider. Karşındaki çevrimdışıysa AND mesajı saklar ve 7 güne kadar, bağlandığında iletir.'],
-        ['Dosyalar', 'Bir eşe dosya gönder. Alıcı onaylamadan hiçbir şey gelmez; yarıda kalan aktarım kaldığı yerden sürer.'],
-        ['Kişisel site', 'Kendine ait en çok 20 sayfa yayınla. Sayfalar forum gibi imzalanır ve senkronlanır; yaptığın düzenlemeler herkese ulaşır.'],
-        ['Moderasyon', 'Kurucu moderatör sertifikalarını imzalar. Moderatörler bir konuyu erken silebilir, bir eşi bir saatliğine ya da kalıcı olarak banlayabilir; her karar imzalanır ve kaydedilir.'],
-        ['Eklentiler', 'AND’ı kategorilere ayrılmış araçlarla genişletir: Yönetici Paneli, Özel Chat, Site, Gazetez ve DeltaX. Resmi eklentiler isteğe bağlıdır; hem bilgisayarda hem Android’de Ayarlar › Eklentiler’den tek tıkla kurulur. Topluluk `.and` eklentileri ise Windows, Linux, macOS ve Android’de tek taşınabilir WebAssembly/WASI paketi olarak korumalı sanal alanda canlı bellek (RAM) takibi, tek tıkla yeniden başlatma ve `update_url` güncelleme desteğiyle çalışır; çift tıkla, sürükle-bırakla, Forumdaki inceleme düğmesiyle, HTTPS bağlantısıyla ya da `and eklenti kur` ile kurulur.'],
-        ['Temalar ve diller', 'On yerleşik tema ve özel vurgu rengi; arayüz Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça.'],
-        ['Güncellemeler', 'Resmi sürümler kendini ve kurduğun eklentileri günceller; bunu yalnızca sürümün imzası doğrulandıktan sonra yapar.'],
-        ['Arama', `${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ağa salt-okunur bir eş olarak katılır; forum ve site içeriğini terminalden aranabilir kılar.`],
-        ['VS Code', 'AND’ın VS Code uzantısı forumu, özel mesajları ve DeltaX’i düzenleyiciye getirir; Forum sekmesi canlı güncellenir. Bağlantıyı AND’da Ayarlar › Eklentiler’den açarsın.'],
+        ['P2P ağ çekirdeği (`libp2p`)', 'Herkese açık DHT ve yerel ağda mDNS keşfi, TLS 1.3 ve Noise şifreli akışlar, NAT delme ve röle desteği, çevrimdışı senkronizasyon ve yerel SQLite veritabanı — ortada tek bir sunucu olmadan.'],
+        ['Kriptografik kimlik', 'Cihazında 128 bit rastgelelikten üretilen, Argon2id ve AES-256-GCM ile şifrelenen Ed25519 anahtar çifti. Yalnızca 32 karakterlik kurtarma kodunla geri yüklenir; hesap ya da e-posta yoktur.'],
+        ['AND ile web girişi (`and://`)', `Web siteleri parola tutmak ya da e-posta toplamak yerine yerel düğümüne sorar; her siteye özel Ed25519 anahtarı cihazında imzalanır. ${a(GELISTIRICI_YOL.tr, 'Düğmeyi sitene ekle')}.`],
+        ['Çok platformlu yerel çekirdek', 'Tek bir Go çekirdeği Windows’ta (WebView2 + tepsi), Linux’ta (CGo gerektirmeyen GTK3/WebKit2GTK), macOS’ta (`AND.app`), Android APK’da, imzasız iOS IPA’da ve terminalde (`and --terminal`) çalışır.'],
+        ['Şifreli doğrudan kanallar', 'Eşler arası iletiler uçtan uca şifreli akışlarla doğrudan gider. Karşı taraf çevrimdışıysa çekirdek mesajı 7 güne kadar bekletip bağlandığında teslim eder.'],
+        ['Onaylı dosya aktarımı', 'Doğrudan libp2p üzerinden dosya gönder. Alıcı açıkça onaylamadan diske hiçbir şey yazılmaz; yarıda kalan aktarım kaldığı yerden sürer.'],
+        ['Taşınabilir `.and` eklenti motoru (WASM/WASI)', 'Tek dosyalık topluluk eklentileri Windows, Linux, macOS ve Android’de yalıtılmış sanal alanda (64 MiB RAM sınırı, 64 MiB `/data` kotası, canlı bellek takibi, Ed25519 geliştirici imzası + TOFU sabitleme, tek tıkla yeniden başlatma ve `update_url` güncellemeleri) çalışır; çift tık, sürükle-bırak, HTTPS ya da `and eklenti kur` ile kurulur.'],
+        ['Modüler resmi araçlar', 'Çekirdek tek başına hafif kalır; masaüstünde ve Android’de Ayarlar › Eklentiler’den Özel Chat, Site, Gazetez, Yönetici Paneli ve DeltaX modüllerini yerleşik topluluk akışının yanına tek tıkla ekleyebilirsin.'],
+        ['İmzalı otomatik güncellemeler', 'Resmi sürümler SHA-256 özetlerini ve Ed25519 imzasını doğrulamadan hiçbir dosyayı değiştirmez; Linux’ta `.deb` kurulumları dahil arka planda ya da `and guncelle` ile güncellenir.'],
+        ['Temalar ve 6 dil', 'OKLab renk türetmeli özel vurgu rengi desteğiyle on yerleşik tema; kabuk ve eklentilerle uyumlu Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça arayüz.'],
+        ['Yerel eklenti API’si ve SDK', 'Her eklenti kendi kapsamlı belirteciyle yerel HTTP/JSON köprüsü üzerinden konuşur, bileşen tabanlı yerel arayüz çizer ve `and eklenti yeni` ile saniyeler içinde oluşturulur.'],
+        ['Geliştirici ekosistemi', `VS Code uzantısıyla yerel çekirdeğe bağlan, ${a(`${ORG}/and-arama-motoru`, 'AND Arama Motoru')} ile ağı salt-okunur düğüm olarak indeksle, DeltaX ile şifreli eşler arası sürüm kontrolü yap ve açık protokolün üzerine geliştir.`],
       ],
     },
     nasil: {
-      id: 'nasil-calisir', baslik: 'Nasıl çalışır',
-      giris: 'AND’ın bir şey göndereceği bir sunucusu yoktur. Onu çalıştıran her bilgisayar bir düğümdür: aldığının kendi kopyasını tutar ve yeni mesajları bağlı olduğu düğümlere iletir.',
+      id: 'nasil-calisir', baslik: 'Çekirdek nasıl çalışır',
+      giris: 'AND’ın veri göndereceği bir arka uç sunucusu yoktur. Çekirdeği çalıştıran her cihaz imzaları yerel olarak doğrulayan, SQLite durumunu tutan ve eşleriyle doğrudan eşitleşen bağımsız bir düğümdür.',
       adimlar: [
-        ['Bir konu yazarsın.', 'AND onu anahtarınla imzalar ve bağlı olduğun düğümlere yayınlar.'],
-        ['Düğümler onu iletir.', 'Her düğüm bir şeyi kaydetmeden önce imzasını denetler; imzasız ya da değiştirilmiş mesajları atar.'],
-        ['Her düğüm kendi kopyasını', 'yerel bir veritabanında tutar. Konular 5 gün sonra kendiliğinden silinir.'],
-        ['Çevrimdışı olan bir düğüm', 'yeniden bağlandığında, kaçırdığı geçmişi eşleriyle doğrudan senkronlayarak yetişir.'],
+        ['Anahtarınla imzalarsın.', 'Düğümün giden durum kayıtlarını, iletileri ve web girişlerini yerel Ed25519 özel anahtarınla imzalayıp bağlı eşlerle paylaşır.'],
+        ['Her düğüm doğrular.', 'Alan düğümler veriyi kaydetmeden önce kriptografik imzayı denetler; imzasız ya da değiştirilmiş paketleri reddeder.'],
+        ['Her düğüm yerel tutar', 'kendi WAL destekli SQLite veritabanında; geçici ağ kayıtları süresi dolduğunda kendiliğinden temizlenir.'],
+        ['Çevrimdışı düğüm yetişir', 'yeniden bağlandığında eksik imzalı durum özetlerini doğrudan eşleriyle değiş tokuş ederek, merkezi bir koordinatör olmadan.'],
       ],
-      cizimEtiket: 'Diyagram: Konuyu düğüm A’ya ve düğüm B’ye gönderiyorsun; düğüm A onu düğüm C’ye iletiyor; çevrimdışı olan düğüm D konuyu sonra düğüm B’den senkronluyor.',
-      cizimAlt: 'Bu çizimde sunucu yok: her kutu AND çalıştıran bir bilgisayar.',
+      cizimEtiket: 'Diyagram: İmzalı bir kaydı düğüm A’ya ve düğüm B’ye gönderiyorsun; düğüm A onu düğüm C’ye iletiyor; çevrimdışı olan düğüm D kaydı sonra düğüm B’den senkronluyor.',
+      cizimAlt: 'Bu çizimde sunucu yok: her kutu bağımsız bir AND düğümü.',
       son: 'Düğümler birbirini internette herkese açık libp2p DHT’si, yerel ağda mDNS ile bulur. AND tanıştığı düğümleri hatırlar ve onlardan başkalarını öğrenir. Bağlantılar şifrelidir (TLS 1.3 ya da Noise). NAT arkasındaysan AND önce doğrudan bağlanmayı dener; olmazsa şifreli trafiği bir röle taşır ama okuyamaz.',
     },
     kurulum: {
@@ -279,7 +283,7 @@ const M = {
       giris: 'AND, Windows, Linux, macOS ve Android’de çalışır. Windows’ta klasörlerle uğraşmadan tek tıkla masaüstü uygulaması olarak kurulur (WebView2 penceresi, Başlat Menüsü ve Masaüstü kısayolu, sistem tepsisi ve Ayarlar’dan kaldırma). Linux’ta (`.deb`, `.tar.gz` ya da tek komutluk `kur.sh`) CGo gerektirmeyen yerel GTK3/WebKit2GTK penceresinde (yoksa yalıtılmış Chromium `--app` penceresinde veya tarayıcıda) açılır; XDG `.desktop`, otomatik başlatma, `.and` + `and://` ilişkilendirmesi, `.deb` kurulumlarında bile uygulama içi otomatik güncelleme ve terminalde `and guncelle` sunar. macOS’ta (`AND.app`) kurulu Chromium tarayıcıyla `--app` penceresinde ya da tarayıcıda açılır; Android’de `AND-android.apk` olarak kurulur ve her sürümde imzasız `AND-ios-unsigned.ipa` paketi ile SwiftUI/`WKWebView` iOS projesi yayımlanır. Herhangi bir terminalde `and --terminal` terminal arayüzünü açar.',
       yedek: `Her sürümde Windows kurulum programı, Linux \`.deb\` paketleri, macOS \`AND.app\` arşivleri, Android APK, imzasız iOS \`AND-ios-unsigned.ipa\` paketi ve platform arşivleri vardır: ${a(`${DEPO}/releases`, 'Sürümler sayfası')}.`,
       derleBaslik: 'Kaynaktan derle',
-      derle: 'Go 1.26.4 ya da üzeri gerekir. Forum doğrudan AND’a gömülüdür — tek komutla derlenir:',
+      derle: 'Go 1.26.4 ya da üzeri gerekir. Tek bir komut tüm AND çekirdeğini derler:',
       derleSon: `Windows’ta derlenen dosya adlarına .exe ekle ve and.exe’yi çalıştır. Bütün eklentiler ve derleme seçenekleri ${a(`${DOSYA}/README.tr.md#kaynaktan-derleme`, 'README’de')}.`,
     },
     guvenlik: {
@@ -287,8 +291,8 @@ const M = {
       giris: 'AND, bir sunucuya güvenmek zorunda kalmaman için tasarlandı ve başkalarının neyi görebildiğini açıkça söyler.',
       liste: [
         ['Kimliğin', 'Bilgisayarında 128 bit rastgelelikten üretilen bir Ed25519 anahtar çifti; parolanla şifrelenerek (Argon2id ve AES-256-GCM) saklanır. Kimliği oluştururken aldığın 32 karakterlik kurtarma kodu, onu geri getirmenin tek yoludur.'],
-        ['İmzalar', 'Her konu, yanıt ve moderasyon kararı imzalanır. Düğümler imzasız ya da değiştirilmiş her şeyi reddeder.'],
-        ['Herkese açık olan', 'Konular, yanıtlar, profiller ve kişisel siteler herkese açıktır: diğer düğümlere yayılır ve orada saklanır. AND anonim değil, takma adlıdır; bağlandığın düğümler IP adresini görebilir.'],
+        ['İmzalar', 'Her paylaşılan kayıt, modül güncellemesi ve moderasyon kararı kriptografik olarak imzalanır. Düğümler imzasız ya da değiştirilmiş her veriyi reddeder.'],
+        ['Herkese açık olan', 'Herkese açık ağ modülleri, profiller ve yayınlanan sayfalar bağlı düğümlere çoğaltılır. AND anonim değil, takma adlıdır; bağlandığın eşler IP adresini görebilir.'],
         ['Özel mesajlar', 'Doğrudan, şifreli bir bağlantıyla gider; mesaj geçmişin bilgisayarında şifreli saklanır.'],
         ['Güncellemeler', 'Resmi bir sürüm, hiçbir şeyi değiştirmeden önce sürümün SHA-256 özetlerini ve onların Ed25519 imzasını denetler. Kaynaktan derlediğin sürümler kendini hiç güncellemez.'],
         ['Eklentiler', 'Taşınabilir `.and` topluluk eklentileri yalıtılmış WebAssembly/WASI sanal alanında (64 MiB bellek sınırı, 64 MiB `/data` depolama kotası ve salt-okunur `/assets` klasörü) çalışır; işletim sistemine veya diğer dosyalara doğrudan erişemez. Paketler içindeki tüm dosyalar Ed25519 geliştirici imzası ve ilk kurulum anahtarı sabitlemesi (TOFU) ile korunur; API anahtarı konuk belleğine hiç verilmez ve ekranlar çizilmeden önce denetlenir.'],
@@ -302,7 +306,7 @@ const M = {
       id: 'projeler', baslik: 'Projeler',
       giris: `AND, GitHub’daki ${a(ORG, 'AND-community')} organizasyonunda birkaç depoya ayrılmıştır.`,
       liste: [
-        ['AND', DEPO, 'masaüstü, Android ve terminal için yerleşik Forum’lu ana uygulama; Yönetici Paneli, Özel Chat, Site, Gazetez ve örnek eklentiler ile VS Code uzantısı'],
+        ['AND', DEPO, 'eşten eşe çekirdek çalışma zamanı, .and WebAssembly/WASI eklenti motoru, çok platformlu masaüstü/Android/iOS/terminal uygulaması, resmi modüller ve VS Code uzantısı'],
         ['DeltaX', `${ORG}/DeltaX`, 'kendi sürüm kontrol sistemiyle özel gruplar'],
         ['and-arama-motoru', `${ORG}/and-arama-motoru`, 'AND Arama Motoru'],
         ['and-community.github.io', `${ORG}/and-community.github.io`, 'bu web sitesi'],
@@ -312,14 +316,14 @@ const M = {
       id: 'sorular', baslik: 'Sorular',
       liste: [
         ['AND anonim mi?', 'Hayır. AND takma adlıdır: gerçek kimliğinle değil bir ad ve bir anahtarla görünürsün, ama bağlandığın düğümler IP adresini görebilir. AND bunu senin için gizlemez.'],
-        ['Sunucu, alan adı ya da hesap gerekiyor mu?', 'Hayır. AND’ı kur, bir ad ve parola seç; ağdasın. Her düğüm hem istemci hem sunucudur.'],
-        ['Yazılanlar ne kadar kalır?', 'Konular yazıldıktan 5 gün sonra kendiliğinden silinir. Yayılmış bir içeriğin her düğümden silineceği garanti edilemez.'],
+        ['Sunucu, alan adı ya da hesap gerekiyor mu?', 'Hayır. AND’ı kur, bir ad ve parola seç; cihazın ağda canlı bir düğüm olarak çalışmaya başlar.'],
+        ['Modüler çekirdek nasıl çalışır?', 'AND kriptografik kimlik, eşten eşe taşıma, yerel depolama ve yerleşik topluluk eşitlemesi sunan hafif bir çekirdekle gelir. İsteğe bağlı modüller (Özel Chat, Site, Gazetez, Yönetici Paneli, DeltaX) ve `.and` WebAssembly eklentileri yalnızca sen açtığında tek tıkla kurulur.'],
         ['Parolamı unuttum.', 'Giriş ekranında “Kimliğini geri yükle”ye tıkla (terminal arayüzünde ctrl+r) ve kurtarma kodunu yaz. AND kimliğini geri getirir ve yeni bir parola ister.'],
         ['Kurtarma kodumu kaybettim.', 'Parolanı hâlâ biliyorsan terminal arayüzünü aç (`and --terminal`), Ayarlar’da Bilgi sekmesine gel ve kodu göstermek için m’ye bas. İkisini de kaybettiysen kimliğini kimse geri getiremez: bilgisayarından hiç çıkmaz.'],
-        ['Hangi sistemlerde çalışır?', 'Windows, Linux, macOS ve Android (ek olarak SwiftUI/WKWebView iOS projesi ve `AND-ios-unsigned.ipa`). Windows’ta AND, WebView2 sayesinde kendi penceresinde açılır; Linux’ta (`.deb` ve XDG entegrasyonuyla) kendi yerel GTK3/WebKit2GTK penceresinde (yoksa izole Chromium `--app` penceresinde) çalışır; macOS’ta `AND.app` paketi varsa izole `--app` penceresinde yoksa varsayılan tarayıcıda açılır. Terminal arayüzü her terminalde, Android uygulaması ise yerleşik Forum ve arka plan eşitlemesiyle bağımsız çalışır.'],
+        ['Hangi sistemlerde çalışır?', 'Windows, Linux, macOS ve Android (ek olarak SwiftUI/WKWebView iOS projesi ve `AND-ios-unsigned.ipa`). Windows’ta AND, WebView2 sayesinde kendi penceresinde açılır; Linux’ta (`.deb`, `kur.sh` ve XDG entegrasyonuyla) kendi yerel GTK3/WebKit2GTK penceresinde (yoksa izole Chromium `--app` penceresinde) çalışır ve uygulama içinden ya da `and guncelle` ile otomatik güncellenir; macOS’ta `AND.app` paketi varsa izole `--app` penceresinde yoksa varsayılan tarayıcıda açılır. Terminal arayüzü her terminalde, Android uygulaması ise arka plan eşitlemesiyle bağımsız çalışır.'],
         ['Ücretsiz mi?', 'Evet. AND, GNU AGPL-3.0 ile lisanslı özgür bir yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsin. Değiştirdiğin bir sürümü ağ üzerinden başkalarına sunarsan kaynak kodunu da onlara sunman gerekir.'],
-        ['Kendi eklentimi yazabilir miyim?', `Evet. Eklenti, AND’la yerel bir HTTP API üzerinden kendi anahtarıyla konuşan ve ekranlarını AND’ın kendi bileşenleriyle gösterebilen ayrı bir programdır. <code>and eklenti yeni</code> çalışan bir proje oluşturur; gerisini ${a(`${DOSYA}/EKLENTILER.md`, 'eklenti rehberi')} anlatır.`],
-        ['Moderasyonu kim yapar?', 'Anahtarı AND’ın içine gömülü olan kurucu ve kurucunun imzalı sertifikalarla atadığı moderatörler; sertifikalar her an iptal edilebilir. Konuları erken silebilir ve eşleri banlayabilirler; her düğüm her kararın imzasını denetler.'],
+        ['Kendi eklentimi yazabilir miyim?', `Evet. Platform bağımsız bir <code>.and</code> WebAssembly/WASI paketi ya da AND’ın yerel HTTP API’siyle kendi kapsamlı belirteci üzerinden konuşan, bileşen tabanlı yerel bir eklenti hazırlayabilirsin. <code>and eklenti yeni</code> çalışan bir proje oluşturur ve <code>and eklenti kur</code> paketi yerelde kurar; gerisini ${a(`${DOSYA}/EKLENTILER.md`, 'eklenti rehberi')} anlatır.`],
+        ['Moderasyonu kim yapar?', 'Anahtarı AND’ın içine gömülü olan kurucu ve kurucunun iptal edilebilir imzalı sertifikalarla atadığı moderatörler; her düğüm her kararın imzasını denetler.'],
         ['AND ile web sitelerine giriş yapabilir miyim?', `Evet, “AND ile kaydol” düğmesi olan sitelerde: AND’da onaylarsın; site de parola ya da e-posta adresi olmadan yalnızca kendisine özel bir kimlik alır. Siteler seni birbirleriyle eşleştiremez. Bir web siten mi var? ${a(GELISTIRICI_YOL.tr, 'Düğmeyi sitene ekle')}.`],
       ],
     },
@@ -351,8 +355,8 @@ const simge = (ad, sinif = 'simge') => `<svg class="${sinif}" viewBox="0 0 24 24
 
 // Özellikler ızgarasında her maddenin simgesi (listeyle aynı sırada) ve
 // geniş (iki sütunluk) maddeler.
-const OZELLIK_SIMGELERI = ['ekran', 'forum', 'mobil', 'kalkan', 'gonder', 'belge', 'muhur', 'eklenti', 'palet', 'yenile', 'ara', 'kod'];
-const GENIS_OZELLIKLER = [0, 7, 11];
+const OZELLIK_SIMGELERI = ['ag', 'muhur', 'kalkan', 'ekran', 'sohbet', 'gonder', 'eklenti', 'belge', 'yenile', 'palet', 'kod', 'ara'];
+const GENIS_OZELLIKLER = [0, 6, 11];
 
 // Girişteki ağ: ortası boş bir halkanın çevresinde AND çalıştıran
 // bilgisayarlar. "Sen"den çıkan bir mesaj, düğümden düğüme atlayarak herkese
@@ -535,6 +539,7 @@ ${ust(m)}
 <h1 id="giris-baslik">${e(m.h1)}</h1>
 <p class="ozet">${e(m.ozet)}</p>
 <p class="eylemler"><a class="dugme dugme-dolu" href="#${ku.id}">${e(m.cta1)}</a><a class="dugme" href="${DEPO}">${e(m.cta2)}</a></p>
+<ul class="cekirdek-ozet" aria-label="${e(m.cekirdekOzetBaslik)}">${m.cekirdekOzet.map((x) => `<li>${e(x)}</li>`).join('')}</ul>
 </div>
 <figure class="ag">
 ${agCizimi(m)}
@@ -656,7 +661,7 @@ html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; backgrou
 <div class="og-marka"><img src="/assets/img/logo.png" alt=""><pre class="t-amblem" aria-hidden="true">${amblem()}</pre></div>
 <span class="adres">${new URL(SITE).host}</span>
 <h1 data-tr="${e(M.tr.h1)}">${e(M.en.h1)}</h1>
-<p data-tr="Masaüstünde, Android’de ya da terminalde eşten eşe forum, özel mesajlar ve kişisel siteler. Ücretsiz ve açık kaynak.">Peer-to-peer forum, private messages and personal sites on desktop, Android and terminal. Free and open source.</p>
+<p data-tr="Kriptografik kimlik, .and WebAssembly eklentileri ve web girişi sunan modüler P2P çekirdek. Ücretsiz ve açık kaynak.">A modular peer-to-peer core with cryptographic identity, .and WebAssembly plugins, and web login. Free and open source.</p>
 </div>
 <script>if (new URLSearchParams(location.search).get('dil') === 'tr') { document.documentElement.lang = 'tr'; document.querySelectorAll('[data-tr]').forEach((d) => { d.textContent = d.dataset.tr; }); }</script>
 </body>

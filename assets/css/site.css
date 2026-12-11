@@ -383,6 +383,26 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--sel-fg);
 }
 
+.cekirdek-ozet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cekirdek-ozet li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink-deep);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 .ag { margin: 0; }
 
 .ag-svg {
@@ -1294,6 +1314,9 @@ h3 {
 }
 
 .platformlar .soluk { font-size: 0.875rem; }
+
+.indir .kod { margin: 0.65rem 0 1rem; }
+.indir .kod pre { padding-right: 5.5rem; }
 
 .derle > p { max-width: 64ch; }
 

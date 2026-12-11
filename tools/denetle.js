@@ -137,11 +137,11 @@ denetim('kopya-ekranlar', () => {
     bekle(ayni(nav.map((n) => n['data-ekran']), EKRANLAR), `${dil}: kenar çubuğu ekranları: ${nav.map((n) => n['data-ekran']).join(', ')}`);
     bekle(nav.every((n) => n.etiket === 'button'), `${dil}: p-nav düğme değil`);
     const secili = nav.filter((n) => n['aria-current'] === 'page').map((n) => n['data-ekran']);
-    bekle(ayni(secili, ['forum']), `${dil}: başlangıçta seçili: ${secili.join(', ')}`);
+    bekle(ayni(secili, ['ayarlar']), `${dil}: başlangıçta seçili: ${secili.join(', ')}`);
     const ekran = etiketler(html, 'p-ekran');
     bekle(ayni(ekran.map((e) => e['data-ekran-icerik']), EKRANLAR), `${dil}: ekranlar: ${ekran.map((e) => e['data-ekran-icerik']).join(', ')}`);
     const gorunen = ekran.filter((e) => !('hidden' in e)).map((e) => e['data-ekran-icerik']);
-    bekle(ayni(gorunen, ['forum']), `${dil}: JS olmadan görünen ekranlar: ${gorunen.join(', ')}`);
+    bekle(ayni(gorunen, ['ayarlar']), `${dil}: JS olmadan görünen ekranlar: ${gorunen.join(', ')}`);
   }
 });
 
