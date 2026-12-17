@@ -213,8 +213,13 @@ denetim('metin-forum-gomulu', () => {
 });
 
 denetim('metin-surumler', () => {
-  // Eski eklenti sürümleri (2026-11-01'deki kopya) kalmamalı.
-  for (const [dil, html] of Object.entries(sayfalar)) {
+  // Eski eklenti sürümleri (2026-11-01'deki kopya) kalmamalı. AND'ın kendi
+  // sürümü (olustur.js'deki SURUM, ör. v1.3.1) bu numaralardan biriyle
+  // çakışabilir; o, taramadan önce çıkarılır.
+  const surum = (fs.readFileSync(path.join(KOK, 'tools/olustur.js'), 'utf8').match(/const SURUM = '([^']+)'/) || [])[1];
+  bekle(surum, 'olustur.js içinde SURUM bulunamadı');
+  for (const [dil, ham] of Object.entries(sayfalar)) {
+    const html = surum ? ham.split(surum).join('') : ham;
     const eski = ['1.7.1', '2.1.1', '1.3.1'].filter((s) => html.includes(s));
     bekle(!eski.length, `${dil}: eski sürüm numaraları: ${eski.join(', ')}`);
   }
