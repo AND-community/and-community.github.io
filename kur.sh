@@ -112,6 +112,12 @@ if [ "$USER_ONLY" -eq 0 ] && command -v apt-get >/dev/null 2>&1 && command -v dp
     printf 'Yerel pencere icin WebKitGTK kontrol ediliyor...\n'
     $SUDO apt-get install -y libwebkit2gtk-4.1-0 >/dev/null 2>&1 || $SUDO apt-get install -y libwebkit2gtk-4.0-37 >/dev/null 2>&1 || true
   fi
+  if ! dpkg -s libayatana-appindicator3-1 >/dev/null 2>&1 && ! dpkg -s libappindicator3-1 >/dev/null 2>&1; then
+    $SUDO apt-get install -y libayatana-appindicator3-1 >/dev/null 2>&1 || $SUDO apt-get install -y libappindicator3-1 >/dev/null 2>&1 || true
+  fi
+  if ! dpkg -s libnotify-bin >/dev/null 2>&1; then
+    $SUDO apt-get install -y libnotify-bin >/dev/null 2>&1 || true
+  fi
 else
   TGZ_NAME="AND-${TAG}-linux-${ARCH}.tar.gz"
   TGZ_PATH="${TMP}/${TGZ_NAME}"

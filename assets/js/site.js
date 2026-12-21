@@ -27,6 +27,7 @@
       mobil: 'AND runs on Windows, Linux, macOS and Android.',
       notlar: 'Release notes',
       kurulumNot: 'Run the downloaded installer: AND installs itself with Start Menu and Desktop shortcuts and keeps itself up to date.',
+      smartscreenNot: 'Windows SmartScreen note: because AND is an independent open-source project without a paid EV code-signing certificate, Windows may show “Windows protected your PC”. Click “More info” → “Run anyway” to install (you can verify the file below via SHA256SUMS.txt.sig).',
       androidNot: 'Download AND-android.apk and open it on your Android device to install.',
       iosNot: 'Download AND-ios-unsigned.ipa and install it on iPhone or iPad via AltStore, SideStore, Sideloadly, or Xcode.',
       debNot: 'Install the .deb package once (or run the one-line command above). Future updates download automatically in the app or via and update.',
@@ -52,6 +53,7 @@
       mobil: 'AND, Windows, Linux, macOS ve Android’de çalışır.',
       notlar: 'Sürüm notları',
       kurulumNot: 'İndirdiğin kurulum dosyasını aç: AND kendini kurar, Başlat Menüsü ile Masaüstü kısayolunu ekler ve güncel tutar.',
+      smartscreenNot: 'Windows SmartScreen notu: AND ücretli EV kod imzalama sertifikası olmayan bağımsız bir açık kaynak projesi olduğu için Windows “Windows bilgisayarınızı korudu” uyarısı gösterebilir. Kurmak için “Ek bilgi” → “Yine de çalıştır”a tıkla (aşağıdaki SHA256SUMS.txt.sig ile dosyayı doğrulayabilirsin).',
       androidNot: 'AND-android.apk dosyasını indirip Android cihazında açarak kurabilirsin.',
       iosNot: 'AND-ios-unsigned.ipa dosyasını indirip AltStore, SideStore, Sideloadly ya da Xcode ile iPhone veya iPad’e yükleyebilirsin.',
       debNot: '.deb paketini bir kez kurman (veya yukarıdaki tek komutu çalıştırman) yeterli. Sonraki sürümler uygulama içinden otomatik ya da terminalde and guncelle ile güncellenir.',
@@ -260,7 +262,8 @@
       sessionStorage.removeItem('and-surum-v2');
       sessionStorage.removeItem('and-surum-v3');
       sessionStorage.removeItem('and-surum-v4');
-      const k = JSON.parse(sessionStorage.getItem('and-surum-v5') || 'null');
+      sessionStorage.removeItem('and-surum-v5');
+      const k = JSON.parse(sessionStorage.getItem('and-surum-v6') || 'null');
       if (k && Date.now() - k.zaman < 2 * 60 * 1000) return k.veri;
     } catch (e) { /* önbellek yok */ }
     const iptal = new AbortController();
@@ -286,7 +289,7 @@
     } finally {
       clearTimeout(sure);
     }
-    try { sessionStorage.setItem('and-surum-v5', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
+    try { sessionStorage.setItem('and-surum-v6', JSON.stringify({ zaman: Date.now(), veri })); } catch (e) { /* önbelleğe yazılamadı */ }
     return veri;
   }
 
@@ -387,6 +390,9 @@
     }
 
     parcalar.push(el('p', 'soluk', (bu && kurulumlar[bu]) ? M.kurulumNot : (bu === 'android' && arsivler.android) ? M.androidNot : (bu === 'ios' && arsivler.ios) ? M.iosNot : ((bu === 'linux-amd64' || bu === 'linux-arm64') && arsivler[`${bu}-deb`]) ? M.debNot : M.arsivNot));
+    if (bu === 'windows-amd64') {
+      parcalar.push(el('p', 'soluk', M.smartscreenNot));
+    }
     const ozet = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt' && guvenliDosya(d));
     const imza = v.dosyalar.find((d) => d.ad === 'SHA256SUMS.txt.sig' && guvenliDosya(d));
     if (ozet && imza) {
